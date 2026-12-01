@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import aiohttp
@@ -40,6 +40,7 @@ from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
 )
+from homeassistant.util import dt as dt_util
 
 from .api import WhatsAppApiClient, WhatsAppAuthError
 from .const import CONF_POLLING_INTERVAL, DOMAIN
@@ -412,10 +413,15 @@ class WhatsAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):  # t
                         "Failed to update device registry version: %s", dr_err
                     )
 
+            utc_now = dt_util.utcnow()
+            local_now = dt_util.as_local(utc_now) if utc_now is not None else None
+            last_update_dt = local_now or utc_now or datetime.now(UTC)
             data = {
                 "connected": connected,
                 "status": status,
                 "status_details": details,
+                "health": health,
+                "last_update_time": last_update_dt.isoformat(),
                 "stats": stats,
                 "chats": chats,
                 "dashboard": dashboard,

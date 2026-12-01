@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import re
+from datetime import UTC, datetime
 from typing import Any, TypeVar, cast
 
 _LOGGER = logging.getLogger(__name__)
@@ -165,12 +167,37 @@ def async_sync_telegram_bridge_entities(
     )
 
 
+def classify_baileys_channel(version: str | None) -> str:
+    """Classify a Baileys version string into stable, rc, prerelease, or unknown."""
+    if not version or not isinstance(version, str):
+        return "unknown"
+    clean = version.strip().lstrip("vV")
+    if not clean or clean.lower() == "unknown":
+        return "unknown"
+    if re.match(r"^\d+\.\d+\.\d+$", clean):
+        return "stable"
+    if re.match(r"^\d+\.\d+\.\d+-?rc(\.?\d+)?$", clean, re.IGNORECASE):
+        return "rc"
+    if re.match(r"^\d+\.\d+\.\d+(?:-[0-9a-zA-Z.-]+|[ab]\d+)$", clean, re.IGNORECASE):
+        return "prerelease"
+    return "unknown"
+
+
 def format_timestamp(timestamp: int | None) -> str | None:
     """Format a millisecond Unix timestamp into a readable ISO local string."""
     if timestamp is None:
         return None
+    utc_from_ts = getattr(dt_util, "utc_from_timestamp", None)
+    utc_dt = (
+        utc_from_ts(timestamp / 1000)
+        if callable(utc_from_ts)
+        else datetime.fromtimestamp(timestamp / 1000, UTC)
+    )
+    local_dt = dt_util.as_local(utc_dt) if utc_dt is not None else None
     return str(
-        dt_util.as_local(dt_util.utc_from_timestamp(timestamp / 1000)).isoformat()
+        (
+            local_dt or utc_dt or datetime.fromtimestamp(timestamp / 1000, UTC)
+        ).isoformat()
     )
 
 

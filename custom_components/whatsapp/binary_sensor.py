@@ -25,6 +25,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import DOMAIN
 from .coordinator import WhatsAppDataUpdateCoordinator
 from .helpers import (
+    classify_baileys_channel,
     format_timestamp,
     safe_text,
 )
@@ -123,9 +124,36 @@ class WhatsAppConnectionSensor(
         num_str = safe_text(stats.get("my_number", "Unknown"))
         det_str = safe_text(data.get("status_details", "Offline"))
         state_title = connection_state.capitalize()
+        version_str = safe_text(stats.get("version", "Unknown"))
+
+        raw_channel = stats.get("baileys_channel") or (
+            dashboard.get("baileysChannel") if isinstance(dashboard, dict) else None
+        )
+        baileys_channel = (
+            safe_text(str(raw_channel))
+            if raw_channel and str(raw_channel).lower() != "unknown"
+            else classify_baileys_channel(version_str)
+        )
+
+        raw_uptime = stats.get("uptime")
+        if raw_uptime is None or raw_uptime == 0:
+            raw_uptime = health.get("uptime") if isinstance(health, dict) else None
+        if (raw_uptime is None or raw_uptime == 0) and isinstance(dashboard, dict):
+            raw_uptime = dashboard.get("uptimeSeconds")
+        try:
+            uptime_seconds = int(float(raw_uptime or 0))
+        except (TypeError, ValueError):
+            uptime_seconds = 0
+
+        last_update = (
+            format_timestamp(stats.get("last_update"))
+            or data.get("last_update_time")
+            or format_timestamp(stats.get("start_time"))
+        )
 
         return {
-            "version": safe_text(stats.get("version", "Unknown")),
+            "version": version_str,
+            "baileys_channel": baileys_channel,
             "phone_number": safe_text(stats.get("my_number", "Unknown")),
             "addon_status": safe_text(data.get("status")),
             "addon_status_details": safe_text(data.get("status_details")),
@@ -135,8 +163,9 @@ class WhatsAppConnectionSensor(
                 if isinstance(dashboard, dict)
                 else False
             ),
-            "last_update": format_timestamp(stats.get("start_time")),
-            "uptime_seconds": stats.get("uptime", 0),
+            "last_update": last_update,
+            "session_start_time": format_timestamp(stats.get("start_time")),
+            "uptime_seconds": uptime_seconds,
             "total_sent": stats.get("sent", 0),
             "total_received": stats.get("received", 0),
             "total_failed": stats.get("failed", 0),

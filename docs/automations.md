@@ -38,7 +38,11 @@ action:
       message: |
         The server is online! 🚀
         Uptime: {{ state_attr('binary_sensor.whatsapp_connection', 'uptime_seconds') }}s
+        Baileys: {{ state_attr('binary_sensor.whatsapp_connection', 'version') }} ({{ state_attr('binary_sensor.whatsapp_connection', 'baileys_channel') }})
 ```
+
+> **NOTE:**
+> `binary_sensor.whatsapp_*` also exposes `baileys_channel` (`stable`, `rc`, `prerelease`, or `unknown`), `last_update` (latest coordinator/gateway timestamp), and `session_start_time`.
 
 {% endraw %}
 

@@ -710,6 +710,7 @@ def _build_ha_stub_modules() -> None:
     dt_mod = _stub(
         "homeassistant.util.dt",
         utcnow=lambda: datetime.datetime.now(datetime.UTC),
+        utc_from_timestamp=lambda ts: datetime.datetime.fromtimestamp(ts, datetime.UTC),
         now=lambda: datetime.datetime.now(),
         as_local=lambda dt: dt,
     )
