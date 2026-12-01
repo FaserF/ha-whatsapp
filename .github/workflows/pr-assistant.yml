@@ -31,12 +31,12 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.15'
-      - name: Install Ruff/Black
-        run: pip install ruff black
+      - name: Install Ruff
+        run: pip install ruff
       - name: Run Auto-fix
         run: |
           ruff check . --fix --exit-zero
-          black .
+          ruff format .
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
