@@ -337,7 +337,9 @@ class WhatsAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):  # t
                     self.hass,
                     DOMAIN,
                     "passkey_required",
-                    config_entry_id=self.config_entry.entry_id if self.config_entry else None,
+                    config_entry_id=self.config_entry.entry_id
+                    if self.config_entry
+                    else None,
                     is_fixable=False,
                     severity=ir.IssueSeverity.ERROR,
                     translation_key="passkey_required",
@@ -356,7 +358,9 @@ class WhatsAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):  # t
                         self.hass,
                         DOMAIN,
                         "session_expired",
-                        config_entry_id=self.config_entry.entry_id if self.config_entry else None,
+                        config_entry_id=self.config_entry.entry_id
+                        if self.config_entry
+                        else None,
                         is_fixable=True,
                         severity=ir.IssueSeverity.WARNING,
                         translation_key="session_expired",
@@ -377,7 +381,9 @@ class WhatsAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):  # t
                             self.hass,
                             DOMAIN,
                             "connection_error_baileys",
-                            config_entry_id=self.config_entry.entry_id if self.config_entry else None,
+                            config_entry_id=self.config_entry.entry_id
+                            if self.config_entry
+                            else None,
                             is_fixable=True,
                             severity=ir.IssueSeverity.WARNING,
                             translation_key="connection_error_baileys",
