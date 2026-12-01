@@ -4,6 +4,9 @@
   "after_dependencies": [
     "hassio"
   ],
+  "categories": [
+    "messaging_notifications.chat_apps"
+  ],
   "codeowners": [
     "@FaserF"
   ],
