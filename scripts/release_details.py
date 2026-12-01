@@ -48,7 +48,7 @@ def is_tag_prerelease(tag: str, channel: str, override_flag: str) -> bool:
     """Determine GitHub prerelease boolean from explicit flag, channel, or tag suffix."""
     if override_flag in ("true", "false"):
         return override_flag == "true"
-    if channel in ("beta", "nightly", "dev"):
+    if channel in ("rc", "beta", "nightly", "dev"):
         return True
     return bool(
         re.search(
@@ -76,6 +76,19 @@ def choose_changelog_base(
             (stable_tags[0], f"since last stable (`{stable_tags[0]}`)")
             if stable_tags
             else ("", "initial stable release")
+        )
+    if channel == "rc":
+        same_rcs = [
+            t
+            for t in candidates
+            if re.match(rf"^v?{re.escape(base_ver)}-?rc\.?\d+$", t, re.IGNORECASE)
+        ]
+        if same_rcs:
+            return same_rcs[0], f"since previous RC (`{same_rcs[0]}`)"
+        return (
+            (stable_tags[0], f"since `{stable_tags[0]}` (first RC of {base_ver})")
+            if stable_tags
+            else (candidates[0], f"since `{candidates[0]}`")
         )
     if channel == "beta":
         same_betas = [
@@ -144,7 +157,9 @@ def build_impact_banner(
         severity, alert_type = "Medium", "TIP"
         preamble = "Contains feature updates and enhancements."
 
-    if channel != "stable":
+    if channel == "rc":
+        preamble = f"ℹ️ **Release Candidate (`rc`) build** for final verification.  \n{preamble}"
+    elif channel != "stable":
         preamble = (
             f"ℹ️ **Pre-release `{channel}` build** intended for testing.  \n{preamble}"
         )
@@ -217,6 +232,7 @@ def main() -> int:
     title_name = detect_project_title(repo)
     badge = {
         "stable": "![Stable](https://img.shields.io/badge/channel-stable-brightgreen?style=flat-square)",
+        "rc": "![RC](https://img.shields.io/badge/channel-rc-yellow?style=flat-square)",
         "beta": "![Beta](https://img.shields.io/badge/channel-beta-orange?style=flat-square)",
     }.get(
         channel,

@@ -16,7 +16,58 @@ import re
 import subprocess
 from pathlib import Path
 
-VER_RE = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)(?:(b)(\d+)|(-dev|-nightly|a|rc)(\d+))?$")
+VER_RE = re.compile(
+    r"^v?(\d+)\.(\d+)\.(\d+)(?:-(dev|nightly|alpha|a|beta|b|rc)\.?(\d+)?|(a|b|rc)(\d+))?$",
+    re.IGNORECASE,
+)
+
+
+def classify_channel(version: str | None) -> str:
+    """Classify a version string into stable, rc, prerelease, or unknown."""
+    if not version or not isinstance(version, str):
+        return "unknown"
+    clean = version.strip().lstrip("vV")
+    if not clean or clean.lower() == "unknown":
+        return "unknown"
+    if re.match(r"^\d+\.\d+\.\d+$", clean):
+        return "stable"
+    if re.match(r"^\d+\.\d+\.\d+-?rc(\.?\d+)?$", clean, re.IGNORECASE):
+        return "rc"
+    if re.match(r"^\d+\.\d+\.\d+(?:-[0-9a-zA-Z.-]+|[ab]\d+)$", clean, re.IGNORECASE):
+        return "prerelease"
+    return "unknown"
+
+
+def _normalize_suffix(
+    hyphen_tag: str | None,
+    hyphen_num: str | None,
+    compact_tag: str | None,
+    compact_num: str | None,
+) -> tuple[str | None, int]:
+    tag = (hyphen_tag or compact_tag or "").lower() or None
+    num = int(hyphen_num or compact_num or 0)
+    if tag in ("a", "alpha"):
+        return "a", num
+    if tag in ("b", "beta"):
+        return "b", num
+    if tag == "rc":
+        return "rc", num
+    if tag == "nightly":
+        return "-nightly", num
+    if tag == "dev":
+        return "-dev", num
+    return None, 0
+
+
+def _suffix_rank(stype: str | None) -> int:
+    return {
+        "-dev": 0,
+        "-nightly": 0,
+        "a": 1,
+        "b": 2,
+        "rc": 3,
+        None: 4,
+    }.get(stype, 0)
 
 
 def find_manifest() -> str | None:
@@ -38,9 +89,9 @@ def get_current_version(manifest_path: str | None = None) -> str:
             m = VER_RE.match(tag)
             if not m:
                 continue
-            y, mo, p, bp, bn, dp, dn = m.groups()
-            rank = 1 if bp else (0 if dp else 2)
-            num = int(bn) if bp else (int(dn) if dp else 0)
+            y, mo, p, htag, hnum, ctag, cnum = m.groups()
+            stype, num = _normalize_suffix(htag, hnum, ctag, cnum)
+            rank = _suffix_rank(stype)
             parsed.append((int(y), int(mo), int(p), rank, num, tag.lstrip("v")))
         if parsed:
             return max(parsed)[-1]
@@ -125,15 +176,14 @@ def calculate_version(
     curr = (curr or get_current_version()).lstrip("vV")
     m = VER_RE.match(curr)
     if not m:
-        return (
-            "1.0.0"
-            if channel == "stable"
-            else ("1.0.0b0" if channel == "beta" else "1.0.0-dev0")
-        )
+        return {
+            "stable": "1.0.0",
+            "rc": "1.0.0-rc.0",
+            "beta": "1.0.0b0",
+        }.get(channel, "1.0.0-dev0")
 
     v1, v2, v3 = int(m.group(1)), int(m.group(2)), int(m.group(3))
-    stype = "b" if m.group(4) else (m.group(6) if m.group(6) else None)
-    snum = int(m.group(5) or m.group(7) or 0)
+    stype, snum = _normalize_suffix(m.group(4), m.group(5), m.group(6), m.group(7))
     is_calver = v1 >= 2020
 
     if is_calver:
@@ -144,6 +194,14 @@ def calculate_version(
             if stype and not new_cycle:
                 return f"{year}.{month}.{p}"
             return f"{year}.{month}.0" if new_cycle else f"{year}.{month}.{p + 1}"
+        if channel == "rc":
+            if new_cycle:
+                return f"{year}.{month}.0rc0"
+            if stype == "rc":
+                return f"{year}.{month}.{p}rc{snum + 1}"
+            if stype:
+                return f"{year}.{month}.{p}rc0"
+            return f"{year}.{month}.{p + 1}rc0"
         if channel == "beta":
             if new_cycle:
                 return f"{year}.{month}.0b0"
@@ -169,10 +227,21 @@ def calculate_version(
             return f"{v1}.{v2 + 1}.0"
         return f"{v1}.{v2}.{v3 + 1}"
 
+    if channel == "rc":
+        if stype == "rc" and level == "patch":
+            return f"{v1}.{v2}.{v3}-rc.{snum + 1}"
+        if stype in ("-dev", "-nightly", "a", "b") and level == "patch":
+            return f"{v1}.{v2}.{v3}-rc.0"
+        if level == "major":
+            return f"{v1 + 1}.0.0-rc.0"
+        if level == "minor":
+            return f"{v1}.{v2 + 1}.0-rc.0"
+        return f"{v1}.{v2}.{v3 + 1}-rc.0"
+
     if channel == "beta":
         if stype == "b" and level == "patch":
             return f"{v1}.{v2}.{v3}b{snum + 1}"
-        if stype == "-dev" and level == "patch":
+        if stype in ("-dev", "-nightly", "a") and level == "patch":
             return f"{v1}.{v2}.{v3}b0"
         if level == "major":
             return f"{v1 + 1}.0.0b0"
@@ -196,7 +265,7 @@ def main() -> int:
     for name in ("bump", "dry-run"):
         sp = sub.add_parser(name)
         sp.add_argument(
-            "--type", choices=["stable", "beta", "dev", "nightly"], required=True
+            "--type", choices=["stable", "rc", "beta", "dev", "nightly"], required=True
         )
         sp.add_argument("--level", choices=["major", "minor", "patch"], default="patch")
         sp.add_argument("--override", default="")
