@@ -8,8 +8,26 @@
     {
       "matchDatasources": ["npm"],
       "matchPackageNames": ["@whiskeysockets/baileys"],
+      "versioning": "semver",
       "ignoreUnstable": false,
-      "description": "Allow release candidates for Baileys"
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+(-rc\\.?\\d+)?$/",
+      "description": "Allow Baileys stable and RC only (block alpha/beta/dev/next pre-releases)"
+    },
+    {
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["@whiskeysockets/baileys"],
+      "matchNewValue": "/^\\d+\\.\\d+\\.\\d+$/",
+      "addLabels": ["baileys-stable"],
+      "automerge": true,
+      "description": "Auto-merge stable Baileys releases"
+    },
+    {
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["@whiskeysockets/baileys"],
+      "matchNewValue": "/-rc\\.?\\d+$/",
+      "addLabels": ["baileys-rc", "no-release", "needs-review"],
+      "automerge": false,
+      "description": "Require manual review for Baileys release candidates"
     },
     {
       "matchManagers": ["github-actions"],

@@ -7,12 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "Release channel (stable, beta, nightly)"
+        description: "Release channel (stable, rc, beta, nightly)"
         required: true
         default: "stable"
         type: choice
         options:
           - stable
+          - rc
           - beta
           - nightly
       bump_level:
