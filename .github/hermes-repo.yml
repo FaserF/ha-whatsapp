@@ -1,11 +1,10 @@
 # Hermes Fleet Configuration
 type: ha-integration
-
 ha_integration:
   domain: whatsapp
   categories:
-    - messaging_notifications.chat_apps
-  min_ha_version: "2026.11.0"
+  - messaging_notifications.chat_apps
+  min_ha_version: 2026.11.0
 profile: full
 openhands:
   enabled: true
@@ -15,16 +14,17 @@ code_review:
   enabled: true
 releases:
   enabled: true
+  release_sync:
+    enabled: true
+    counterpart_repo: FaserF/hassio-addons
+    counterpart_type: ha-addon
+    counterpart_app: whatsapp
 permissions:
-  # admins: (optional — omit to auto-detect from repo owner + collaborator write/admin permissions)
-  # admins:
-  #   - FaserF
-  #   - Eidolf
   allow_collaborators: true
   public_actions:
-    - review
-    - help
+  - review
+  - help
   restricted_actions:
-    - resolve
-    - autofix
-    - pause
+  - resolve
+  - autofix
+  - pause
