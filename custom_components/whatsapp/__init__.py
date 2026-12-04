@@ -273,41 +273,44 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         "coordinator": coordinator,
     }
 
-    async def _async_initial_whatsapp_refresh() -> None:
-        max_setup_retries = 5
-        setup_retry_delay = 1
-        for attempt in range(max_setup_retries):
-            try:
-                await coordinator.async_refresh()
-                return
-            except Exception as err:
-                if isinstance(err, ConfigEntryAuthFailed):
-                    entry.async_start_reauth(hass)
-                    return
-                if attempt < max_setup_retries - 1 and is_connection_or_dns_error(err):
-                    wait_time = min(setup_retry_delay * (2**attempt), 16)
+    # Retry initial coordinator refresh with exponential backoff on DNS/connection/timeout errors
+    # to avoid failing immediately or permanently giving up after fast DNS resolver attempts.
+    max_setup_retries = 5
+    setup_retry_delay = 1
+    for attempt in range(max_setup_retries):
+        try:
+            await coordinator.async_config_entry_first_refresh()
+            break
+        except Exception as err:
+            if isinstance(err, ConfigEntryAuthFailed):
+                raise
+            if attempt < max_setup_retries - 1 and is_connection_or_dns_error(err):
+                wait_time = min(setup_retry_delay * (2**attempt), 16)
+                _LOGGER.warning(
+                    "Initial connection to WhatsApp gateway failed (%s). "
+                    "Retrying in %ss (attempt %d/%d)...",
+                    err,
+                    wait_time,
+                    attempt + 1,
+                    max_setup_retries,
+                )
+                await asyncio.sleep(wait_time)
+            else:
+                if is_connection_or_dns_error(err):
                     _LOGGER.warning(
-                        "Initial connection to WhatsApp gateway failed (%s). "
-                        "Retrying in %ss (attempt %d/%d)...",
-                        err,
-                        wait_time,
-                        attempt + 1,
-                        max_setup_retries,
-                    )
-                    await asyncio.sleep(wait_time)
-                else:
-                    _LOGGER.warning(
-                        "WhatsApp gateway initial refresh failed after %d attempts: %s",
+                        "WhatsApp gateway not ready after %d attempts (%s); scheduling retry",
                         attempt + 1,
                         err,
                     )
-                    return
-
-    entry.async_create_background_task(
-        hass,
-        _async_initial_whatsapp_refresh(),
-        f"{DOMAIN}_first_refresh_{entry.entry_id}",
-    )
+                    raise ConfigEntryNotReady(
+                        f"Failed to connect to WhatsApp gateway on startup after {attempt + 1} attempts: {err}"
+                    ) from err
+                _LOGGER.error(
+                    "Failed to connect to WhatsApp gateway on startup after %d attempts: %s",
+                    attempt + 1,
+                    err,
+                )
+                raise
 
     # Handle incoming messages
     def handle_incoming_message(data: dict[str, Any]) -> None:
