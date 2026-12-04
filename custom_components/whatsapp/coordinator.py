@@ -16,6 +16,7 @@ The coordinator is responsible for:
 from __future__ import annotations
 
 import asyncio
+import inspect
 import logging
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -54,6 +55,25 @@ from .helpers import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+_SUPPORTS_ISSUE_CONFIG_ENTRY_ID = (
+    "config_entry_id" in inspect.signature(ir.async_create_issue).parameters
+)
+
+
+def _async_create_issue(
+    coordinator: Any,
+    domain: str,
+    issue_id: str,
+    **kwargs: Any,
+) -> None:
+    """Create a repair issue compatible with HA versions before and after 2026.12."""
+    entry = getattr(coordinator, "config_entry", None) or getattr(
+        coordinator, "entry", None
+    )
+    if _SUPPORTS_ISSUE_CONFIG_ENTRY_ID and entry is not None:
+        kwargs["config_entry_id"] = entry.entry_id
+    ir.async_create_issue(coordinator.hass, domain, issue_id, **kwargs)
 
 
 class WhatsAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):  # type: ignore[misc]
@@ -178,11 +198,10 @@ class WhatsAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):  # t
                 }
             )
 
-        ir.async_create_issue(
-            self.hass,
+        _async_create_issue(
+            self,
             DOMAIN,
             "connection_failed",
-            config_entry_id=self.config_entry.entry_id if self.config_entry else None,
             is_fixable=False,
             severity=ir.IssueSeverity.WARNING,
             translation_key="connection_failed",
@@ -333,13 +352,10 @@ class WhatsAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):  # t
             passkey_detected = dashboard.get("passkeyDetected", False)
             if passkey_detected:
                 # Passkey ceremony active — surface a specific, actionable repair issue.
-                ir.async_create_issue(
-                    self.hass,
+                _async_create_issue(
+                    self,
                     DOMAIN,
                     "passkey_required",
-                    config_entry_id=self.config_entry.entry_id
-                    if self.config_entry
-                    else None,
                     is_fixable=False,
                     severity=ir.IssueSeverity.ERROR,
                     translation_key="passkey_required",
@@ -354,13 +370,10 @@ class WhatsAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):  # t
                 ir.async_delete_issue(self.hass, DOMAIN, "passkey_required")
                 reason = stats.get("disconnect_reason")
                 if reason == "logged_out":
-                    ir.async_create_issue(
-                        self.hass,
+                    _async_create_issue(
+                        self,
                         DOMAIN,
                         "session_expired",
-                        config_entry_id=self.config_entry.entry_id
-                        if self.config_entry
-                        else None,
                         is_fixable=True,
                         severity=ir.IssueSeverity.WARNING,
                         translation_key="session_expired",
@@ -377,13 +390,10 @@ class WhatsAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):  # t
                     self._disconnected_cycles += 1
                     # Only raise repair issue after 2 consecutive failed update cycles to avoid spamming on brief reconnects
                     if self._disconnected_cycles >= 2:
-                        ir.async_create_issue(
-                            self.hass,
+                        _async_create_issue(
+                            self,
                             DOMAIN,
                             "connection_error_baileys",
-                            config_entry_id=self.config_entry.entry_id
-                            if self.config_entry
-                            else None,
                             is_fixable=True,
                             severity=ir.IssueSeverity.WARNING,
                             translation_key="connection_error_baileys",
