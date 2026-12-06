@@ -5,6 +5,7 @@ If your WhatsApp integration isn't sending messages as expected, use these tools
 ## 🔌 Session Reconnect Button
 
 If your connection seems stuck but the add-on is running, you can use the built-in **Reconnect** button entity.
+
 1. Go to **Settings** → **Devices & Services** → **WhatsApp**.
 2. Click on the **1 device** link.
 3. Find the `WhatsApp Reconnect` button (disabled by default). Enable it and press it to gently restart the session negotiation without restarting the entire add-on.

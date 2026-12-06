@@ -14,7 +14,7 @@ All services can be called via `whatsapp.<service_name>`.
 
 ### `whatsapp.send_message`
 
-Sends a plain text message to a WhatsApp user or group. This is the most basic messaging action. Use it for notifications, alerts, or any text-based communication from your automations. Supports emoji, line breaks (\n), and basic formatting (*bold*, _italic_).
+Sends a plain text message to a WhatsApp user or group. This is the most basic messaging action. Use it for notifications, alerts, or any text-based communication from your automations. Supports emoji, line breaks (\n), and basic formatting (*bold*, *italic*).
 
 Supports `response_variable` to capture the result (`success`, `message_id`).
 
@@ -32,7 +32,9 @@ data:
   expiration: 86400
 response_variable: send_result
 ```
+
 *Response Data:*
+
 ```json
 {
   "success": true,
@@ -140,7 +142,6 @@ data:
   message_id: "..."
 ```
 
-
 ## Polls/Buttons
 
 ### `whatsapp.send_poll`
@@ -194,7 +195,6 @@ data:
   button_text: "Open Menu"
   sections: [{'title': 'Lighting', 'rows': [{'id': 'lights_on', 'title': '💡 All Lights On', 'description': 'Turn on all lights in the house'}, {'id': 'lights_off', 'title': '🌙 All Lights Off', 'description': 'Turn off all lights'}]}, {'title': 'Climate', 'rows': [{'id': 'heating_boost', 'title': '🔥 Heating Boost', 'description': 'Boost heating for 1 hour'}, {'id': 'ac_on', 'title': '❄️ AC On', 'description': 'Turn on air conditioning'}]}]
 ```
-
 
 ## Media & Location
 
@@ -315,7 +315,6 @@ data:
   expiration: 86400
 ```
 
-
 ## Status/Stories
 
 ### `whatsapp.send_status`
@@ -330,7 +329,6 @@ data:
   url: "..."
   caption: "..."
 ```
-
 
 ## Group Management
 
@@ -457,7 +455,7 @@ data:
 
 Finds WhatsApp Group IDs by searching for group names.
 ⚠️ IMPORTANT: Results appear as a PERSISTENT NOTIFICATION in Home Assistant! After running this service, click the bell icon (🔔) in the sidebar to see results.
-The notification shows a table with Group Name, Group ID, and participant count. Copy the Group ID (format: 120363012345678901@g.us) to use in other services.
+The notification shows a table with Group Name, Group ID, and participant count. Copy the Group ID (format: <120363012345678901@g.us>) to use in other services.
 
 ```yaml
 service: whatsapp.search_groups
@@ -465,7 +463,6 @@ data:
   account: "49171234567"
   name_filter: "Family"
 ```
-
 
 ## Chat Management
 
@@ -543,6 +540,7 @@ data:
 Clears all messages in a chat history, effectively emptying the conversation while keeping the chat itself listed in your chat list.
 
 **Fields**:
+
 - **account** (Optional): Specify the account to use if you have multiple accounts configured.
 - **target**: The phone number or Group JID to clear.
   - Examples: `"491701234567"`, `"+49 170 1234567"`, `"120363012345678901@g.us"`
@@ -559,6 +557,7 @@ data:
 Deletes a chat entirely from WhatsApp. The conversation will be removed from your chat list.
 
 **Fields**:
+
 - **account** (Optional): Specify the account to use if you have multiple accounts configured.
 - **target**: The phone number or Group JID to delete.
   - Examples: `"491701234567"`, `"+49 170 1234567"`, `"120363012345678901@g.us"`
@@ -588,12 +587,11 @@ data:
   limit: "..."
 ```
 
-
 ## Contacts & Profile
 
 ### `whatsapp.get_contacts`
 
-Retrieves the list of contacts cached from your paired phone. Returns response data with contact details (id/JID, name from phonebook, notify/pushName, verified_name). Note: 'notify' is populated when contacts send a message, 'verified_name' is for Business accounts only. 
+Retrieves the list of contacts cached from your paired phone. Returns response data with contact details (id/JID, name from phonebook, notify/pushName, verified_name). Note: 'notify' is populated when contacts send a message, 'verified_name' is for Business accounts only.
 
 **Managing Contacts**: This service pulls contacts synchronized directly from the phonebook on your paired device. If you wish to manage contacts, you should add or edit them within the contacts app on the actual paired phone. The changes will eventually sync and reflect in the output of `whatsapp.get_contacts`.
 
@@ -670,7 +668,6 @@ data:
   presence: "composing"
 ```
 
-
 ## Channel/Newsletter
 
 ### `whatsapp.get_channel_info`
@@ -729,7 +726,6 @@ data:
   target: "..."
 ```
 
-
 ## Business Labels
 
 ### `whatsapp.add_chat_label`
@@ -755,7 +751,6 @@ data:
   target: "..."
   label_id: "..."
 ```
-
 
 ## Moderation
 
@@ -818,7 +813,6 @@ data:
   config: "..."
 ```
 
-
 ## Telegram Bridge
 
 ### `whatsapp.configure_telegram_bot`
@@ -865,7 +859,6 @@ data:
   mapping_id: "..."
 ```
 
-
 ## Auto Responder
 
 ### `whatsapp.set_auto_responder`
@@ -893,7 +886,6 @@ service: whatsapp.reset_auto_responder_seen
 data:
   account: "49171234567"
 ```
-
 
 ## Other
 

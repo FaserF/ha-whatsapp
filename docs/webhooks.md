@@ -177,4 +177,3 @@ if __name__ == "__main__":
 ### 🔄 n8n
 
 See the dedicated **[n8n Integration](n8n.md)** guide for a complete walkthrough including sending, receiving, AI agent patterns, and expression reference.
-

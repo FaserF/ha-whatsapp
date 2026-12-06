@@ -9,6 +9,7 @@ nav_order: 13
 The **Auto Responder** feature allows your WhatsApp bridge to automatically send polite, informative, and configurable away replies when contacts message your bot or account.
 
 This feature is ideal for:
+
 - 🏖️ **Vacation / Holidays**: Let friends and family know when you are away and when you will be back.
 - 📵 **Digital Detox / Phone-Free Time**: Inform incoming contacts that you are intentionally offline.
 - 🏢 **Off-Hours / Out of Office**: Automatically manage incoming expectations outside business or study hours.
@@ -35,7 +36,7 @@ You can customize the reply template using dynamic placeholders that are replace
 - `{sender_name}`: The contact's name (resolved from phonebook name, push name, phone number, or "there").
 - `{start_time}`: The configured start time/date string.
 - `{end_time}`: The configured end time/date string.
-- `{end_time_text}`: Formatted text ` (until <end_time>)` if an end date is set; empty otherwise.
+- `{end_time_text}`: Formatted text `(until <end_time>)` if an end date is set; empty otherwise.
 - `{once_notice}`: Formatted reminder string `ℹ️ Note: You will only receive this automated reply once.` when `once_per_contact` is enabled.
 
 ### Default Template
@@ -55,6 +56,7 @@ This is an automated reply. I will get back to you as soon as I return.
 ## 🛡️ Anti-Loop & Safety Protection
 
 To prevent infinite loops and runaway spam:
+
 - Messages sent by yourself (`fromMe: true`) are **never** auto-replied to.
 - WhatsApp Status broadcasts (`status@broadcast`) and Newsletters (`@newsletter`) are automatically ignored.
 - Senders are recorded in the internal responder store *before* dispatching to avoid race condition duplicates.

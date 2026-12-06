@@ -27,14 +27,13 @@ Welcome to the comprehensive guide for the **WhatsApp Group Moderation, Defender
 10. [Global Ban Federations](#-global-ban-federations)
 11. [Automated Moderation Testing](#-automated-moderation-testing)
 
-
 ---
 
 ## 🏗️ Architecture & How It Works
 
 The Moderation Engine operates as a high-performance interceptor inside the WhatsApp gateway. Every incoming message and group event follows a strict execution pipeline:
 
-```
+```text
 Incoming Message ➔ Approved Whitelist Check ➔ Command Parser ➔ Global Ban Check ➔ Captcha Check ➔ Content Locks ➔ Word Blacklist ➔ Flood Rate Check ➔ Filters & Notes ➔ AI Assistant
 ```
 
@@ -70,10 +69,12 @@ These commands can be run by **any member** in the group.
 ---
 
 #### 1. `!help`
+
 - **Description**: Displays the interactive command menu. Automatically hides admin commands when used by non-admins.
 - **Syntax**: `!help`
 - **Example**:
-  ```
+
+  ```text
   User: !help
   Bot: 📖 Group Commands Help (Prefix: !)
        User Commands:
@@ -85,6 +86,7 @@ These commands can be run by **any member** in the group.
 ---
 
 #### 2. `!ping`
+
 - **Description**: Verifies that the bot is online and active.
 - **Syntax**: `!ping`
 - **Response**: `🏓 Pong!`
@@ -92,10 +94,12 @@ These commands can be run by **any member** in the group.
 ---
 
 #### 3. `!id`
+
 - **Description**: Returns the unique JID (Jabber Identifier) of the current group chat and your own WhatsApp user JID. Useful for setting up Home Assistant automations.
 - **Syntax**: `!id`
 - **Response**:
-  ```
+
+  ```text
   Group ID: 120363000000000000@g.us
   Your ID: 491701234567@s.whatsapp.net
   ```
@@ -103,6 +107,7 @@ These commands can be run by **any member** in the group.
 ---
 
 #### 4. `!rules`
+
 - **Description**: Displays the group rules. If an optional question is appended and Gemini AI is enabled, the bot uses AI natural language interpretation to answer questions based on the group's rules.
 - **Syntax**: `!rules [question]`
 - **Examples**:
@@ -112,10 +117,12 @@ These commands can be run by **any member** in the group.
 ---
 
 #### 5. `!info`
+
 - **Description**: Displays a comprehensive status card for a target user (or yourself if no user is specified). Shows warning count, max limit, Captcha verification status, Whitelist approval status, mute status, and recent warning log timestamps.
 - **Syntax**: `!info [@user]`
 - **Example**:
-  ```
+
+  ```text
   User: !info @491701234567
   Bot: 📋 User Info: John Doe
        🆔 ID: 491701234567
@@ -132,12 +139,14 @@ These commands can be run by **any member** in the group.
 ---
 
 #### 6. `!adminlist` (Alias: `!admins`)
+
 - **Description**: Fetches and lists all current administrators of the WhatsApp group, visually distinguishing the Group Owner/Creator (👑) from Group Admins (👮).
 - **Syntax**: `!adminlist` or `!admins`
 
 ---
 
 #### 7. `!roll` (Alias: `!dice`)
+
 - **Description**: Rolls dice or picks random options. Supports standard 6-sided dice (`!roll`), polyhedral dice (`!roll d20`, `!roll 2d6`), coin flips (`!roll coin`), random choice (`!roll pick Pizza, Burger, Sushi`), group rolls (`!roll all`), and unique turn order without duplicates (`!roll all unique`).
 - **Syntax**: `!roll [formula] [all] [unique]`
 - **Examples**:
@@ -149,6 +158,7 @@ These commands can be run by **any member** in the group.
 ---
 
 #### 8. `!coin` (Alias: `!coinflip`, `!münze`, `!flip`)
+
 - **Description**: Flips a coin to return Heads or Tails.
 - **Syntax**: `!coin` or `!coinflip`
 - **Response**: `🪙 *Coin Flip:* *Kopf (Heads) 🪙*`
@@ -156,12 +166,14 @@ These commands can be run by **any member** in the group.
 ---
 
 #### 9. `!approved`
+
 - **Description**: Lists all whitelisted/approved users in the group *(MissRose Parity)*.
 - **Syntax**: `!approved`
 
 ---
 
 #### 10. `#notename`
+
 - **Description**: Hashtag shortcut trigger to retrieve and display a saved note *(MissRose Parity)*.
 - **Example**: `#wifi`, `#rules`
 
@@ -199,10 +211,10 @@ The following admin commands are available to group administrators:
 | `!unapproveall` | - | Bulk clear all user approvals *(MissRose parity)* |
 | `!reports` | `<on\|off>` | Toggle `/report` system for group members *(MissRose parity)* |
 
-
 ---
 
 #### 7. `!locktypes`
+
 - **Description**: Displays all 12 available content lock types that admins can lock or unlock.
 - **Syntax**: `!locktypes`
 - **Response**: Lists `image`, `video`, `audio`, `document`, `sticker`, `url`, `invite`, `poll`, `contact`, `location`, `forwarded`, `rtl`.
@@ -210,10 +222,12 @@ The following admin commands are available to group administrators:
 ---
 
 #### 8. `!report`
+
 - **Description**: Allows group members to flag problematic messages. When called (or sent as a reply to an offending message), it tags all group admins instantly with an optional reason.
 - **Syntax**: `!report [reason]` (or reply to a message with `!report`)
 - **Example**:
-  ```
+
+  ```text
   User (replying to spam): !report Scam link
   Bot: 🚨 Report from @491703333333
        Admins requested.
@@ -224,6 +238,7 @@ The following admin commands are available to group administrators:
 ---
 
 #### 9. `!get`
+
 - **Description**: Fetches and posts a pre-saved text note by name.
 - **Syntax**: `!get <notename>`
 - **Example**: `!get wifi` ➔ *Bot:* "Guest Wi-Fi SSID: Home-Guest, Pass: 12345678"
@@ -231,6 +246,7 @@ The following admin commands are available to group administrators:
 ---
 
 #### 10. `!notes`
+
 - **Description**: Lists all saved text notes available in the group.
 - **Syntax**: `!notes`
 - **Response**: Shows `#wifi`, `#faq`, `#rules`, etc.
@@ -238,16 +254,19 @@ The following admin commands are available to group administrators:
 ---
 
 #### 11. `!filters`
+
 - **Description**: Lists all active auto-responder keyword triggers configured in the group.
 - **Syntax**: `!filters`
 
 ---
 
 #### 12. `!translate`
+
 - **Description**: Translates a replied-to message or provided text into the group's target language using Gemini AI.
 - **Syntax**: `!translate [text]` (or reply to a message with `!translate`)
 - **Example**:
-  ```
+
+  ```text
   User (replying to Spanish message): !translate
   Bot: 🌐 Translation (en):
        Hello everyone, welcome to the group!
@@ -262,6 +281,7 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 13. `!warn`
+
 - **Description**: Issues a formal warning to a user. Can mention the user or be sent in reply to their message. When the user reaches `max_warnings` (default 3), the bot automatically executes the configured punishment (Mute, Kick, or Ban) and resets their warning count.
 - **Syntax**: `!warn [@user] [reason]`
 - **Example**: `!warn @491709999999 Stop spamming` ➔ *Bot:* "⚠️ Warning Issued to @491709999999 (1/3). Reason: Stop spamming"
@@ -269,6 +289,7 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 14. `!unwarn`
+
 - **Description**: Clears all active warnings for the specified user.
 - **Syntax**: `!unwarn [@user]`
 - **Example**: `!unwarn @491709999999` ➔ *Bot:* "✅ Cleared warnings for @491709999999"
@@ -276,12 +297,14 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 15. `!warns`
+
 - **Description**: Displays detailed warning logs for a user, including timestamps and reasons.
 - **Syntax**: `!warns [@user]`
 
 ---
 
 #### 16. `!kick` (Alias: `!ban`)
+
 - **Description**: Immediately removes the targeted user from the WhatsApp group via Baileys `groupParticipantsUpdate`.
 - **Syntax**: `!kick [@user] [reason]`
 - **Example**: `!kick @491709999999 Unacceptable behavior` ➔ User is removed from group.
@@ -289,6 +312,7 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 17. `!tban`
+
 - **Description**: Temporarily bans a user by kicking them and scheduling an automated notification timer when the ban duration expires.
 - **Syntax**: `!tban <duration> [@user] [reason]`
 - **Supported Durations**: `10s` (seconds), `30m` (minutes), `12h` (hours), `1d` (days).
@@ -297,6 +321,7 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 18. `!mute`
+
 - **Description**: Stummschaltung (Mute). Because WhatsApp does not natively allow muting individual users in a group, **the bot enforces mutes by automatically deleting any new messages sent by the muted user** as soon as they arrive!
 - **Syntax**: `!mute [@user] [reason]`
 - **Example**: `!mute @491709999999 Flooding` ➔ Any future message from `@491709999999` is deleted instantly.
@@ -304,6 +329,7 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 19. `!tmute`
+
 - **Description**: Temporarily mutes a user for a specific duration. The bot auto-deletes their messages until the duration expires, after which the mute is lifted automatically.
 - **Syntax**: `!tmute <duration> [@user] [reason]`
 - **Example**: `!tmute 2h @491709999999 Cool down period`
@@ -311,18 +337,21 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 20. `!unmute`
+
 - **Description**: Removes the mute restriction from a user, allowing them to send messages again.
 - **Syntax**: `!unmute [@user]`
 
 ---
 
 #### 21. `!del` (Alias: `!delete`)
+
 - **Description**: Deletes the replied-to message immediately using WhatsApp's message deletion API.
 - **Syntax**: `!del` (must reply to a message)
 
 ---
 
 #### 22. `!approve`
+
 - **Description**: Whitelists a user. Approved users **completely bypass** all content locks, word blacklists, anti-spam rate limits, and captchas.
 - **Syntax**: `!approve [@user]`
 - **Example**: `!approve @491708888888` ➔ User can now post links, images, etc., even if locked.
@@ -330,6 +359,7 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 23. `!unapprove`
+
 - **Description**: Removes a user from the approved whitelist.
 - **Syntax**: `!unapprove [@user]`
 
@@ -340,6 +370,7 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 24. `!setrules`
+
 - **Description**: Updates the group's rules text directly from WhatsApp.
 - **Syntax**: `!setrules <text>`
 - **Example**: `!setrules 1. Be polite. 2. No advertising. 3. No NSFW content.`
@@ -347,18 +378,21 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 25. `!promote`
+
 - **Description**: Promotes a member to WhatsApp Group Admin.
 - **Syntax**: `!promote [@user]`
 
 ---
 
 #### 26. `!demote`
+
 - **Description**: Demotes a Group Admin back to regular member status.
 - **Syntax**: `!demote [@user]`
 
 ---
 
 #### 27. `!setwelcome`
+
 - **Description**: Sets the greeting message sent when a new member joins. Enables welcome greetings automatically.
 - **Placeholders**:
   - `{mention}` / `{user}` ➔ `@491701234567` (clickable mention)
@@ -375,12 +409,14 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 28. `!welcome`
+
 - **Description**: Displays the current welcome message template.
 - **Syntax**: `!welcome`
 
 ---
 
 #### 29. `!setgoodbye`
+
 - **Description**: Sets the message sent when a member leaves or is removed from the group.
 - **Placeholders**: `{mention}`, `{name}`, `{pushname}`, `{group}`, `{subject}`, `{title}`, `{count}`, `{members}`, `{rules}`, `{date}`, `{time}`.
 - **Syntax**: `!setgoodbye <text>`
@@ -388,12 +424,14 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 30. `!goodbye`
+
 - **Description**: Displays the current goodbye message template.
 - **Syntax**: `!goodbye`
 
 ---
 
 #### 31. `!lock`
+
 - **Description**: Locks a specific content type in the group. Any non-approved member attempting to post this content type will have their message deleted automatically.
 - **Syntax**: `!lock <type>`
 - **Example**: `!lock image`, `!lock url`, `!lock invite`, `!lock forwarded`
@@ -401,18 +439,21 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 32. `!unlock`
+
 - **Description**: Unlocks a previously locked content type.
 - **Syntax**: `!unlock <type>`
 
 ---
 
 #### 33. `!locks`
+
 - **Description**: Lists all currently active content locks in the group.
 - **Syntax**: `!locks`
 
 ---
 
 #### 34. `!save`
+
 - **Description**: Saves a reusable text note. Once saved, any user can retrieve it with `!get <name>` or simply by typing `#<name>` in the chat.
 - **Syntax**: `!save <name> <content>`
 - **Example**: `!save faq For support visit https://example.com`
@@ -420,6 +461,7 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 35. `!filter`
+
 - **Description**: Sets up an automated keyword responder. When a user message matches the trigger, the bot sends the reply.
 - **Syntax**: `!filter <trigger> <reply>`
 - **Example**: `!filter website Check out https://mywebsite.com`
@@ -427,210 +469,245 @@ These commands require **Group Admin** privileges.
 ---
 
 #### 36. `!stop`
+
 - **Description**: Deletes an auto-responder filter.
 - **Syntax**: `!stop <trigger>`
 
 ---
 
 #### 38. `!resetwarn` (Alias: `!rmwarn`)
+
 - **Description**: Resets/clears all warnings for a specific user.
 - **Syntax**: `!resetwarn [@user]` or `!rmwarn [@user]`
 
 ---
 
 #### 39. `!setwarnlimit`
+
 - **Description**: Sets the maximum warning threshold (1 to 20) before a penalty is executed.
 - **Syntax**: `!setwarnlimit <count>`
 
 ---
 
 #### 40. `!setwarnaction`
+
 - **Description**: Sets the penalty action when warning limit is reached (`mute`, `kick`, `ban`).
 - **Syntax**: `!setwarnaction <mute|kick|ban>`
 
 ---
 
 #### 41. `!whitelist` / `!approve`
+
 - **Description**: Adds a user to the group approved whitelist, bypassing moderation checks.
 - **Syntax**: `!whitelist [@user]`
 
 ---
 
 #### 42. `!unwhitelist` / `!unapprove`
+
 - **Description**: Removes a user from the group approved whitelist.
 - **Syntax**: `!unwhitelist [@user]`
 
 ---
 
 #### 43. `!whitelisted`
+
 - **Description**: Lists all whitelisted users in the group.
 - **Syntax**: `!whitelisted`
 
 ---
 
 #### 44. `!scan`
+
 - **Description**: Triggers an AI security scan on the group or replied message.
 - **Syntax**: `!scan`
 
 ---
 
 #### 45. `!autotranslate`
+
 - **Description**: Configures auto-translation settings for group messages.
 - **Syntax**: `!autotranslate <on|off>`
 
 ---
 
 #### 46. `!flood`
+
 - **Description**: Configures rate-limit flood protection settings.
 - **Syntax**: `!flood <max_messages> <window_seconds>`
 
 ---
 
 #### 47. `!newfed`
+
 - **Description**: Creates a new cross-group Ban Federation.
 - **Syntax**: `!newfed <name>`
 
 ---
 
 #### 48. `!joinfed`
+
 - **Description**: Connects the current group to a Ban Federation.
 - **Syntax**: `!joinfed <fed_id>`
 
 ---
 
 #### 49. `!leavefed`
+
 - **Description**: Disconnects the current group from its Ban Federation.
 - **Syntax**: `!leavefed`
 
 ---
 
 #### 50. `!fban`
+
 - **Description**: Bans a user across all groups linked to the active Ban Federation.
 - **Syntax**: `!fban [@user] [reason]`
 
 ---
 
 #### 51. `!unfban`
+
 - **Description**: Lifts a federation ban for a user.
 - **Syntax**: `!unfban <user_id>`
 
 ---
 
 #### 52. `!fedinfo`
+
 - **Description**: Displays details, statistics, and owner of a Ban Federation.
 - **Syntax**: `!fedinfo [fed_id]`
 
 ---
 
 #### 53. `!fbanlist`
+
 - **Description**: Lists all users currently banned in the federation.
 - **Syntax**: `!fbanlist`
 
 ---
 
 #### 54. `!fedadmins`
+
 - **Description**: Lists administrators of the Ban Federation.
 - **Syntax**: `!fedadmins`
 
 ---
 
 #### 55. `!removespamlinks`
+
 - **Description**: Toggles automatic deletion of invite links (`t.me`, `wa.me`, `signal`, etc.).
 - **Syntax**: `!removespamlinks <on|off>`
 
 ---
 
 #### 56. `!pin`
+
 - **Description**: Pins a message in the WhatsApp group.
 - **Syntax**: `!pin [loud]` (replying to a message)
 
 ---
 
 #### 57. `!unpin`
+
 - **Description**: Unpins the currently pinned message in the group.
 - **Syntax**: `!unpin`
 
 ---
 
 #### 58. `!unpinall`
+
 - **Description**: Unpins all pinned messages in the group.
 - **Syntax**: `!unpinall`
 
 ---
 
 #### 59. `!pinned`
+
 - **Description**: Shows the current pinned message in the group.
 - **Syntax**: `!pinned`
 
 ---
 
 #### 60. `!blacklist`
+
 - **Description**: Views or adds a word/pattern to the group word blacklist.
 - **Syntax**: `!blacklist [word]`
 
 ---
 
 #### 61. `!rmblacklist` / `!unblacklist`
+
 - **Description**: Removes a word from the group blacklist.
 - **Syntax**: `!rmblacklist <word>`
 
 ---
 
 #### 62. `!setblacklistaction`
+
 - **Description**: Sets penalty action when a blacklisted word is posted (`delete`, `warn`, `mute`, `kick`, `ban`).
 - **Syntax**: `!setblacklistaction <action>`
 
 ---
 
 #### 63. `!setlog`
+
 - **Description**: Sets a log channel for moderation events.
 - **Syntax**: `!setlog <jid>`
 
 ---
 
 #### 64. `!unsetlog`
+
 - **Description**: Removes the configured log channel.
 - **Syntax**: `!unsetlog`
 
 ---
 
 #### 65. `!slowmode`
+
 - **Description**: Sets chat rate limit delay between member messages.
 - **Syntax**: `!slowmode <10s|1m|off>`
 
 ---
 
 #### 66. `!settitle`
+
 - **Description**: Updates the WhatsApp group title/subject.
 - **Syntax**: `!settitle <new_title>`
 
 ---
 
 #### 67. `!setdescription`
+
 - **Description**: Updates the WhatsApp group description text.
 - **Syntax**: `!setdescription <text>`
 
 ---
 
 #### 68. `!setphoto`
+
 - **Description**: Updates the group icon/avatar.
 - **Syntax**: `!setphoto` (replying to an image)
 
 ---
 
 #### 69. `!mode`
+
 - **Description**: Configures bot notification mode (`quiet` vs `normal`).
 - **Syntax**: `!mode <quiet|normal>`
 
 ---
 
 #### 70. `!unapproveall`
+
 - **Description**: Clears all whitelisted user approvals in the group.
 - **Syntax**: `!unapproveall`
 
 ---
 
 #### 71. `!reports`
+
 - **Description**: Enables or disables member message reporting (`!report`).
 - **Syntax**: `!reports <on|off>`
 
@@ -639,6 +716,7 @@ These commands require **Group Admin** privileges.
 ## 🔒 Content Locks & Security Controls
 
 Content locks allow administrators to restrict specific media or text types. When a restricted message type is posted:
+
 1. The message is **deleted instantly**.
 2. A notice is posted: `🔒 Message deleted: Images are locked in this group.`
 3. If configured, a secondary penalty (Warn, Kick, Ban) is applied to the sender.
@@ -667,6 +745,7 @@ Content locks allow administrators to restrict specific media or text types. Whe
 The Warning Engine tracks user infractions (manual warnings via `!warn`, or automatic warnings from blacklisted words, toxicity detection, or flood protection).
 
 ### Features
+
 - **Max Warnings**: Threshold (1 to 20, default 3).
 - **Max Action**: Penalty executed upon reaching threshold (`mute`, `kick`, `ban`). Warnings reset to 0 after penalty.
 - **Warning Decay (`decay_hours`)**: Configurable expiration window (e.g. 24 hours). Warnings older than `decay_hours` automatically expire and vanish from the user's warning count, giving reformed users a fresh start!
@@ -676,7 +755,9 @@ The Warning Engine tracks user infractions (manual warnings via `!warn`, or auto
 ## 👋 Welcome Greetings & Captcha Verification
 
 ### Welcome & Goodbye Greetings
+
 When a new participant joins (`action === 'add'`) or leaves (`action === 'remove'`), the bot generates a dynamic message substituting template tags:
+
 - `{mention}` / `{user}` ➔ Clickable mention using configured Name Priority
 - `{name}` ➔ `491701234567` (User ID / Phone digits)
 - `{pushname}` ➔ WhatsApp Profile Pushname
@@ -687,6 +768,7 @@ When a new participant joins (`action === 'add'`) or leaves (`action === 'remove
 - `{time}` ➔ Current Time (e.g. `10:15`)
 
 Farewell (Goodbye) messages automatically include the exact departure reason:
+
 - 🚶 **Left voluntarily**
 - ⏱️ **Captcha verification timed out**
 - 🚫 **Banned** (with ban reason)
@@ -695,7 +777,9 @@ Farewell (Goodbye) messages automatically include the exact departure reason:
 - 🔇 **Removed by an admin**
 
 ### User Addressing & Name Format Priority
+
 Configure how members are mentioned in bot responses and greeting messages:
+
 - **Name Priority Order**:
   1. `Contact Name > Pushname > Phone Number` (Default)
   2. `Pushname > Contact Name > Phone Number`
@@ -703,7 +787,9 @@ Configure how members are mentioned in bot responses and greeting messages:
 - **Fallback**: Select between `Phone Number` (+49...) or Generic (`@User`) when name information is missing.
 
 ### Captcha Verification & DM Resolution
+
 Protect your group against automated spam accounts joining via invite links:
+
 - **Challenge Modes**: Security Code (e.g. `M5UAY`), Math Problem (`7 + 4 = ?`), or Button Challenge (`pass`).
 - **Delivery Target**: Group Chat or **Private Chat (DM)**.
 - **Private DM Resolution**: When configured for Private Chat, challenges are sent via DM. Users can reply with the security code directly in their private chat with the bot. The bot verifies them instantly, cancels the kick timer, sends a confirmation DM, and posts a welcome notice in the group.
@@ -711,22 +797,26 @@ Protect your group against automated spam accounts joining via invite links:
 - **Timeout**: Configurable timeout (30s–600s, default 120s). Users who fail to verify in time are automatically removed with a timeout notification.
 
 ### Custom Command Handler Modes
+
 Create custom group commands (`!wifi`, `!faq`, `!socials`) with three execution types:
+
 1. 🤖 **Auto Reply**: Bot sends an automated text response.
 2. 🏠 **HA / Webhook**: No automated bot reply is sent; the event is forwarded to Home Assistant / Webhooks for custom automation handling. Still appears in `!help`.
 3. 🔗 **Alias**: Redirects execution to execute another built-in or custom command target.
-
 
 ---
 
 ## 📝 Notes & Auto-Responder Filters
 
 ### Notes System
+
 Save frequently requested information (Wi-Fi passwords, server IPs, links) using `!save <name> <content>`.
+
 - Members can query notes via `!get <name>`.
 - **Auto-Trigger**: Simply typing `#<name>` (e.g. `#wifi` or `#rules`) in any message automatically triggers the bot to post the note content!
 
 ### Auto-Responder Filters
+
 Set up keyword triggers using `!filter <trigger> <reply>`. Supports exact matches and regular expressions.
 
 ---
@@ -751,19 +841,22 @@ Configure an **OpenAI API Key** or **Gemini API Key** in the Addon UI to unlock 
 ## 📦 External Blocklists & Filter Subscriptions (GitHub Sync)
 
 Import external YAML filter blocklists (compatible with **AegisBot** standard filter definitions):
+
 - **GitHub Auto-Sync**: Automatically syncs raw YAML rule sets (e.g. `filters/default.yaml`) from GitHub repositories.
 - **1-Click Import & Export**: Import and export complete group configurations as JSON.
-
 
 ---
 
 ## ⚡ Anti-Raid & Flood Protection
 
 ### Flood Protection (Anti-Spam Rate Limit)
+
 Uses a sliding-window tracker per user (`groupId:userId`). If a user sends more than `max_messages` within `window_seconds` (e.g. 5 messages in 5 seconds), their extra messages are stopped and a penalty (Mute/Kick) is issued.
 
 ### Anti-Raid Shield
+
 Tracks join velocity across the whole group (`max_joins` within `window_seconds`). If a botnet or raid attempt is detected (e.g. 10 joins in 10 seconds), the bot automatically puts the group in **Lockdown Mode**:
+
 1. Sets group send permissions to **Announcement Mode** (only admins can send messages) via `session.sock.groupSettingUpdate(groupId, 'announcement')`.
 2. Posts an urgent alert in the group.
 
@@ -772,6 +865,7 @@ Tracks join velocity across the whole group (`max_joins` within `window_seconds`
 ## 🌐 Global Ban Federations
 
 Cluster multiple WhatsApp groups into a shared **Ban Federation**:
+
 - When a user is banned in one group of the federation, their ID is registered in the central federation ban list.
 - If that user joins or posts in any other group linked to the same federation, they are **automatically banned immediately**!
 - **⚡ Spam Link Guard Synergy**: When `!removespamlinks on` is active in a federated group, any member posting `t.me` or `wa.me` spam invite links is deleted AND automatically **Federation-Banned (`!fban`)** across all linked groups in the network!
@@ -816,7 +910,5 @@ The Group Moderation Engine includes an **Autonomous Test Suite** accessible via
   - **Safe-Only Commands**: Restricts automated testing to read-only diagnostic commands (`!rules`, `!help`, `!notes`, `!filters`, `!warns`, `!locks`, `!info`) to avoid accidental kicks, bans, or mutes in active production groups.
 - **Live Output Streaming**: Renders real-time log events in the modal as commands are dispatched and verified.
 - **Group Verification Report**: Formats and dispatches a comprehensive Markdown test summary report to the target WhatsApp group upon completion.
-
-
 
 - **AegisBot Project**: [https://github.com/FaserF/AegisBot](https://github.com/FaserF/AegisBot)

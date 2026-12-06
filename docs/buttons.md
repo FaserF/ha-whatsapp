@@ -58,6 +58,7 @@ If you already have existing automations using `whatsapp.send_buttons` or `notif
 3. Save
 
 ### How it works:
+
 * Every `whatsapp.send_buttons` or `notify` button call is automatically converted into a native WhatsApp **Poll** under the hood.
 * The message text and footer are mapped to the poll question.
 * The buttons (`displayText` / `text`) become the selectable poll options.
@@ -74,8 +75,8 @@ This gives you **100% backwards compatibility** with existing button automations
 > **IMPORTANT:**
 > **Why do buttons fail to render on official WhatsApp mobile / desktop clients?**
 >
-> WhatsApp (Meta) deprecated and disabled legacy MD / multi-device protobuf buttons (`buttonsMessage`, `templateMessage`, `interactiveMessage`) for standard web/linked-device multi-device clients. 
-> 
+> WhatsApp (Meta) deprecated and disabled legacy MD / multi-device protobuf buttons (`buttonsMessage`, `templateMessage`, `interactiveMessage`) for standard web/linked-device multi-device clients.
+>
 > When sending legacy buttons via the Web multi-device protocol (Baileys), WhatsApp's servers strip or reject the interactive button layout on modern WhatsApp clients (iOS, Android, WhatsApp Web/Desktop), causing the recipient to receive only the message body / header with no clickable buttons rendered.
 >
 > **Recommended Alternative: Interactive Polls (`whatsapp.send_poll`)** 📊
@@ -97,19 +98,22 @@ data:
 ## ⚠️ Limitations & Account Behavior
 
 ### 1. WhatsApp Button Support
+
 Buttons are officially restricted by Meta exclusively to **WhatsApp Cloud API (Official Business API)**. On linked-device Web sessions (used by this addon and Baileys), button protobuf rendering is not supported by WhatsApp mobile clients.
 
 ### 2. The 3-Button Limit
+
 Even where supported, WhatsApp restricts button messages to a maximum of 3 buttons.
 
 ### 3. Client Rendering
+
 On modern mobile clients, button messages render only as plain text header/message.
 
 ### 4. Interactive Polls as Universal Replacement
+
 Polls (`whatsapp.send_poll`) trigger `whatsapp_message_received` or poll update events when selected and work seamlessly without account restrictions.
 
 For a simple yes/no, an emoji reaction to the sent message also works. See [Reaction as a Quick Reply](events.md#5-reaction-as-a-quick-reply).
-
 
 ---
 
@@ -135,5 +139,5 @@ _The integration will automatically pick up the first 3 buttons and map `text` t
 
 ## 🎛️ Home Assistant Button Entities
 
-*Note: This page describes sending Interactive Message Buttons in WhatsApp.* 
+_Note: This page describes sending Interactive Message Buttons in WhatsApp._
 If you are looking for the integration's native Home Assistant **Action Button Entities** (such as the **WhatsApp Reconnect** button or the **Diagnostic Test** button), you can find them in your Home Assistant device settings. See the [Troubleshooting Guide](troubleshooting.md) for more details.

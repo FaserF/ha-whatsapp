@@ -211,6 +211,7 @@ data:
 Add an **IF** node after the Webhook trigger:
 
 {% raw %}
+
 - **Condition**: `{{ $json.headers['x-webhook-token'] }}` equals `my-n8n-secret`
 {% endraw %}
 - **True** → continue processing
@@ -260,6 +261,7 @@ Key fields for n8n routing:
 ## 🔧 Example Workflows
 
 {% raw %}
+
 ### Auto-reply to a keyword
 
 ```text
@@ -302,6 +304,7 @@ Key fields for n8n routing:
 [HTTP Request] POST /send_message
     { "number": "491761234567", "message": "Good morning! Here is your daily summary ☀️" }
 ```
+
 {% endraw %}
 
 ---
@@ -309,6 +312,7 @@ Key fields for n8n routing:
 ## 🔢 Useful n8n Expressions
 
 {% raw %}
+
 | Goal | Expression |
 |---|---|
 | Sender phone number | `{{ $json.sender_number }}` |
@@ -316,6 +320,7 @@ Key fields for n8n routing:
 | Is group message? | `{{ $json.is_group }}` |
 | Media URL | `{{ $json.media_url }}` |
 | Message type | `{{ $json.type }}` |
+
 {% endraw %}
 
 ---
