@@ -888,7 +888,7 @@ The integration provides native Home Assistant entities to monitor and control t
 
 ## 💡 Acknowledgments & Inspiration
 
-The Group Moderation Engine, Content Locks, Security Federations, and Group Commands features in this project were inspired by the conceptual architecture of **Miss Rose** and **[AegisBot](https://github.com/FaserF/AegisBot)**.
+The Group Moderation Engine, Content Locks, Security Federations, and Group Commands features in this project were inspired by the conceptual architecture of **Miss Rose** and **AegisBot**.
 
 ---
 
@@ -911,4 +911,4 @@ The Group Moderation Engine includes an **Autonomous Test Suite** accessible via
 - **Live Output Streaming**: Renders real-time log events in the modal as commands are dispatched and verified.
 - **Group Verification Report**: Formats and dispatches a comprehensive Markdown test summary report to the target WhatsApp group upon completion.
 
-- **AegisBot Project**: [https://github.com/FaserF/AegisBot](https://github.com/FaserF/AegisBot)
+- **AegisBot Project**: Private companion repository (`FaserF/AegisBot`)
