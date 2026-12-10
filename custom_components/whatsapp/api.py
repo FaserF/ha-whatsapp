@@ -143,6 +143,9 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
     def is_allowed(self, target: str) -> bool:
         """Check if a target JID is allowed by the whitelist."""
         # Always allow messaging self (diagnostic and internal use)
+        if target and target.strip().lower() in ("self", "me"):
+            return True
+
         target_jid = self.ensure_jid(target)
         if target_jid and self.stats.get("my_number"):
             my_jid = self.ensure_jid(self.stats["my_number"])
@@ -192,38 +195,53 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
         """Ensure the target is a valid JID.
 
         Handles:
+        - 'self' and 'me' keywords (resolves to bot's own JID)
         - Aliases defined in recipient_aliases
-        - Full JIDs with @domain
+        - Full JIDs with @domain (@s.whatsapp.net, @lid, @g.us, @newsletter)
+        - Device-qualified JIDs (strips :device suffix to prevent 479 smax-invalid)
         - Old-style group IDs with hyphen (creator-timestamp)
         - Modern numeric group IDs (16+ digits)
-        - Phone numbers
+        - Phone numbers (strips formatting, trunk zeros, and device suffixes)
         """
         if not target:
             return target
 
-        target = target.strip()
+        stripped = target.strip()
+        if not stripped:
+            return target
+
+        target = stripped
+
+        # Handle 'self' and 'me' alias for current bot session JID
+        if target.lower() in ("self", "me"):
+            return self.get_my_jid()
 
         # Check aliases first
         if target in self.recipient_aliases:
             target = str(self.recipient_aliases[target]).strip()
+            if not target:
+                return target
+            if target.lower() in ("self", "me"):
+                return self.get_my_jid()
 
         # If it already has an @, assume it's a full JID (e.g. standard, group, or lid)
         if "@" in target:
-            # Clean leading +, spaces, parens, but wait - JIDs shouldn't have formatting.
-            # If the user passed something like "+49 151 12345678@s.whatsapp.net", we should clean it.
-            # But "12345-6789@g.us" shouldn't have its hyphen removed!
-            # Let's extract the domain and local part.
-            local_part, domain = target.rsplit("@", 1)
-            # Remove formatting from local part only, except hyphen for g.us group IDs?
-            # Actually, standard JIDs don't have spaces/parens. The issue says "before constructing @s.whatsapp.net".
-            # If it already has @, maybe we just strip spaces, parens, and + but KEEP hyphens.
+            # Clean leading +, spaces, parens
             clean_target = re.sub(r"[\s\(\)\+]", "", target)
-            return clean_target
+            # Strip device suffix (e.g. "12345:5@s.whatsapp.net" or "9876:2@lid"):
+            # recipient stanzas must use bare JIDs; device-qualified addressing is
+            # rejected by the WhatsApp server with smax-invalid (479).
+            clean_local, clean_domain = clean_target.rsplit("@", 1)
+            clean_local = clean_local.split(":")[0]
+            return f"{clean_local}@{clean_domain}"
 
         # Clean all non-digit characters, except hyphen for group IDs
         # We handle + and parens by just extracting digits and hyphens
-        # But wait, group IDs have one hyphen. Let's just remove specific formatting chars first.
         clean_target = re.sub(r"[\s\(\)\+]", "", target)
+
+        # Strip device suffix if passed without @ (e.g. "12345:2" -> "12345")
+        if ":" in clean_target:
+            clean_target = clean_target.split(":")[0]
 
         # If it contains exactly one hyphen and both parts are numeric,
         # it's likely an old-style group ID (creator-timestamp)
@@ -234,6 +252,8 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
 
         # Clean all non-digit characters for further analysis
         clean_number = "".join(filter(str.isdigit, clean_target))
+        if not clean_number:
+            return None
 
         # Handle European national trunk zero e.g. 490176... -> 49176...
         clean_number = re.sub(
@@ -668,9 +688,13 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
         number = self.stats.get("my_number")
         if not number:
             return None
-        if "@" in number:
-            return cast(str, number)
-        return f"{number.split(':')[0]}@s.whatsapp.net"
+        clean_num = str(number).strip()
+        if not clean_num or clean_num.lower() == "unknown":
+            return None
+        if "@" in clean_num:
+            local_part, domain = clean_num.rsplit("@", 1)
+            return f"{local_part.split(':')[0]}@{domain}"
+        return f"{clean_num.split(':')[0]}@s.whatsapp.net"
 
     def get_admin_jid(self) -> str | None:
         """Return the primary admin JID if configured in stats or options."""
@@ -963,6 +987,24 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
             except WhatsAppAuthError:
                 raise
             except Exception as e:
+                # 479 / smax-invalid is a deterministic server rejection of
+                # the stanza (typically malformed JID, e.g. device suffix on
+                # recipient, or stale device session in the addon).
+                # Retrying the identical payload immediately will never
+                # succeed and only burns time / log noise.
+                if "479" in str(e) or "smax" in str(e).lower():
+                    _LOGGER.error(
+                        "WhatsApp server rejected message stanza (479 "
+                        "smax-invalid) for target %s: %s. This indicates "
+                        "malformed addressing (e.g. device-qualified or "
+                        "LID/PN-mismatched JID) or a stale linked-device "
+                        "session in the addon; not retrying identical "
+                        "payload. Relink the device / update the addon "
+                        "if this persists.",
+                        args[0] if args else "?",
+                        e,
+                    )
+                    raise
                 last_error = e
                 # Check for rate limiting
                 if "429" in str(e):
