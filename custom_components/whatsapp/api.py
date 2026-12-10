@@ -218,7 +218,12 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
             # Actually, standard JIDs don't have spaces/parens. The issue says "before constructing @s.whatsapp.net".
             # If it already has @, maybe we just strip spaces, parens, and + but KEEP hyphens.
             clean_target = re.sub(r"[\s\(\)\+]", "", target)
-            return clean_target
+            # Strip device suffix (e.g. "12345:5@s.whatsapp.net"): recipient
+            # stanzas must use the bare JID; a device-qualified JID is
+            # malformed addressing and is rejected by the server (479).
+            clean_local, clean_domain = clean_target.rsplit("@", 1)
+            clean_local = clean_local.split(":")[0]
+            return f"{clean_local}@{clean_domain}"
 
         # Clean all non-digit characters, except hyphen for group IDs
         # We handle + and parens by just extracting digits and hyphens
@@ -669,7 +674,8 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
         if not number:
             return None
         if "@" in number:
-            return cast(str, number)
+            local, domain = str(number).rsplit("@", 1)
+            return f"{local.split(':')[0]}@{domain}"
         return f"{number.split(':')[0]}@s.whatsapp.net"
 
     def get_admin_jid(self) -> str | None:
@@ -964,6 +970,23 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
                 raise
             except Exception as e:
                 last_error = e
+                # 479 / smax-invalid is a deterministic server rejection of
+                # the stanza addressing (e.g. LID/PN mismatch after the
+                # WhatsApp LID migration). Retrying the identical payload
+                # cannot succeed, so fail fast with an actionable error.
+                if "479" in str(e) or "smax" in str(e).lower():
+                    _LOGGER.error(
+                        "WhatsApp server rejected message stanza (479 "
+                        "smax-invalid) for target %s: %s. This indicates "
+                        "malformed addressing (e.g. device-suffixed or "
+                        "LID/PN-mismatched JID) or a stale linked-device "
+                        "session in the addon; not retrying identical "
+                        "payload. Relink the device / update the addon "
+                        "if this persists.",
+                        args[0] if args else "?",
+                        e,
+                    )
+                    raise
                 # Check for rate limiting
                 if "429" in str(e):
                     # For 429, we wait longer
