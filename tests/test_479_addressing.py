@@ -20,8 +20,7 @@ def test_ensure_jid_strips_device_suffix() -> None:
     assert client.ensure_jid("123456789012345:12@lid") == "123456789012345@lid"
     # Bare JIDs and group IDs are unchanged.
     assert (
-        client.ensure_jid("49123456789@s.whatsapp.net")
-        == "49123456789@s.whatsapp.net"
+        client.ensure_jid("49123456789@s.whatsapp.net") == "49123456789@s.whatsapp.net"
     )
     assert client.ensure_jid("12345-6789@g.us") == "12345-6789@g.us"
 
