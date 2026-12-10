@@ -38,7 +38,6 @@ from homeassistant.helpers.device_registry import DeviceInfo
 
 from .const import DOMAIN
 from .helpers import is_connection_or_dns_error, normalize_media_url
-from .helpers import is_connection_or_dns_error
 from .helpers import safe_text as _safe_text
 
 _LOGGER = logging.getLogger(__name__)
