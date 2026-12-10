@@ -91,3 +91,69 @@ def test_479_is_not_retried() -> None:
 
     asyncio.run(run())
     assert func.await_count == 1
+
+
+def test_explicit_alias_takes_precedence_over_self_me() -> None:
+    """Configured recipient_aliases for self/me must not be overridden."""
+    client = WhatsAppApiClient(
+        host="http://localhost:8066",
+        recipient_aliases={"self": "491999888@s.whatsapp.net", "ME": "491777666@s.whatsapp.net"},
+    )
+    client.stats["my_number"] = "49151234567@s.whatsapp.net"
+    assert client.ensure_jid("self") == "491999888@s.whatsapp.net"
+    assert client.ensure_jid("me") == "491777666@s.whatsapp.net"
+    # Alias target is not the bot itself, so whitelist still applies.
+    client.whitelist = ["49151234567"]
+    assert client.is_allowed("self") is False
+    client.whitelist = ["491999888"]
+    assert client.is_allowed("self") is True
+
+
+def test_transport_error_with_479_substring_is_retried() -> None:
+    """Transient transport errors must retry even if text contains 479."""
+    import aiohttp
+
+    client = WhatsAppApiClient(host="http://localhost:8066")
+    client.retry_attempts = 1
+    func = AsyncMock(side_effect=aiohttp.ClientError("cannot connect 479 smax host"))
+
+    async def run() -> None:
+        try:
+            await client._send_with_retry(func, "49123@s.whatsapp.net", "hi")
+        except Exception:
+            pass
+
+    asyncio.run(run())
+    assert func.await_count == 2
+
+
+def test_479_inside_longer_number_is_not_deterministic() -> None:
+    """'479' as part of a longer digit string must not fail fast."""
+    client = WhatsAppApiClient(host="http://localhost:8066")
+    client.retry_attempts = 1
+    func = AsyncMock(side_effect=Exception("failed for 49147912345"))
+
+    async def run() -> None:
+        try:
+            await client._send_with_retry(func, "49123@s.whatsapp.net", "hi")
+        except Exception:
+            pass
+
+    asyncio.run(run())
+    assert func.await_count == 2
+
+
+def test_479_log_masks_recipient(caplog) -> None:
+    """Recipient must be masked in the 479 error log when masking enabled."""
+    import logging
+
+    client = WhatsAppApiClient(host="http://localhost:8066", mask_sensitive_data=True)
+    client.retry_attempts = 3
+    func = AsyncMock(side_effect=Exception("smax-invalid (479)"))
+    with caplog.at_level(logging.ERROR):
+        try:
+            asyncio.run(client._send_with_retry(func, "49151234567@s.whatsapp.net", "hi"))
+        except Exception:
+            pass
+    assert "49151234567@s.whatsapp.net" not in caplog.text
+    assert func.await_count == 1

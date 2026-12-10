@@ -38,6 +38,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 
 from .const import DOMAIN
 from .helpers import is_connection_or_dns_error, normalize_media_url
+from .helpers import is_connection_or_dns_error
 from .helpers import safe_text as _safe_text
 
 _LOGGER = logging.getLogger(__name__)
@@ -142,10 +143,10 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
 
     def is_allowed(self, target: str) -> bool:
         """Check if a target JID is allowed by the whitelist."""
-        # Always allow messaging self (diagnostic and internal use)
-        if target and target.strip().lower() in ("self", "me"):
-            return True
-
+        # 'self'/'me' are resolved by ensure_jid() (explicit recipient_aliases
+        # take precedence over the built-in shortcut) and then allowed below
+        # via the my_number comparison. Do not blanket-allow here: an explicit
+        # alias mapping "self" to a third party must still pass the whitelist.
         target_jid = self.ensure_jid(target)
         if target_jid and self.stats.get("my_number"):
             my_jid = self.ensure_jid(self.stats["my_number"])
@@ -212,17 +213,26 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
 
         target = stripped
 
-        # Handle 'self' and 'me' alias for current bot session JID
-        if target.lower() in ("self", "me"):
-            return self.get_my_jid()
-
-        # Check aliases first
+        # Explicitly configured recipient_aliases take precedence over the
+        # built-in 'self'/'me' shortcut, so a user mapping "self"/"me" to a
+        # specific number is not silently overridden by the session JID.
+        alias_value: Any = None
         if target in self.recipient_aliases:
-            target = str(self.recipient_aliases[target]).strip()
+            alias_value = self.recipient_aliases[target]
+        elif target.lower() in ("self", "me"):
+            for alias_key, configured in self.recipient_aliases.items():
+                if str(alias_key).strip().lower() == target.lower():
+                    alias_value = configured
+                    break
+        if alias_value is not None:
+            target = str(alias_value).strip()
             if not target:
                 return target
             if target.lower() in ("self", "me"):
                 return self.get_my_jid()
+        elif target.lower() in ("self", "me"):
+            # Built-in 'self'/'me' alias for current bot session JID
+            return self.get_my_jid()
 
         # If it already has an @, assume it's a full JID (e.g. standard, group, or lid)
         if "@" in target:
@@ -992,7 +1002,20 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
                 # recipient, or stale device session in the addon).
                 # Retrying the identical payload immediately will never
                 # succeed and only burns time / log noise.
-                if "479" in str(e) or "smax" in str(e).lower():
+                error_text = str(e)
+                # Transport/DNS/timeout errors are transient even if their
+                # message incidentally contains "479"/"smax" (e.g. a phone
+                # number or id in the URL); never fail fast on those.
+                is_transport_error = isinstance(
+                    e, (TimeoutError, OSError, aiohttp.ClientError)
+                ) or is_connection_or_dns_error(e)
+                # Word-boundary match so "479" inside a longer digit string
+                # (phone number/id) does not trigger the deterministic path.
+                is_deterministic_479 = bool(
+                    re.search(r"\b479\b", error_text)
+                    or re.search(r"smax-invalid|\bsmax\b", error_text, re.IGNORECASE)
+                )
+                if is_deterministic_479 and not is_transport_error:
                     _LOGGER.error(
                         "WhatsApp server rejected message stanza (479 "
                         "smax-invalid) for target %s: %s. This indicates "
@@ -1001,7 +1024,7 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
                         "session in the addon; not retrying identical "
                         "payload. Relink the device / update the addon "
                         "if this persists.",
-                        args[0] if args else "?",
+                        self.mask(str(args[0])) if args else "?",
                         e,
                     )
                     raise
