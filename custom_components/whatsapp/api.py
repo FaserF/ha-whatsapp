@@ -817,7 +817,7 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
                     else:
                         _LOGGER.warning("Fetch chats failed: status %s", resp.status)
             except Exception as e:
-                _LOGGER.error("Failed to fetch chats: %s", e)
+                _LOGGER.error("Failed to fetch chats: %s", e, exc_info=True)
         return {"total_chats": 0, "groups": [], "initial_chats_received": False}
 
     async def get_health(self) -> dict[str, Any]:
