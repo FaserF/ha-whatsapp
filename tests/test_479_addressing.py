@@ -97,7 +97,10 @@ def test_explicit_alias_takes_precedence_over_self_me() -> None:
     """Configured recipient_aliases for self/me must not be overridden."""
     client = WhatsAppApiClient(
         host="http://localhost:8066",
-        recipient_aliases={"self": "491999888@s.whatsapp.net", "ME": "491777666@s.whatsapp.net"},
+        recipient_aliases={
+            "self": "491999888@s.whatsapp.net",
+            "ME": "491777666@s.whatsapp.net",
+        },
     )
     client.stats["my_number"] = "49151234567@s.whatsapp.net"
     assert client.ensure_jid("self") == "491999888@s.whatsapp.net"
@@ -152,7 +155,9 @@ def test_479_log_masks_recipient(caplog) -> None:
     func = AsyncMock(side_effect=Exception("smax-invalid (479)"))
     with caplog.at_level(logging.ERROR):
         try:
-            asyncio.run(client._send_with_retry(func, "49151234567@s.whatsapp.net", "hi"))
+            asyncio.run(
+                client._send_with_retry(func, "49151234567@s.whatsapp.net", "hi")
+            )
         except Exception:
             pass
     assert "49151234567@s.whatsapp.net" not in caplog.text
