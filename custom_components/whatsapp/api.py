@@ -241,7 +241,11 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
             # recipient stanzas must use bare JIDs; device-qualified addressing is
             # rejected by the WhatsApp server with smax-invalid (479).
             clean_local, clean_domain = clean_target.rsplit("@", 1)
-            clean_local = clean_local.split(":")[0]
+            # Only strip device suffix for individual JIDs (@s.whatsapp.net, @lid)
+            # Group JIDs (@g.us) and Newsletters (@newsletter) must not be stripped
+            # as they may contain colons or other characters that are part of the ID.
+            if clean_domain in ("s.whatsapp.net", "lid"):
+                clean_local = clean_local.split(":")[0]
             return f"{clean_local}@{clean_domain}"
 
         # Clean all non-digit characters, except hyphen for group IDs
