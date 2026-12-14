@@ -734,8 +734,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
         except (ImportError, AttributeError):
             return await self.async_step_user()
 
-        # Check if either stable or edge is installed
-        for slug in [ADDON_STABLE_SLUG, ADDON_EDGE_SLUG]:
+        # Check if stable, edge, or local dev add-on is installed
+        for slug in [ADDON_STABLE_SLUG, ADDON_EDGE_SLUG, "local_whatsapp"]:
             addon_manager = await self._async_get_addon_manager(slug)
             if addon_manager is None:
                 continue
