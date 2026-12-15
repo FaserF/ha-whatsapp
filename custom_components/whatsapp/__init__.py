@@ -62,6 +62,7 @@ from .const import (
     EVENT_MESSAGE_SENT,
 )
 from .coordinator import WhatsAppDataUpdateCoordinator
+from .ha_sentinel_discovery import async_register_with_ha_sentinel
 from .helpers import is_connection_or_dns_error
 
 _LOGGER = getLogger(__name__)
@@ -634,6 +635,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(entry.add_update_listener(async_update_options))
 
+    entry.async_create_background_task(
+        hass,
+        async_register_with_ha_sentinel(hass, entry),
+        f"{entry.domain}_ha_sentinel_discovery",
+    )
     return True
 
 
