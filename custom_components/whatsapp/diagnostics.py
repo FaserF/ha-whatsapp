@@ -47,6 +47,8 @@ TO_REDACT = {
     "webhook_url",
     "webhook_secret",
 }
+ISSUE_KEYS_TO_REDACT = {"error"}
+
 
 
 async def async_get_config_entry_diagnostics(

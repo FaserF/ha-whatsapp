@@ -40,6 +40,7 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
+    UpdateFailedUnreachable,
 )
 from homeassistant.util import dt as dt_util
 
@@ -208,7 +209,7 @@ class WhatsAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):  # t
             translation_placeholders={"error": str(err_or_details)},
         )
         _LOGGER.debug("Error communicating with WhatsApp API: %s", err_or_details)
-        raise UpdateFailed(f"Addon unreachable: {err_or_details}")
+        raise UpdateFailedUnreachable(f"Addon unreachable: {err_or_details}")
 
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch fresh data from the WhatsApp addon.
