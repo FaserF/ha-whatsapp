@@ -28,3 +28,6 @@ permissions:
   - resolve
   - autofix
   - pause
+
+pages:
+  enabled: true
