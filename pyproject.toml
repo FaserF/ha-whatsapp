@@ -9,6 +9,8 @@ packages = [{include = "custom_components"}]
 [tool.poetry.dependencies]
 python = ">=3.12,<3.16"
 # Add actual dependencies here
+aiohttp = "^3.9"
+homeassistant = "^2024.11.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.0"
