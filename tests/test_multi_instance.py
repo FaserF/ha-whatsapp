@@ -50,6 +50,10 @@ async def test_multi_instance_setup(hass: HomeAssistant) -> None:
         # Scan step (already connected mock)
         # result2 is already the result of the flow because connect()=True
         # skipped the scan form
+        if result2.get("step_id") == "privacy":
+            result2 = await hass.config_entries.flow.async_configure(
+                result2["flow_id"], {"privacy_accepted": True}
+            )
         assert result2["type"] == FlowResultType.CREATE_ENTRY
         assert result2["title"] == "WhatsApp (49123456789)"
         assert result2["result"].unique_id == "49123456789"
@@ -83,6 +87,10 @@ async def test_multi_instance_setup(hass: HomeAssistant) -> None:
             {"host": "http://localhost:8066", "api_key": "key2"},
         )
         # Scan step
+        if result2.get("step_id") == "privacy":
+            result2 = await hass.config_entries.flow.async_configure(
+                result2["flow_id"], {"privacy_accepted": True}
+            )
         assert result2["type"] == FlowResultType.CREATE_ENTRY
         assert result2["title"] == "WhatsApp (49987654321)"
         assert result2["result"].unique_id == "49987654321"

@@ -56,6 +56,8 @@ async def test_repair_flow_reconnect_success() -> None:
 
         result = await flow.async_step_confirm({})
 
+        if result.get("step_id") == "privacy":
+            result = await flow.async_step_privacy({"privacy_accepted": True})
         assert result["type"] == FlowResultType.CREATE_ENTRY
 
         # Verify issue is cleared
@@ -87,6 +89,8 @@ async def test_repair_flow_session_expired_triggers_reauth() -> None:
 
         result = await flow.async_step_confirm({})
 
+        if result.get("step_id") == "privacy":
+            result = await flow.async_step_privacy({"privacy_accepted": True})
         assert result["type"] == FlowResultType.CREATE_ENTRY
         mock_delete_issue.assert_called_with(hass, DOMAIN, "session_expired")
         assert hass.async_create_task.called

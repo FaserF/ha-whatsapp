@@ -107,6 +107,9 @@
       "unknown": "An unexpected error occurred.",
       "not_loaded": "Not loaded.",
       "passkey_remove_required": "Setup paused. Please remove all passkeys from WhatsApp (Settings → Account → Passkeys → Remove all), then start the setup again."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration..."
     }
   },
   "options": {

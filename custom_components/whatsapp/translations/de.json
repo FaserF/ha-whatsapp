@@ -107,6 +107,9 @@
       "unknown": "Ein unerwarteter Fehler ist aufgetreten.",
       "not_loaded": "Nicht geladen.",
       "passkey_remove_required": "Einrichtung pausiert. Bitte entferne alle Passkeys in WhatsApp (Einstellungen → Konto → Passkeys → Alle löschen) und starte die Einrichtung erneut."
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
     }
   },
   "options": {
