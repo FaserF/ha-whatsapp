@@ -40,8 +40,13 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
-    UpdateFailedUnreachable,
 )
+
+# Backward compatibility: UpdateFailedUnreachable may not exist in newer HA versions
+try:
+    from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable  # type: ignore
+except ImportError:  # pragma: no cover
+    UpdateFailedUnreachable = UpdateFailed
 from homeassistant.util import dt as dt_util
 
 from .api import WhatsAppApiClient, WhatsAppAuthError
