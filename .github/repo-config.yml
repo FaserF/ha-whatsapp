@@ -1,0 +1,33 @@
+# Hermes Fleet Configuration
+type: ha-integration
+ha_integration:
+  domain: whatsapp
+  categories:
+  - messaging_notifications.chat_apps
+  min_ha_version: 2026.11.0
+profile: full
+openhands:
+  enabled: true
+  auto_triage: true
+  interactive_commands: true
+code_review:
+  enabled: true
+releases:
+  enabled: true
+  release_sync:
+    enabled: true
+    counterpart_repo: FaserF/hassio-addons
+    counterpart_type: ha-addon
+    counterpart_app: whatsapp
+permissions:
+  allow_collaborators: true
+  public_actions:
+  - review
+  - help
+  restricted_actions:
+  - resolve
+  - autofix
+  - pause
+
+pages:
+  enabled: true
