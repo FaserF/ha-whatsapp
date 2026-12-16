@@ -70,16 +70,9 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
         # with the Addon dashboard
         if not self.hass.config_entries.async_entries(DOMAIN):
             self.session_id = "default"
-        # Check if we are running in Hass.io
-        is_hassio_env = False
-        try:
-            from homeassistant.components.hassio import (  # type: ignore[attr-defined]
-                is_hassio,
-            )
+        from .config_flow_base import is_hassio_environment
 
-            is_hassio_env = is_hassio(self.hass)
-        except (ImportError, AttributeError):
-            _LOGGER.debug("Hass.io component not found or is_hassio missing")
+        is_hassio_env = is_hassio_environment(self.hass)
 
         if (
             user_input is None
