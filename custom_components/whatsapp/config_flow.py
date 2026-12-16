@@ -28,6 +28,7 @@ except ImportError:
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .api import WhatsAppApiClient
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_API_KEY,
     CONF_BUTTONS_AS_POLLS,
@@ -49,7 +50,7 @@ ADDON_EDGE_SLUG = "7da084a7_whatsapp_edge"
 ADDON_NAME = "WhatsApp"
 
 
-class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg, misc]
+class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg, misc]
     """Handle a config flow for HA WhatsApp."""
 
     VERSION = 1
@@ -1018,7 +1019,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 reason="reauth_successful",
             )
 
-        return self.async_create_entry(
+        return await self.async_finish_with_privacy(
             title=f"WhatsApp ({my_number})" if my_number else "WhatsApp",
             data=entry_data,
         )
@@ -1181,7 +1182,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 or self.discovery_info.get("host")
                 or ""
             )
-            return self.async_create_entry(
+            return await self.async_finish_with_privacy(
                 title=f"WhatsApp ({my_number})" if my_number else "WhatsApp",
                 data={
                     "session_id": self.session_id,
@@ -1210,7 +1211,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
         )
 
 
-class OptionsFlowHandler(config_entries.OptionsFlow):  # type: ignore[misc]
+class OptionsFlowHandler(BaseOptionsFlow):  # type: ignore[misc]
     """WhatsApp Options Flow Handler."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:

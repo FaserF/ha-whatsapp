@@ -81,6 +81,10 @@ async def test_form(hass: HomeAssistant) -> None:
         )
         await hass.async_block_till_done()
 
+    if result3.get("step_id") == "privacy":
+        result3 = await hass.config_entries.flow.async_configure(
+            result3["flow_id"], {"privacy_accepted": True}
+        )
     assert result3["type"] == FlowResultType.CREATE_ENTRY
     assert result3["title"] == "WhatsApp"
     # The config flow now generates a session_id

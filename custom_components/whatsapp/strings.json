@@ -76,6 +76,13 @@
           "api_key": "API Token (from Addon UI)"
         },
         "description": "Update the host URL or API key for your WhatsApp Addon and re-link your session."
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
       }
     },
     "error": {
@@ -87,7 +94,8 @@
       "rate_limit": "Too many requests. Please wait 15 minutes and try again.",
       "qr_timeout": "QR code generation timed out or failed. Please check the addon log, ensure it is online, and click Submit to try again.",
       "passkey_timeout": "Passkey approval was not received within 2 minutes. Open WhatsApp on your phone and look for a passkey/notification prompt, then click Submit to try again.",
-      "unknown": "Unexpected error"
+      "unknown": "Unexpected error",
+      "privacy_required": "Please confirm the data processing notice to continue."
     },
     "abort": {
       "already_configured": "Device is already configured",
