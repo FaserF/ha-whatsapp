@@ -39,10 +39,7 @@ def _extract_custom_block(readme_path: Path) -> str:
     # Safe migration: preserve existing README body (strip leading title/badges) when markers are absent
     body = re.sub(r"^\s*<p[^>]*>.*?</p>\s*", "", text, flags=re.DOTALL)
     body = re.sub(r"^#\s+[^\n]+\n+", "", body)
-    lines = [
-        ln for ln in body.splitlines()
-        if not ln.strip().startswith("[![")
-    ]
+    lines = [ln for ln in body.splitlines() if not ln.strip().startswith("[![")]
     return "\n".join(lines).strip()
 
 
@@ -83,13 +80,17 @@ def _build_badges(
 
 def _build_quick_links(repo_slug: str, docs_url: str, has_support: bool) -> str:
     links = [
-        f"[📖 Docs]({docs_url})" if docs_url else f"[📖 Repository](https://github.com/{repo_slug})",
+        f"[📖 Docs]({docs_url})"
+        if docs_url
+        else f"[📖 Repository](https://github.com/{repo_slug})",
         "[✨ Features](#-features)",
         "[📦 Installation](#-installation)",
         "[🐛 Issues](https://github.com/" + repo_slug + "/issues)",
         "[🛡️ Security](SECURITY.md)",
         "[🤝 Contributing](#-contributing)",
-        "[❤️ Support](#-support-this-project)" if has_support else "[💬 Discussions](https://github.com/" + repo_slug + "/discussions)",
+        "[❤️ Support](#-support-this-project)"
+        if has_support
+        else "[💬 Discussions](https://github.com/" + repo_slug + "/discussions)",
         "[📄 License](#-license)",
     ]
     row1 = " | ".join(links[:4])
@@ -142,19 +143,31 @@ def _build_installation(
     )
 
 
-def _resolve_sponsors(cfg: dict[str, Any], readme_cfg: dict[str, Any], owner: str) -> dict[str, Any]:
+def _resolve_sponsors(
+    cfg: dict[str, Any], readme_cfg: dict[str, Any], owner: str
+) -> dict[str, Any]:
     raw = cfg.get("sponsors") if isinstance(cfg.get("sponsors"), dict) else {}
     is_faserf = owner.lower() == "faserf"
     default_on = is_faserf and (
-        bool(readme_cfg.get("show_support", True)) if "show_support" in readme_cfg else True
+        bool(readme_cfg.get("show_support", True))
+        if "show_support" in readme_cfg
+        else True
     )
     enabled = bool(raw.get("enabled", default_on))
     if readme_cfg.get("show_support") is False:
         enabled = False
     return {
         "enabled": enabled,
-        "github": str(raw.get("github") or readme_cfg.get("sponsor_github") or ("FaserF" if is_faserf else "")),
-        "paypal": str(raw.get("paypal") or readme_cfg.get("sponsor_paypal") or ("FaserF" if is_faserf else "")),
+        "github": str(
+            raw.get("github")
+            or readme_cfg.get("sponsor_github")
+            or ("FaserF" if is_faserf else "")
+        ),
+        "paypal": str(
+            raw.get("paypal")
+            or readme_cfg.get("sponsor_paypal")
+            or ("FaserF" if is_faserf else "")
+        ),
         "kofi": str(raw.get("kofi") or readme_cfg.get("sponsor_kofi") or ""),
         "custom_markdown": str(raw.get("custom_markdown") or ""),
     }
@@ -183,13 +196,15 @@ def _build_support_section(sp: dict[str, Any]) -> str:
         "## ❤️ Support This Project\n\n"
         "> I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. "
         "Every donation helps keep open-source projects independent and 100% free.\n\n"
-        "<div align=\"center\">\n\n"
+        '<div align="center">\n\n'
         + "&nbsp;&nbsp;\n".join(badges)
         + "\n\n</div>\n<!-- readme:support-end -->"
     )
 
 
-def _detect_repo_slug(repo_root: Path, repo_name: str, readme_cfg: dict[str, Any]) -> str:
+def _detect_repo_slug(
+    repo_root: Path, repo_name: str, readme_cfg: dict[str, Any]
+) -> str:
     if readme_cfg.get("repo_slug"):
         return str(readme_cfg["repo_slug"])
     try:
@@ -208,7 +223,9 @@ def _detect_repo_slug(repo_root: Path, repo_name: str, readme_cfg: dict[str, Any
     env_repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     if env_repo and "/" in env_repo:
         return env_repo
-    owner = str(readme_cfg.get("owner") or os.environ.get("GITHUB_REPOSITORY_OWNER") or "FaserF")
+    owner = str(
+        readme_cfg.get("owner") or os.environ.get("GITHUB_REPOSITORY_OWNER") or "FaserF"
+    )
     return f"{owner}/{repo_name}"
 
 
@@ -232,13 +249,17 @@ def render_readme(repo_root: Path) -> str:
     tagline = str(readme_cfg.get("tagline") or "").strip()
     logo = str(readme_cfg.get("logo") or "").strip()
     pages_cfg = cfg.get("pages") if isinstance(cfg.get("pages"), dict) else {}
-    docs_url = str(readme_cfg.get("docs_url") or pages_cfg.get("site_url") or "").strip()
+    docs_url = str(
+        readme_cfg.get("docs_url") or pages_cfg.get("site_url") or ""
+    ).strip()
     if not docs_url and pages_cfg.get("enabled"):
         docs_url = f"https://{owner.lower()}.github.io/{slug_repo}/"
     zip_name = str(readme_cfg.get("zip_name") or (f"{domain}.zip" if domain else ""))
     sponsors = _resolve_sponsors(cfg, readme_cfg, owner)
     show_support = bool(sponsors["enabled"])
-    show_agent_commands = bool(readme_cfg.get("show_agent_commands", owner.lower() == "faserf"))
+    show_agent_commands = bool(
+        readme_cfg.get("show_agent_commands", owner.lower() == "faserf")
+    )
     show_quick_links = bool(readme_cfg.get("quick_links", True))
 
     header_parts: list[str] = [f"# {title}"]
