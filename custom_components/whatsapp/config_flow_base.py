@@ -7,7 +7,9 @@ import os
 from typing import Any
 
 
-async def probe_candidate_hosts(candidates: list[str], port: int, timeout: float = 0.3) -> str | None:
+async def probe_candidate_hosts(
+    candidates: list[str], port: int, timeout: float = 0.3
+) -> str | None:
     """Probe a prioritized list of candidate hostnames and return the first reachable host."""
     for candidate in candidates:
         try:
@@ -75,7 +77,9 @@ def discover_companion_entries(
     for domain, fields in targets.items():
         for entry in hass.config_entries.async_entries(domain):
             merged = {**entry.data, **entry.options}
-            extracted = {f: merged.get(f) for f in fields if merged.get(f) not in (None, "")}
+            extracted = {
+                f: merged.get(f) for f in fields if merged.get(f) not in (None, "")
+            }
             if extracted:
                 found[domain] = extracted
                 break
