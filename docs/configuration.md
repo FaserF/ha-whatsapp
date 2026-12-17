@@ -57,9 +57,10 @@ These settings control the engine (the WhatsApp browser bridge).
 - **Media Folder**: Set to `/media/whatsapp` to permanently save incoming photos/videos. If left blank, files are deleted after 24h.
 - **Mark Online**: If enabled, your WhatsApp status will show "Online" as long as the App is running.
 - **Sync Full History**: (Default: `false`) Set to `true` to synchronize full historical chats and message history from WhatsApp upon initial pairing or reconnection. _Note: Increases RAM, bandwidth, and initial load time._
-- **UI Auth**: Optional password protection for the Web UI.
-  - **Security Layer**: If `UI_Auth` is enabled, the App automatically bypasses the password check when accessed via **Home Assistant Ingress** (trusted).
-  - **External Protection**: If `UI_Auth` is disabled, the App restricts access to private network ranges and Ingress only, blocking external (public) access by default for safety.
+- **UI Auth**: Optional password protection or native **OpenID Connect (OIDC) SSO** for the Web UI.
+  - **Security Layer**: If `UI_Auth` or OIDC is enabled, the App automatically bypasses login when accessed via **Home Assistant Ingress** (trusted). API requests (`X-Auth-Token`) and webhooks remain unaffected.
+  - **Native OIDC SSO**: Works out of the box with **[Home Assistant OIDC Provider (`hass-oidc-server`)](https://github.com/ganhammar/hass-oidc-server)** ([FaserF fork](https://github.com/FaserF/hass-oidc-server)) or any standard OIDC IdP. Register `<your-url>/api/auth/oidc/callback` as redirect URI; enable `oidc_force_sso` for automatic SSO redirect (`?local=1` for break-glass OTP/password login).
+  - **External Protection**: If neither `UI_Auth` nor OIDC is enabled, the App restricts access to private network ranges and Ingress only, blocking external (public) access by default for safety.
 - **Message Send Interval**: (Default: `1000ms`) The time to wait between sending messages. Increase this if you experience connection drops during high message volume.
 - **Group Fetch Interval**: (Default: `300000ms` / 5 minutes) How often the app refreshes the group list from WhatsApp servers.
 - **Group Fetch Cooldown (Error)**: (Default: `60000ms` / 1 minute) The back-off time after a failed group fetch before trying again.
@@ -87,6 +88,17 @@ When running the App as a standalone Docker container (outside Home Assistant OS
 | `MASK_SENSITIVE_DATA`                | `false`          | Boolean    | Mask phone numbers and message content in log outputs.                                                              |
 | `UI_AUTH_ENABLED`                    | `false`          | Boolean    | Enable HTTP Basic Auth for Web UI access.                                                                           |
 | `UI_AUTH_PASSWORD`                   | `""`             | String     | Password for Web UI access (Username is always `admin`).                                                            |
+| `OIDC_ENABLED`                       | `false`          | Boolean    | Enable native OpenID Connect (PKCE S256) Single Sign-On for the Web UI.                                             |
+| `OIDC_FORCE_SSO`                     | `false`          | Boolean    | Auto-redirect unauthenticated browsers to `/api/auth/oidc/login` (`?local=1` bypasses for break-glass login).       |
+| `OIDC_PROVIDER_NAME`                 | `SSO via OIDC`   | String     | Display label shown on the SSO login button.                                                                        |
+| `OIDC_ISSUER_URL`                    | `""`             | String     | Base OIDC issuer URL (e.g. `https://ha.example.com/oidc` for [hass-oidc-server](https://github.com/ganhammar/hass-oidc-server)). |
+| `OIDC_CLIENT_ID`                     | `""`             | String     | Client ID registered in your OIDC provider.                                                                         |
+| `OIDC_CLIENT_SECRET`                 | `""`             | String     | Optional client secret for confidential clients (leave empty for public PKCE clients).                              |
+| `OIDC_REDIRECT_URI`                  | `""`             | String     | Optional explicit callback URL (defaults to `<origin>/api/auth/oidc/callback`).                                    |
+| `OIDC_SCOPES`                        | `openid profile email groups` | String | Space-separated OIDC scopes.                                                                                   |
+| `OIDC_ALLOWED_EMAILS`                | `""`             | String     | Comma-separated email allowlist (matches `email` and `emails[]`).                                                   |
+| `OIDC_ALLOWED_GROUPS`                | `""`             | String     | Comma-separated OIDC group allowlist.                                                                               |
+| `OIDC_ADMIN_GROUPS`                  | `owner,admin`    | String     | Comma-separated OIDC groups mapped to `superadmin` (empty grants all OIDC users).                                   |
 | `MEDIA_FOLDER`                       | `""`             | String     | Path to directory for permanent media storage.                                                                      |
 | `WEBHOOK_ENABLED`                    | `false`          | Boolean    | Enable forwarding of incoming messages to an HTTP Webhook.                                                          |
 | `WEBHOOK_URL`                        | `""`             | String     | Full Webhook endpoint URL.                                                                                          |
