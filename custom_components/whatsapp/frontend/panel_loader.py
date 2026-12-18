@@ -68,7 +68,9 @@ async def async_register_ha_panel(
     }
     try:
         sig = inspect.signature(panel_custom.async_register_panel)
-        if not any(p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()):
+        if not any(
+            p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
+        ):
             kwargs = {k: v for k, v in kwargs.items() if k in sig.parameters}
     except (TypeError, ValueError):
         pass
