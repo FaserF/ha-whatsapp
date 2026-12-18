@@ -490,12 +490,16 @@ class ProgressFlowMixin:
         """Go on to the step the finished task picked."""
         task, self._progress_task = self._progress_task, None
         if task is None:
-            return cast(config_entries.ConfigFlowResult, self.async_abort(reason="unknown"))
+            return cast(
+                config_entries.ConfigFlowResult, self.async_abort(reason="unknown")
+            )
         try:
             next_step = task.result()
         except Exception:
             _LOGGER.exception("The %s step failed", task.get_name())
-            return cast(config_entries.ConfigFlowResult, self.async_abort(reason="unknown"))
+            return cast(
+                config_entries.ConfigFlowResult, self.async_abort(reason="unknown")
+            )
         result = next_step()
         if inspect.isawaitable(result):
             result = await result
@@ -516,9 +520,7 @@ class ProgressFlowMixin:
         }
         if description_placeholders is not None:
             kwargs["description_placeholders"] = description_placeholders
-        return cast(
-            config_entries.ConfigFlowResult, self.async_show_menu(**kwargs)
-        )
+        return cast(config_entries.ConfigFlowResult, self.async_show_menu(**kwargs))
 
 
 class BaseConfigFlow(ProgressFlowMixin, config_entries.ConfigFlow):
