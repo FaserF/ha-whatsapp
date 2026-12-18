@@ -53,7 +53,6 @@
 
 <div align="center">
 
-
 </div>
 
 ---
@@ -80,7 +79,6 @@
 ## 📥 Installation
 
 ### Home Assistant Marketplace (fka HACS) (Recommended)
-
 
 1. Click the button above or add this repository as a **custom repository** in the Marketplace:
    - Go to Settings → Marketplace → ⋮ (menu) → Custom repositories
@@ -587,7 +585,7 @@ MIT License. Open Source & Free. ❤️
 <!-- readme:install-end -->
 
 <!-- readme:support-start -->
-## ❤️ Support This Project
+## 🤝 Support This Project
 
 > I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
 
