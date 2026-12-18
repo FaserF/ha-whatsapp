@@ -1,0 +1,143 @@
+---
+title: WhatsApp for HA
+description: Self-hosted WhatsApp Gateway Add-on & Home Assistant Integration powered by Baileys.
+template: splash
+hero:
+  title: WhatsApp for Home Assistant
+  tagline: The most robust, private, and localized WhatsApp Gateway Add-on & Integration for Home Assistant. Connect your automations to the world's most popular messaging platform.
+  image:
+    file: ../../assets/logo.png
+  actions:
+    - text: Get Started
+      link: /ha-whatsapp/installation/
+      variant: primary
+    - text: Add Integration
+      link: https://my.home-assistant.io/redirect/config_flow_start/?domain=whatsapp
+      variant: secondary
+      attrs:
+        target: _blank
+        rel: noopener noreferrer
+    - text: Integration Repo
+      link: https://github.com/FaserF/ha-whatsapp
+      variant: minimal
+      attrs:
+        target: _blank
+        rel: noopener noreferrer
+    - text: App / Add-on Repo
+      link: https://github.com/FaserF/hassio-addons/tree/master/whatsapp
+      variant: minimal
+      attrs:
+        target: _blank
+        rel: noopener noreferrer
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<div class="faserf-badge-row">
+  <a class="faserf-badge" href="https://github.com/FaserF/hassio-addons/tree/master/whatsapp" target="_blank" rel="noopener noreferrer">
+    <span class="faserf-badge-label">App (Add-on)</span><span>Stable &amp; Edge</span>
+  </a>
+  <a class="faserf-badge" href="https://github.com/FaserF/ha-whatsapp/releases" target="_blank" rel="noopener noreferrer">
+    <span class="faserf-badge-label">Integration</span><span>HACS / Platinum</span>
+  </a>
+  <span class="faserf-badge">
+    <span class="faserf-badge-label">License</span><span>100% Free &amp; Open Source</span>
+  </span>
+</div>
+
+> [!NOTE]
+> **This project is 100% free and open-source.** There are no hidden costs, premium versions, or paid features. Donations are strictly voluntary and support the hardware/time needed for development.
+
+<CardGrid stagger>
+  <Card title="Modern HA Standards" icon="rocket">
+    Full support for Home Assistant `notify` entities, response variables, interactive buttons, polls, reactions, and media attachments.
+  </Card>
+  <Card title="Flexible Deployment" icon="laptop">
+    Run the Baileys backend as an official Home Assistant Add-on (HA OS) or Standalone Docker Gateway alongside the HACS Integration.
+  </Card>
+  <Card title="Webhooks & Bridges" icon="random">
+    Forward real-time events to Node-RED, n8n, Rocket.Chat, Telegram, or any custom HTTP server with built-in Group Moderation & Auto Responder.
+  </Card>
+  <Card title="Privacy First" icon="approve-check-circle">
+    Your WhatsApp connection stays local on your own hardware. No external servers (other than WhatsApp's official servers) ever see your messages.
+  </Card>
+</CardGrid>
+
+## Component Overview
+
+| Component | Repository | Role |
+|---|---|---|
+| **WhatsApp App (Stable / Edge)** | [FaserF/hassio-addons/whatsapp](https://github.com/FaserF/hassio-addons/tree/master/whatsapp) | Local Baileys Node.js Gateway, Web UI & REST/Webhook engine |
+| **WhatsApp Integration (Stable / Beta)** | [FaserF/ha-whatsapp](https://github.com/FaserF/ha-whatsapp/releases) | Home Assistant native integration, entities, services & events |
+
+## Webhook Integration
+
+Forward your WhatsApp messages to any HTTP endpoint in real-time. This project isn't just for Home Assistant; you can use the built-in Webhook to bridge WhatsApp to:
+
+- **Node-RED** for complex automation flows.
+- **Generic HTTP Servers** (Python, Node.js, PHP, etc.) for logging or custom bots.
+- **Unified Chat Platforms** like Rocket.Chat or Slack.
+
+See the [Webhook Guide](/ha-whatsapp/webhooks/) and [n8n Integration Guide](/ha-whatsapp/n8n/).
+
+> [!CAUTION]
+> **Legal Disclaimer / Haftungsausschluss**
+>
+> Using automated messaging on WhatsApp may violate their **[Terms of Service](https://www.whatsapp.com/legal/terms-of-service/)** and lead to a **permanent account ban**.
+> The developers of this project assume no liability for any blocked or banned accounts. Use at your own risk.
+
+## Technical Architecture
+
+```mermaid
+graph TD
+    classDef wa fill:#25D366,stroke:#075E54,stroke-width:2px,color:#fff,font-weight:bold;
+    classDef ha fill:#111b21,stroke:#25D366,stroke-width:1px,color:#e9edef;
+    classDef logic fill:#128C7E,stroke:#075E54,stroke-width:1px,color:#fff;
+    classDef network fill:#000,stroke:#25D366,stroke-width:1px,dasharray: 5 5;
+
+    subgraph UserInterface ["User Layer"]
+        User((User))
+        HA_UI[HA Dashboard]
+    end
+
+    subgraph HACore ["Home Assistant Core"]
+        direction TB
+        WH[WhatsApp Integration]
+        Core[Automation Engine]
+        Notify[Notify Service]
+    end
+
+    subgraph AppBridge ["App Architecture (Local)"]
+        direction TB
+        API[Express API Server]
+        BL[Baileys Node.js Engine]
+        Auth[Local Auth Session]
+    end
+
+    subgraph External ["WhatsApp Cloud"]
+        WA[WhatsApp Servers]
+    end
+
+    User <-->|Control & Status| HA_UI
+    HA_UI <-->|Web Interface| Core
+    Core <-->|Triggers| WH
+    Notify -->|Send Message| WH
+    WH <-->|REST API :8066| API
+    API <-->|Local Events| BL
+    BL <-->|Persistent Session| Auth
+    BL <-->|Websocket / MD| WA
+    WA <-->|End-to-End Encrypted| Recipient((Phone))
+
+    class WA,User,Recipient wa;
+    class WH,Core,Notify,API,Auth ha;
+    class BL logic;
+    class External network;
+```
+
+> [!TIP]
+> **Want to use Rocket.Chat?** Check out our [Rocket.Chat Bridge Guide](/ha-whatsapp/rocketchat/) to connect WhatsApp to your team workspace!
+
+> [!NOTE]
+> **AI-Assisted Development**: Both the WhatsApp Integration and the WhatsApp Add-on are developed, maintained, and continuously optimized with the assistance of modern AI coding tools.
+>
+> _Maintained by [FaserF](https://github.com/FaserF)_. This project is not affiliated, associated, authorized, endorsed by, or in any way officially connected with WhatsApp Inc.

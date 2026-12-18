@@ -1,2 +1,53 @@
+site:
+  title: "WhatsApp for HA"
+  description: "Self-hosted WhatsApp Gateway Add-on & Home Assistant Integration powered by Baileys."
+  logo: docs/assets/logo.png
+
+type: ha-integration
+
+theme:
+  accent_color: "#25D366"
+  default_mode: dark
+
+content:
+  docs_dir: docs
+  include_root_files:
+    changelog: true
+    security: true
+  exclude:
+    - "docs/_includes/**"
+    - "docs/assets/css/**"
+  sidebar_order:
+    - installation
+    - configuration
+    - features
+    - services
+    - events
+    - automations
+    - buttons
+    - quoting
+    - autoresponder
+    - moderation
+    - telegram
+    - rocketchat
+    - n8n
+    - webhooks
+    - api
+    - architecture
+    - missed_messages
+    - limitations
+    - tips
+    - troubleshooting
+    - i18n
+    - beta
+    - development
+    - support
+    - changelog
+    - security
+
 features:
+  search: true
+  edit_link: true
+  last_updated: true
+  github_alerts: true
   mermaid: true
