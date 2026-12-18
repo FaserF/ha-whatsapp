@@ -76,6 +76,13 @@
           "api_key": "Токен API (из интерфейса дополнения)"
         },
         "description": "Обновите URL хоста или токен API для вашего дополнения WhatsApp и повторно подключите сессию."
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
       }
     },
     "error": {
@@ -87,7 +94,8 @@
       "rate_limit": "Слишком много запросов. Пожалуйста, подождите 15 минут и попробуйте снова.",
       "qr_timeout": "Время ожидания QR-кода истекло. Пожалуйста, проверьте логи дополнения.",
       "passkey_timeout": "Подтверждение Passkey не получено в течение 2 минут.",
-      "unknown": "Непредвиденная ошибка"
+      "unknown": "Непредвиденная ошибка",
+      "privacy_required": "Please confirm the data processing notice to continue."
     },
     "abort": {
       "already_configured": "Устройство уже настроено.",
@@ -99,6 +107,9 @@
       "unknown": "Произошла непредвиденная ошибка.",
       "not_loaded": "Не загружено.",
       "passkey_remove_required": "Настройка приостановлена. Пожалуйста, удалите все Passkey в WhatsApp (Настройки → Аккаунт → Ключи доступа → Удалить все)."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration..."
     }
   },
   "options": {
