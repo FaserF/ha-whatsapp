@@ -23,3 +23,5 @@ uv.lock
 .ruff_cache/
 *.pyc
 data/
+node_modules/
+frontend/node_modules/
