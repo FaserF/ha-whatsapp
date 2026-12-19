@@ -76,6 +76,13 @@
           "api_key": "Token API (dall'interfaccia dell'add-on)"
         },
         "description": "Aggiorna l'URL dell'host o il token API per il tuo add-on WhatsApp e ricollega la tua sessione."
+      },
+      "privacy": {
+        "title": "Trattamento dei dati e privacy",
+        "description": "**{integration_name}** — Riepilogo di trasparenza:\n\n- **Dati trattati:** {data_scope}\n- **Destinazione:** {destination}\n- **Frequenza di aggiornamento:** {frequency}\n- **Archiviazione locale:** {storage}",
+        "data": {
+          "privacy_accepted": "Comprendo e accetto questo trattamento dei dati"
+        }
       }
     },
     "error": {
@@ -87,7 +94,8 @@
       "rate_limit": "Troppe richieste. Attendi 15 minuti e riprova.",
       "qr_timeout": "La generazione del codice QR è andata in timeout o non è riuscita. Controlla il log dell'add-on, verifica che sia online e fai clic su Invia per riprovare.",
       "passkey_timeout": "Nessuna approvazione della passkey ricevuta entro 2 minuti. Apri WhatsApp sul telefono, cerca la richiesta di passkey o la notifica, poi fai clic su Invia per riprovare.",
-      "unknown": "Errore imprevisto"
+      "unknown": "Errore imprevisto",
+      "privacy_required": "Conferma l'informativa sul trattamento dei dati per continuare."
     },
     "abort": {
       "already_configured": "Il dispositivo è già configurato",
@@ -99,6 +107,9 @@
       "unknown": "Si è verificato un errore imprevisto.",
       "not_loaded": "Non caricato.",
       "passkey_remove_required": "Configurazione sospesa. Rimuovi tutte le passkey da WhatsApp (Impostazioni → Account → Passkey → Rimuovi tutte), poi riavvia la configurazione."
+    },
+    "progress": {
+      "connecting": "Connessione e convalida della configurazione in corso..."
     }
   },
   "options": {
