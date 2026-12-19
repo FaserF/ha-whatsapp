@@ -8,7 +8,7 @@
 [![License](https://img.shields.io/github/license/FaserF/ha-whatsapp.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-whatsapp&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=whatsapp)
-[![Documentation](https://img.shields.io/badge/docs-Material--MkDocs-blue.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/)
+[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/)
 <!-- ha-marketplace:exclude-end -->
 
 ## 🧭 Quick Links
@@ -577,7 +577,7 @@ MIT License. Open Source & Free. ❤️
 ### Home Assistant Marketplace (fka HACS) (Recommended)
 
 1. Open **Home Assistant Marketplace** (or **HACS**) in Home Assistant.
-2. Search for **ha-whatsapp** (or add `https://github.com/FaserF/ha-whatsapp` as a custom repository).
+2. Search for **repo** (or add `https://github.com/FaserF/ha-whatsapp` as a custom repository).
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`whatsapp`).
 
