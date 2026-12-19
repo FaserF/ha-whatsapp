@@ -1,4 +1,3 @@
-# Hermes Fleet Configuration
 type: ha-integration
 ha_integration:
   domain: whatsapp
@@ -28,6 +27,22 @@ permissions:
   - resolve
   - autofix
   - pause
-
 pages:
   enabled: true
+deprecated: false
+sponsors:
+  enabled: true
+  github: FaserF
+  paypal: FaserF
+readme:
+  managed: true
+  owner: FaserF
+  repo_name: ha-whatsapp
+  title: WhatsApp Integration
+  tagline: Homeassistant Integration to interact with WhatsApp
+  docs_url: https://faserf.github.io/ha-whatsapp/
+  banner:
+    mode: capsule
+  quick_links: true
+  show_support: true
+  show_agent_commands: true

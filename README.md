@@ -1,5 +1,11 @@
 <!-- readme:header-start -->
-# ha-whatsapp
+<!-- ha-marketplace:exclude-start -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=WhatsApp%20Integration&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Homeassistant%20Integration%20to%20interact%20with%20WhatsApp&descAlignY=68&descSize=18" alt="WhatsApp Integration Banner" width="100%">
+</p>
+<!-- ha-marketplace:exclude-end -->
+
+# WhatsApp Integration
 
 <!-- ha-marketplace:exclude-start -->
 [![CI](https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml)
@@ -8,25 +14,28 @@
 [![License](https://img.shields.io/github/license/FaserF/ha-whatsapp.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-whatsapp&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=whatsapp)
-[![Documentation](https://img.shields.io/badge/docs-Material--MkDocs-blue.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/)
+[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/)
 <!-- ha-marketplace:exclude-end -->
+
+Homeassistant Integration to interact with WhatsApp
 
 ## 🧭 Quick Links
 
 | | | | |
 | :--- | :--- | :--- | :--- |
 | [📖 Docs](https://faserf.github.io/ha-whatsapp/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-whatsapp/issues) |
-| [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
 <!-- readme:header-end -->
 
+<!-- readme:docs-start -->
+## 📖 Documentation & Guides
+
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-whatsapp/](https://faserf.github.io/ha-whatsapp/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+
+[📦 Installation](https://faserf.github.io/ha-whatsapp/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-whatsapp/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-whatsapp/troubleshooting/) · [✨ Features](https://faserf.github.io/ha-whatsapp/features/) · [🔌 API](https://faserf.github.io/ha-whatsapp/api/) · [🏗️ Architecture](https://faserf.github.io/ha-whatsapp/architecture/) · [🧪 Development](https://faserf.github.io/ha-whatsapp/development/) · [🛡️ Security](https://faserf.github.io/ha-whatsapp/security/)
+<!-- readme:docs-end -->
+
 <!-- readme:custom-start -->
-﻿# 💬 HA WhatsApp Integration
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="100" alt="WhatsApp Logo">
-
-<!-- ha-marketplace:exclude-start -->
-<!-- ha-marketplace:exclude-end -->
-
 > Connect your Home Assistant instance directly to WhatsApp using the "Linked Devices" (Web) protocol. No Business API required. 🚀
 >
 > **Requires the [Home Assistant App](https://github.com/FaserF/hassio-addons/tree/master/whatsapp) OR the [Standalone Docker Gateway (`whatsapp-gw`)](https://github.com/FaserF/hassio-addons/pkgs/container/whatsapp-gw) to function.** This integration communicates with the Gateway (App or Standalone Container) to send and receive messages.
@@ -581,11 +590,13 @@ MIT License. Open Source & Free. ❤️
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`whatsapp`).
 
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+
 <!-- ha-marketplace:exclude-end -->
 <!-- readme:install-end -->
 
 <!-- readme:support-start -->
-## 🤝 Support This Project
+## ❤️ Support This Project
 
 > I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
 
@@ -595,6 +606,8 @@ MIT License. Open Source & Free. ❤️
 [![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
 
 </div>
+
+More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
