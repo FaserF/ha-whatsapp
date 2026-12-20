@@ -390,7 +390,9 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
             return
 
         now = time.time()
-        stalled_timeout = max(60.0, interval * 4.0)
+        stalled_timeout = float(
+            getattr(self, "_watchdog_timeout", max(90.0, interval * 5.0))
+        )
         is_stalled = (
             self._last_poll_successful_time > 0
             and (now - self._last_poll_successful_time) > stalled_timeout
