@@ -159,7 +159,16 @@ class WhatsAppStatSensor(
             attrs["session_count"] = int(stats.get(self._stat_key, 0))
             attrs["lifetime_count"] = val
 
-        return attrs
+        return {
+            k: v
+            for k, v in attrs.items()
+            if v is not None
+            and not (
+                isinstance(v, str)
+                and v.strip().lower()
+                in ("unknown", "unavailable", "none", "null", "n/a")
+            )
+        }
 
     @property
     def native_value(self) -> int:
