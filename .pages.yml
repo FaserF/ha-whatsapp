@@ -1,3 +1,5 @@
+eco: ha
+branch: main
 site:
   title: "WhatsApp for HA"
   description: "Self-hosted WhatsApp Gateway Add-on & Home Assistant Integration powered by Baileys."
