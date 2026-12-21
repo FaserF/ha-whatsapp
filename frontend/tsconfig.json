@@ -1,15 +1,7 @@
 {
-  "compilerOptions": {
-    "target": "ES2021",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "lib": ["ES2021", "DOM", "DOM.Iterable"],
-    "strict": true,
-    "experimentalDecorators": true,
-    "useDefineForClassFields": false,
-    "skipLibCheck": true,
-    "allowImportingTsExtensions": true,
-    "noEmit": true
-  },
-  "include": ["panel/src/**/*.ts", "shared/**/*.ts"]
+  "extends": "@faserf/toolchain/tsconfig/lit.json",
+  "include": [
+    "panel/src/**/*.ts",
+    "shared/**/*.ts"
+  ]
 }

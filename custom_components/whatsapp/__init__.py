@@ -276,7 +276,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Bound initial refresh to 3.0s so HA startup never stalls on gateway DNS/boot delays.
     try:
-        await asyncio.wait_for(coordinator.async_config_entry_first_refresh(), timeout=3.0)
+        await asyncio.wait_for(
+            coordinator.async_config_entry_first_refresh(), timeout=3.0
+        )
     except ConfigEntryAuthFailed:
         raise
     except TimeoutError:
