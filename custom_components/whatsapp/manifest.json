@@ -23,7 +23,7 @@
   "issue_tracker": "https://github.com/FaserF/ha-whatsapp/issues/",
   "quality_scale": "platinum",
   "requirements": [
-    "faserf-ha-templates@https://github.com/FaserF/repo-template/releases/download/v2.4.0/faserf_ha_templates-2.4.0-py3-none-any.whl"
+    "faserf-ha-templates@https://github.com/FaserF/repo-template/releases/download/v6.0.1/faserf_ha_templates-2.4.0-py3-none-any.whl"
   ],
   "version": "2.1.11-dev0",
   "zeroconf": [

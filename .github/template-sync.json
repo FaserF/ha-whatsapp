@@ -29,6 +29,6 @@
     "workflow_error_reporter.py": "1.5.0"
   },
   "sync_tool_version": "5.0.1",
-  "template_ref": "v5",
+  "template_ref": "v6.0.1",
   "template_repo": "FaserF/repo-template"
 }
