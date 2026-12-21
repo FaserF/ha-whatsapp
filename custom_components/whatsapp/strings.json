@@ -79,7 +79,7 @@
       },
       "privacy": {
         "title": "Data Processing & Privacy",
-        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **External APIs / Data sources:** {external_apis}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
         "data": {
           "privacy_accepted": "I understand and accept this data processing"
         }
@@ -95,7 +95,10 @@
       "qr_timeout": "QR code generation timed out or failed. Please check the addon log, ensure it is online, and click Submit to try again.",
       "passkey_timeout": "Passkey approval was not received within 2 minutes. Open WhatsApp on your phone and look for a passkey/notification prompt, then click Submit to try again.",
       "unknown": "Unexpected error",
-      "privacy_required": "Please confirm the data processing notice to continue."
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "timeout": "Connection timed out. Please try again.",
+      "invalid_url": "Invalid URL format.",
+      "no_results": "No matching results found. Please adjust your search."
     },
     "abort": {
       "already_configured": "Device is already configured",
@@ -106,10 +109,18 @@
       "invalid_auth": "Invalid API Key. Please check the token in the addon UI.",
       "unknown": "An unexpected error occurred.",
       "not_loaded": "Not loaded.",
-      "passkey_remove_required": "Setup paused. Please remove all passkeys from WhatsApp (Settings → Account → Passkeys → Remove all), then start the setup again."
+      "passkey_remove_required": "Setup paused. Please remove all passkeys from WhatsApp (Settings → Account → Passkeys → Remove all), then start the setup again.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Configuration updated successfully.",
+      "single_instance_allowed": "Only a single instance is supported."
     },
     "progress": {
-      "connecting": "Connecting and validating configuration..."
+      "connecting": "Connecting and validating configuration...",
+      "discovering": "Searching for local services and devices...",
+      "searching": "Searching available entries...",
+      "validating": "Validating credentials and fetching metadata...",
+      "authenticating": "Authenticating with service...",
+      "loading": "Loading options and service capabilities..."
     }
   },
   "options": {

@@ -79,7 +79,7 @@
       },
       "privacy": {
         "title": "Datenverarbeitung & Datenschutz",
-        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Externe APIs / Datenquellen:** {external_apis}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
         "data": {
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
         }
@@ -95,7 +95,10 @@
       "qr_timeout": "Die Generierung des QR-Codes dauerte zu lange oder schlug fehl. Bitte überprüfe die Addon-Protokolle, stelle sicher, dass es online ist, und klicke auf Absenden, um es erneut zu versuchen.",
       "passkey_timeout": "Die Passkey-Freigabe wurde nicht innerhalb von 2 Minuten empfangen. Öffne WhatsApp auf deinem Telefon, suche nach einer Passkey-Aufforderung und klicke auf Absenden, um es erneut zu versuchen.",
       "unknown": "Unerwarteter Fehler",
-      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren."
+      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
+      "timeout": "Zeitüberschreitung bei der Verbindung. Bitte erneut versuchen.",
+      "invalid_url": "Ungültiges URL-Format.",
+      "no_results": "Keine passenden Ergebnisse gefunden. Bitte Suche anpassen."
     },
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",
@@ -106,10 +109,18 @@
       "invalid_auth": "Ungültiger API-Schlüssel. Bitte überprüfe den Token in der Addon-Benutzeroberfläche.",
       "unknown": "Ein unerwarteter Fehler ist aufgetreten.",
       "not_loaded": "Nicht geladen.",
-      "passkey_remove_required": "Einrichtung pausiert. Bitte entferne alle Passkeys in WhatsApp (Einstellungen → Konto → Passkeys → Alle löschen) und starte die Einrichtung erneut."
+      "passkey_remove_required": "Einrichtung pausiert. Bitte entferne alle Passkeys in WhatsApp (Einstellungen → Konto → Passkeys → Alle löschen) und starte die Einrichtung erneut.",
+      "reauth_successful": "Erneute Authentifizierung erfolgreich.",
+      "reconfigure_successful": "Konfiguration erfolgreich aktualisiert.",
+      "single_instance_allowed": "Es wird nur eine Instanz unterstützt."
     },
     "progress": {
-      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft...",
+      "discovering": "Suche nach lokalen Diensten und Geräten...",
+      "searching": "Suche verfügbare Einträge...",
+      "validating": "Zugangsdaten werden geprüft und Metadaten geladen...",
+      "authenticating": "Authentifizierung läuft...",
+      "loading": "Optionen und Dienstfunktionen werden geladen..."
     }
   },
   "options": {
