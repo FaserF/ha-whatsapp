@@ -27,9 +27,9 @@ except ImportError:
     selector = MagicMock()  # type: ignore[assignment]
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
-from .api import WhatsAppApiClient
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
-from .const import (
+from ..api import WhatsAppApiClient
+from ..config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from ..const import (
     CONF_API_KEY,
     CONF_BUTTONS_AS_POLLS,
     CONF_MARK_AS_READ,
