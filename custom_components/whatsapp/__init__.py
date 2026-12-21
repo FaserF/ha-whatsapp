@@ -1853,8 +1853,6 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     Returns:
         ``True`` if unloading succeeded, ``False`` otherwise.
     """
-    global _SERVICES_REGISTERED
-
     data = hass.data[DOMAIN][entry.entry_id]
     client: WhatsAppApiClient = data["client"]
     await client.close()
@@ -1862,16 +1860,12 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if unload_ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         hass.data[DOMAIN].pop(entry.entry_id)
 
-    # If this was the last entry, remove global services
+    # Keep component-level services registered (they are registered in
+    # async_setup so automations/scripts never trigger spurious
+    # unknown_service_references repairs during entry reload or retry).
     if not hass.data[DOMAIN]:
-        for service in _SERVICES:
-            if hass.services.has_service(DOMAIN, service):
-                hass.services.async_remove(DOMAIN, service)
         if hass.services.has_service("notify", "whatsapp"):
             hass.services.async_remove("notify", "whatsapp")
-        hass.data.pop(DOMAIN)
-
-        _SERVICES_REGISTERED = False
 
     return bool(unload_ok)
 
