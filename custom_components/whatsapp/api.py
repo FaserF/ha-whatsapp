@@ -725,6 +725,13 @@ class WhatsAppApiClient:  # noqa: PLR0904 – many public API methods are intent
 
         if not raw_num:
             return None
+        if "@" in raw_num:
+            local_part, domain = raw_num.rsplit("@", 1)
+            clean_local = local_part.split(":")[0].strip()
+            clean_domain = domain.strip().lower()
+            if clean_local and clean_domain:
+                return f"{clean_local}@{clean_domain}"
+            return None
         clean = "".join(c for c in raw_num if c.isdigit())
         if not clean:
             return None
