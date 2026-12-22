@@ -418,6 +418,8 @@ class WhatsAppPairingMixin:
         config_entry: config_entries.ConfigEntry,
     ) -> config_entries.OptionsFlow:
         """Create the options flow."""
+        from .options import OptionsFlowHandler
+
         return OptionsFlowHandler(config_entry)
 
     async def _async_get_addon_manager(self, slug: str) -> Any:
