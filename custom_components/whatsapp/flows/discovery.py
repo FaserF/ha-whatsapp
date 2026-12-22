@@ -50,7 +50,6 @@ ADDON_EDGE_SLUG = "7da084a7_whatsapp_edge"
 ADDON_NAME = "WhatsApp"
 
 
-
 class WhatsAppDiscoveryMixin:
     async def async_step_hassio(  # type: ignore[override]
         self, _user_input: dict[str, Any] | None = None
@@ -542,5 +541,3 @@ class WhatsAppDiscoveryMixin:
                 ),
             },
         )
-
-

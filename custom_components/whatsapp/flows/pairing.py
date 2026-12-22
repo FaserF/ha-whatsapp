@@ -50,7 +50,6 @@ ADDON_EDGE_SLUG = "7da084a7_whatsapp_edge"
 ADDON_NAME = "WhatsApp"
 
 
-
 class WhatsAppPairingMixin:
     async def async_step_scan(
         self, user_input: dict[str, Any] | None = None
@@ -448,4 +447,3 @@ class WhatsAppPairingMixin:
             return AddonManager(self.hass, _LOGGER, slug, ADDON_NAME)
         except (ImportError, AttributeError):
             return None
-

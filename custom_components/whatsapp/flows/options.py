@@ -50,7 +50,6 @@ ADDON_EDGE_SLUG = "7da084a7_whatsapp_edge"
 ADDON_NAME = "WhatsApp"
 
 
-
 class OptionsFlowHandler(BaseOptionsFlow):  # type: ignore[misc]
     """WhatsApp Options Flow Handler."""
 
@@ -220,5 +219,3 @@ class OptionsFlowHandler(BaseOptionsFlow):  # type: ignore[misc]
             step_id="init",
             data_schema=self._get_schema(),
         )
-
-

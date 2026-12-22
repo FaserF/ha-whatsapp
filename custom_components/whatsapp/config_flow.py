@@ -50,12 +50,14 @@ ADDON_EDGE_SLUG = "7da084a7_whatsapp_edge"
 ADDON_NAME = "WhatsApp"
 
 
-
 from .flows.discovery import WhatsAppDiscoveryMixin
 from .flows.options import OptionsFlowHandler  # noqa: E402, F401
 from .flows.pairing import WhatsAppPairingMixin
 
-class ConfigFlow(WhatsAppPairingMixin, WhatsAppDiscoveryMixin, BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg, misc]
+
+class ConfigFlow(
+    WhatsAppPairingMixin, WhatsAppDiscoveryMixin, BaseConfigFlow, domain=DOMAIN
+):  # type: ignore[call-arg, misc]
     """Handle a config flow for HA WhatsApp."""
 
     VERSION = 1
