@@ -7,16 +7,12 @@ import logging
 import re
 import uuid
 from typing import Any
-from urllib.parse import urlparse
 
 try:
     import probatio as vol
 except ImportError:
     import voluptuous as vol  # type: ignore[no-redef]
-from homeassistant import config_entries
 from homeassistant.config_entries import ConfigFlowResult
-from homeassistant.core import callback
-from homeassistant.data_entry_flow import AbortFlow
 from homeassistant.exceptions import HomeAssistantError
 
 try:
@@ -25,20 +21,12 @@ except ImportError:
     from unittest.mock import MagicMock
 
     selector = MagicMock()  # type: ignore[assignment]
-from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .api import WhatsAppApiClient
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from .config_flow_base import BaseConfigFlow
 from .const import (
     CONF_API_KEY,
-    CONF_BUTTONS_AS_POLLS,
-    CONF_MARK_AS_READ,
-    CONF_POLLING_INTERVAL,
-    CONF_RECIPIENT_ALIASES,
-    CONF_RETRY_ATTEMPTS,
-    CONF_SELF_MESSAGES,
     CONF_URL,
-    CONF_WHITELIST,
     DEFAULT_PORT,
     DOMAIN,
 )
