@@ -3,3 +3,7 @@ line_limit:
   exclude:
     - path: custom_components/whatsapp/services.yaml
       reason: Home Assistant requires a single services.yaml file per integration domain; cannot be split.
+    - path: "custom_components/whatsapp/config_flow_base.py"
+      reason: "Synced canonical HA ConfigFlow template from repo-template (547 lines)"
+    - path: "custom_components/whatsapp/config_flow_helpers.py"
+      reason: "Synced canonical HA ConfigFlow template from repo-template (504 lines)"
