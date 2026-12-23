@@ -142,7 +142,16 @@
           "reset_session": "Reset Session (Logout & Clear Data)",
           "recipient_aliases": "Recipient Aliases (YAML dict mapping names to numbers/JIDs)"
         },
-        "description": "⚠️ CAUTION: 'Reset Session' will log you out and delete session data on the Addon."
+        "description": "⚠️ CAUTION: 'Reset Session' will log you out and delete session data on the Addon.",
+        "sections": {
+          "github_api": {
+            "name": "GitHub API (Optional)",
+            "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
+            "data": {
+              "github_token": "GitHub Personal Access Token (optional override)"
+            }
+          }
+        }
       }
     },
     "error": {
