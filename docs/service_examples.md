@@ -15,7 +15,7 @@ We've provided examples for **Personal (Direct)** chats and **Group** chats.
 - **Direct ID**: `+491234567890` (Phone number with country code)
 - **Group ID**: `123456789-123456@g.us` (Find this via Events, see below)
 
-#### 1. Send Text Message 📝
+### 1. Send Text Message 📝
 
 <details>
 <summary>Click to show YAML examples</summary>
@@ -40,7 +40,7 @@ data:
 
 </details>
 
-#### 2. Send Polls 📊
+### 2. Send Polls 📊
 
 <details>
 <summary>Click to show YAML examples</summary>
@@ -70,7 +70,7 @@ data:
 
 </details>
 
-#### 3. Send Image 🖼️
+### 3. Send Image 🖼️
 
 <details>
 <summary>Click to show YAML examples</summary>
@@ -97,7 +97,7 @@ data:
 
 </details>
 
-#### 4. Send Location 📍
+### 4. Send Location 📍
 
 <details>
 <summary>Click to show YAML examples</summary>
@@ -127,7 +127,7 @@ data:
 
 </details>
 
-#### 5. Send Buttons 🔘
+### 5. Send Buttons 🔘
 
 _Note: Button support varies by WhatsApp version._
 
@@ -165,7 +165,7 @@ data:
 
 </details>
 
-#### 6. Reactions & Presence
+### 6. Reactions & Presence
 
 <details>
 <summary>Click to show YAML examples</summary>
@@ -195,7 +195,7 @@ data:
 
 You can use Home Assistant automations to react to **incoming messages**, **button clicks**, and **poll votes**.
 
-#### 1. React to a Button Click
+### 1. React to a Button Click
 
 When a user clicks a button, a `whatsapp_message_received` event is fired with `type: button_reply` (depending on App version).
 The most important field is `buttonId` or `selectedId`.
@@ -218,7 +218,7 @@ action:
       message: "Alarm Armed! 🛡️"
 ```
 
-#### 2. React to a Poll Vote
+### 2. React to a Poll Vote
 
 Polls fire updates when votes change.
 
@@ -239,7 +239,7 @@ action:
       message: "Great choice! 🍕"
 ```
 
-#### 3. General Message Handler
+### 3. General Message Handler
 
 ```yaml
 alias: WhatsApp Auto-Reply
