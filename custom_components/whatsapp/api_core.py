@@ -291,7 +291,7 @@ class ApiCoreMixin:
 
         now = time.time()
         stalled_timeout = float(
-            getattr(self, "_watchdog_timeout", max(90.0, interval * 5.0))
+            getattr(self, "_watchdog_timeout", max(180.0, interval * 10.0))
         )
         is_stalled = (
             self._last_poll_successful_time > 0
@@ -308,7 +308,8 @@ class ApiCoreMixin:
                     else f"polling stalled ({now - self._last_poll_successful_time:.1f}s > {stalled_timeout}s without successful poll)"
                 )
             )
-            _LOGGER.warning(
+            log_fn = _LOGGER.warning if is_stalled else _LOGGER.debug
+            log_fn(
                 "Event polling loop watchdog triggered (%s). Restarting polling loop...",
                 reason,
             )
