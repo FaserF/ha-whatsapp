@@ -293,3 +293,9 @@ def data(hass: MagicMock, mock_client: MagicMock) -> dict[str, Any]:
     # coordinator already has default data from ha_stubs.py
 
     return {"coordinator": coordinator, "entry": entry}
+
+
+@pytest.fixture
+def expected_lingering_tasks() -> bool:
+    """Allow lingering mock poll/session tasks in live integration tests."""
+    return True
