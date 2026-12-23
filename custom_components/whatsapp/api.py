@@ -41,8 +41,8 @@ from .api_groups import ApiGroupsMixin
 from .api_interactive import ApiInteractiveMixin
 from .api_media import ApiMediaMixin
 from .api_messaging import ApiMessagingMixin
-from .api_session import ApiSessionMixin
-from .api_status import ApiStatusMixin
+from .api_session import ApiSessionMixin  # noqa: E402
+from .api_status import ApiStatusMixin  # noqa: E402
 
 
 class WhatsAppApiClient(  # noqa: PLR0904 – many public API methods are intentional
