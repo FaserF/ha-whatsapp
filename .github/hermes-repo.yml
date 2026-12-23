@@ -1,0 +1,5 @@
+line_limit:
+  max_lines: 500
+  exclude:
+    - path: custom_components/whatsapp/services.yaml
+      reason: Home Assistant requires a single services.yaml file per integration domain; cannot be split.

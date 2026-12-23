@@ -25,3 +25,4 @@ uv.lock
 data/
 node_modules/
 frontend/node_modules/
+coverage.xml
