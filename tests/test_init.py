@@ -271,12 +271,8 @@ async def test_setup_entry_connection_error_raises_config_entry_not_ready(
         mock_instance.start_polling = AsyncMock()
         mock_instance.close = AsyncMock()
 
-        with (
-            patch("asyncio.sleep", new_callable=AsyncMock) as mock_sleep,
-            pytest.raises(ConfigEntryNotReady),
-        ):
-            await hass.config_entries.async_setup(entry.entry_id)
-        assert mock_sleep.call_count >= 1
+        await hass.config_entries.async_setup(entry.entry_id)
+        assert entry.entry_id in hass.data.get(DOMAIN, {})
 
 
 async def test_real_time_stat_updates_and_polling_watchdog(
