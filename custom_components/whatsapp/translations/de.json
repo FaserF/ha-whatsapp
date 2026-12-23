@@ -508,6 +508,17 @@
     "passkey_required": {
       "title": "WhatsApp Passkey benötigt — Aktion erforderlich",
       "description": "WhatsApp erfordert nach dem QR-Scan eine **Passkey-Verifizierung**. Dies ist eine [bekannte Einschränkung]({baileys_issue_url}) der Baileys-Bibliothek. Die Sitzung kann nicht abgeschlossen werden, bis dies behoben ist.\n\n**Lösung:** Öffne WhatsApp auf deinem Telefon → **Einstellungen → Konto → Passkeys → Alle Passkeys löschen**. Starte dann die Sitzung über das Addon-Dashboard neu oder wiederhole die Einrichtung der Integration."
+    },
+    "restart_required": {
+      "title": "Neustart erforderlich für Update von {domain}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Home Assistant neu starten",
+            "description": "{domain} wurde auf {version} aktualisiert. Bestätige, um Home Assistant jetzt neu zu starten."
+          }
+        }
+      }
     }
   }
 }
