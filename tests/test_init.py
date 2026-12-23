@@ -265,6 +265,10 @@ async def test_setup_entry_connection_error_raises_config_entry_not_ready(
             return_value={"status": "unreachable", "details": "Connection refused"}
         )
         mock_instance.connect = AsyncMock(side_effect=OSError("Connection refused"))
+        mock_instance.get_stats = AsyncMock(side_effect=OSError("Connection refused"))
+        mock_instance.get_dashboard = AsyncMock(return_value={})
+        mock_instance.get_chats = AsyncMock(return_value={})
+        mock_instance.start_polling = AsyncMock()
         mock_instance.close = AsyncMock()
 
         with (
