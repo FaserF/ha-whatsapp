@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import sys
 from logging import getLogger
 from typing import Any
 
@@ -140,7 +141,10 @@ async def async_setup_entry(
     except Exception:  # pylint: disable=broad-except
         _LOGGER.debug("Could not resolve HA aiohttp clientsession")
 
-    client = WhatsAppApiClient(
+    pkg = sys.modules.get("custom_components.whatsapp")
+    api_cls = getattr(pkg, "WhatsAppApiClient", WhatsAppApiClient)
+    coord_cls = getattr(pkg, "WhatsAppDataUpdateCoordinator", WhatsAppDataUpdateCoordinator)
+    client = api_cls(
         host=addon_url,
         api_key=api_key,
         session_id=session_id,
@@ -153,7 +157,7 @@ async def async_setup_entry(
     )
     client.buttons_as_polls = bool(entry.options.get(CONF_BUTTONS_AS_POLLS, False))
 
-    coordinator = WhatsAppDataUpdateCoordinator(hass, client, entry)
+    coordinator = coord_cls(hass, client, entry)
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN][entry.entry_id] = {
         "client": client,
