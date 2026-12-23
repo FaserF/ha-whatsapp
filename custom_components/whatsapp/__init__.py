@@ -43,6 +43,7 @@ except ImportError:
 
 from .api import WhatsAppApiClient
 from .const import DOMAIN
+from .coordinator import WhatsAppDataUpdateCoordinator  # noqa: F401
 
 _LOGGER = getLogger(__name__)
 
