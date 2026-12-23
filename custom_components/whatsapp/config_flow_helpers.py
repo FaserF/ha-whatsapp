@@ -56,17 +56,20 @@ STANDARD_FLOW_TRANSLATIONS: dict[str, dict[str, Any]] = {
     "en": {
         "step": {
             "privacy": {
-                "title": "Data Processing & Privacy",
+                "title": "Data Processing & Optional Community Support",
                 "description": (
                     "**{integration_name}** — Transparency Summary:\n\n"
                     "- **Data processed:** {data_scope}\n"
                     "- **External APIs / Data sources:** {external_apis}\n"
                     "- **Destination:** {destination}\n"
                     "- **Update frequency:** {frequency}\n"
-                    "- **Local storage:** {storage}"
+                    "- **Local storage:** {storage}\n\n"
+                    "{sentinel_status_hint}"
                 ),
                 "data": {
-                    "privacy_accepted": "I understand and accept this data processing"
+                    "privacy_accepted": "I understand and accept this data processing",
+                    "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
+                    "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel",
                 },
             }
         },
@@ -98,17 +101,20 @@ STANDARD_FLOW_TRANSLATIONS: dict[str, dict[str, Any]] = {
     "de": {
         "step": {
             "privacy": {
-                "title": "Datenverarbeitung & Datenschutz",
+                "title": "Datenverarbeitung & Optionale Community-Hilfe",
                 "description": (
                     "**{integration_name}** — Transparenz-Übersicht:\n\n"
                     "- **Verarbeitete Daten:** {data_scope}\n"
                     "- **Externe APIs / Datenquellen:** {external_apis}\n"
                     "- **Ziel:** {destination}\n"
                     "- **Aktualisierung:** {frequency}\n"
-                    "- **Lokale Speicherung:** {storage}"
+                    "- **Lokale Speicherung:** {storage}\n\n"
+                    "{sentinel_status_hint}"
                 ),
                 "data": {
-                    "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
+                    "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
+                    "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
+                    "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen",
                 },
             }
         },
