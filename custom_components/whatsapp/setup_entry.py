@@ -143,7 +143,9 @@ async def async_setup_entry(
 
     pkg = sys.modules.get("custom_components.whatsapp")
     api_cls = getattr(pkg, "WhatsAppApiClient", WhatsAppApiClient)
-    coord_cls = getattr(pkg, "WhatsAppDataUpdateCoordinator", WhatsAppDataUpdateCoordinator)
+    coord_cls = getattr(
+        pkg, "WhatsAppDataUpdateCoordinator", WhatsAppDataUpdateCoordinator
+    )
     client = api_cls(
         host=addon_url,
         api_key=api_key,

@@ -5,8 +5,6 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import ha_stubs
-import pytest
-from homeassistant.exceptions import ConfigEntryNotReady
 
 ha_stubs._build_ha_stub_modules()
 
