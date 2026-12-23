@@ -81,7 +81,9 @@
         "title": "Trattamento dei dati e privacy",
         "description": "**{integration_name}** — Riepilogo di trasparenza:\n\n- **Dati trattati:** {data_scope}\n- **Destinazione:** {destination}\n- **Frequenza di aggiornamento:** {frequency}\n- **Archiviazione locale:** {storage}",
         "data": {
-          "privacy_accepted": "Comprendo e accetto questo trattamento dei dati"
+          "privacy_accepted": "Comprendo e accetto questo trattamento dei dati",
+          "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
+          "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
         }
       }
     },
@@ -95,7 +97,10 @@
       "qr_timeout": "La generazione del codice QR è andata in timeout o non è riuscita. Controlla il log dell'add-on, verifica che sia online e fai clic su Invia per riprovare.",
       "passkey_timeout": "Nessuna approvazione della passkey ricevuta entro 2 minuti. Apri WhatsApp sul telefono, cerca la richiesta di passkey o la notifica, poi fai clic su Invia per riprovare.",
       "unknown": "Errore imprevisto",
-      "privacy_required": "Conferma l'informativa sul trattamento dei dati per continuare."
+      "privacy_required": "Conferma l'informativa sul trattamento dei dati per continuare.",
+      "timeout": "Connection timed out. Please try again.",
+      "invalid_url": "Invalid URL format.",
+      "no_results": "No matching results found. Please adjust your search."
     },
     "abort": {
       "already_configured": "Il dispositivo è già configurato",
@@ -106,10 +111,18 @@
       "invalid_auth": "Chiave API non valida. Controlla il token nell'interfaccia dell'add-on.",
       "unknown": "Si è verificato un errore imprevisto.",
       "not_loaded": "Non caricato.",
-      "passkey_remove_required": "Configurazione sospesa. Rimuovi tutte le passkey da WhatsApp (Impostazioni → Account → Passkey → Rimuovi tutte), poi riavvia la configurazione."
+      "passkey_remove_required": "Configurazione sospesa. Rimuovi tutte le passkey da WhatsApp (Impostazioni → Account → Passkey → Rimuovi tutte), poi riavvia la configurazione.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Configuration updated successfully.",
+      "single_instance_allowed": "Only a single instance is supported."
     },
     "progress": {
-      "connecting": "Connessione e convalida della configurazione in corso..."
+      "connecting": "Connessione e convalida della configurazione in corso...",
+      "discovering": "Searching for local services and devices...",
+      "searching": "Searching available entries...",
+      "validating": "Validating credentials and fetching metadata...",
+      "authenticating": "Authenticating with service...",
+      "loading": "Loading options and service capabilities..."
     }
   },
   "options": {
@@ -504,6 +517,17 @@
     "passkey_required": {
       "title": "Passkey WhatsApp richiesta — intervento necessario",
       "description": "Dopo la scansione del QR, WhatsApp richiede una **verifica con passkey**. È una [limitazione nota]({baileys_issue_url}) della libreria Baileys. L'associazione non può essere completata finché il problema non viene risolto.\n\n**Soluzione:** apri WhatsApp sul telefono → **Impostazioni → Account → Passkey → Rimuovi tutte le passkey**. Poi riavvia la sessione dalla dashboard dell'add-on o ripeti la configurazione dell'integrazione."
+    },
+    "restart_required": {
+      "title": "Restart required to finish updating {domain}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Restart Home Assistant",
+            "description": "{domain} was updated to {version}. Confirm to restart Home Assistant now and load the new version."
+          }
+        }
+      }
     }
   }
 }
