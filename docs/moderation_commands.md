@@ -315,4 +315,3 @@ These commands require **Group Admin** privileges.
 - **Syntax**: `!unapprove [@user]`
 
 ---
-

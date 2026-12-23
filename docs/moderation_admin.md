@@ -9,7 +9,7 @@ nav_order: 2
 
 Back to [Group Moderation & Bot Commands Handbook](moderation.md).
 
-### 👮 Admin Management & Configuration Commands
+## 👮 Admin Management & Configuration Commands
 
 ---
 
@@ -356,4 +356,3 @@ Back to [Group Moderation & Bot Commands Handbook](moderation.md).
 - **Syntax**: `!reports <on|off>`
 
 ---
-

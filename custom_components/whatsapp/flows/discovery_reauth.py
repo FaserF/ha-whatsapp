@@ -34,6 +34,10 @@ if TYPE_CHECKING:
         async def async_create_flow_entry(
             self, my_number: str | None
         ) -> ConfigFlowResult: ...
+
+        async def async_step_scan(
+            self, user_input: dict[str, Any] | None = None
+        ) -> ConfigFlowResult: ...
 else:
     _ReauthMixinBase = object
 

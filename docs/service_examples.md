@@ -8,7 +8,7 @@ nav_order: 4
 
 Back to [README](../README.md) or [Services Reference](services.md).
 
-### Service Examples
+## Service Examples
 
 We've provided examples for **Personal (Direct)** chats and **Group** chats.
 
@@ -259,4 +259,3 @@ action:
 ---
 
 ---
-

@@ -10,7 +10,6 @@ This guide is the complete, 100% technical reference for all services provided b
 
 All services can be called via `whatsapp.<service_name>`.
 
-
 ## Service Categories
 
 - [Messaging, Polls, Media & Status](services_messaging.md) — `send_message`, `edit_message`, `revoke_message`, `send_reaction`, `send_poll`, `send_buttons`, `send_list`, media & location services.

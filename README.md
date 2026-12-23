@@ -94,7 +94,7 @@ Homeassistant Integration to interact with WhatsApp (`v2.1.11-dev0`)
 ## 🛠️ Troubleshooting
 
 - `addon_install_error`: Failed to install the WhatsApp Add-on. Please check the Supervisor logs.
-- `cannot_connect`: Failed to connect to the WhatsApp Addon. Please ensure the [WhatsApp Addon]({addon_url}) is installed and running.
+- `cannot_connect`: Failed to connect to the WhatsApp Addon. Please ensure the WhatsApp Addon is installed and running.
 - `connection_error`: Not connected to WhatsApp. Please scan the QR code first.
 - `invalid_api_key_format`: The API Token must be 8 to 128 alphanumeric characters (a-z, A-Z, 0-9, _, -).
 - `invalid_auth`: Invalid authentication

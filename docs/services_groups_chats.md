@@ -346,4 +346,3 @@ data:
   target: "49171234567"
   presence: "composing"
 ```
-

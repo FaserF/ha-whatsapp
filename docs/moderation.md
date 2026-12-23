@@ -58,7 +58,6 @@ Commands are categorized into **Public Commands** and **Admin Commands**.
 
 ---
 
-
 ## Command Reference Sub-Pages
 
 - [Public & Moderation Commands](moderation_commands.md)
