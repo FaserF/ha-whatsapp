@@ -44,7 +44,7 @@ Homeassistant Integration to interact with WhatsApp (`v2.1.11-dev0`)
 - **Type:** `ha-integration`
 - **Repository:** `https://github.com/FaserF/ha-whatsapp`
 - **HA Domain:** `whatsapp` (`local_push`)
-- **Detected CLI Flags:** 7 option(s)
+- **Detected CLI Flags:** 3 option(s)
 
 ## 📋 Prerequisites
 
@@ -70,6 +70,8 @@ Homeassistant Integration to interact with WhatsApp (`v2.1.11-dev0`)
 | `continue_with_passkey` | `config:passkey_warning` | `string/auto` | Try Option 2: Approve passkey on phone (experimental) |
 | `action` | `config:already_connected` | `string/auto` | How would you like to proceed? |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `debug_payloads` | `options:init` | `option` | Debug Payloads (Log incoming events) |
 | `polling_interval` | `options:init` | `option` | Polling Interval (Seconds) |
 | `mask_sensitive_data` | `options:init` | `option` | Mask Sensitive Data in Logs |
@@ -94,7 +96,7 @@ Homeassistant Integration to interact with WhatsApp (`v2.1.11-dev0`)
 ## 🛠️ Troubleshooting
 
 - `addon_install_error`: Failed to install the WhatsApp Add-on. Please check the Supervisor logs.
-- `cannot_connect`: Failed to connect to the WhatsApp Addon. Please ensure the [WhatsApp Addon](https://github.com/FaserF/hassio-addons/tree/master/whatsapp) is installed and running.
+- `cannot_connect`: Failed to connect to the WhatsApp Addon. Please ensure the [WhatsApp Addon]({addon_url}) is installed and running.
 - `connection_error`: Not connected to WhatsApp. Please scan the QR code first.
 - `invalid_api_key_format`: The API Token must be 8 to 128 alphanumeric characters (a-z, A-Z, 0-9, _, -).
 - `invalid_auth`: Invalid authentication
