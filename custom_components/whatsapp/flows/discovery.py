@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlparse
 
 try:
@@ -36,7 +36,26 @@ ADDON_EDGE_SLUG = "7da084a7_whatsapp_edge"
 ADDON_NAME = "WhatsApp"
 
 
-class WhatsAppDiscoveryMixin:
+if TYPE_CHECKING:
+    from ..config_flow_base import BaseConfigFlow
+
+    class _DiscoveryMixinBase(BaseConfigFlow):
+        discovery_info: dict[str, Any]
+        session_id: str
+        client: WhatsAppApiClient | None
+
+        async def async_step_user(
+            self, user_input: dict[str, Any] | None = None
+        ) -> ConfigFlowResult: ...
+        async def async_step_scan(
+            self, user_input: dict[str, Any] | None = None
+        ) -> ConfigFlowResult: ...
+        async def _async_get_addon_manager(self, slug: str) -> Any: ...
+else:
+    _DiscoveryMixinBase = object
+
+
+class WhatsAppDiscoveryMixin(_DiscoveryMixinBase):
     async def async_step_hassio(  # type: ignore[override]
         self, _user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 try:
     import probatio as vol
@@ -31,7 +31,28 @@ ADDON_EDGE_SLUG = "7da084a7_whatsapp_edge"
 ADDON_NAME = "WhatsApp"
 
 
-class WhatsAppPairingMixin:
+if TYPE_CHECKING:
+    from ..api import WhatsAppApiClient
+    from ..config_flow_base import BaseConfigFlow
+
+    class _PairingMixinBase(BaseConfigFlow):
+        discovery_info: dict[str, Any]
+        session_id: str
+        client: WhatsAppApiClient | None
+        qr_code: str | None
+        pairing_code: str | None
+
+        async def async_step_already_connected(
+            self, user_input: dict[str, Any] | None = None
+        ) -> ConfigFlowResult: ...
+        async def async_create_flow_entry(
+            self, my_number: str | None = None
+        ) -> ConfigFlowResult: ...
+else:
+    _PairingMixinBase = object
+
+
+class WhatsAppPairingMixin(_PairingMixinBase):
     async def async_step_scan(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
