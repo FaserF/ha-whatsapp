@@ -81,7 +81,9 @@
         "title": "Data Processing & Privacy",
         "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
         "data": {
-          "privacy_accepted": "I understand and accept this data processing"
+          "privacy_accepted": "I understand and accept this data processing",
+          "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
+          "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
         }
       }
     },
@@ -95,7 +97,10 @@
       "qr_timeout": "Время ожидания QR-кода истекло. Пожалуйста, проверьте логи дополнения.",
       "passkey_timeout": "Подтверждение Passkey не получено в течение 2 минут.",
       "unknown": "Непредвиденная ошибка",
-      "privacy_required": "Please confirm the data processing notice to continue."
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "timeout": "Connection timed out. Please try again.",
+      "invalid_url": "Invalid URL format.",
+      "no_results": "No matching results found. Please adjust your search."
     },
     "abort": {
       "already_configured": "Устройство уже настроено.",
@@ -106,10 +111,18 @@
       "invalid_auth": "Недействительный API-ключ.",
       "unknown": "Произошла непредвиденная ошибка.",
       "not_loaded": "Не загружено.",
-      "passkey_remove_required": "Настройка приостановлена. Пожалуйста, удалите все Passkey в WhatsApp (Настройки → Аккаунт → Ключи доступа → Удалить все)."
+      "passkey_remove_required": "Настройка приостановлена. Пожалуйста, удалите все Passkey в WhatsApp (Настройки → Аккаунт → Ключи доступа → Удалить все).",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Configuration updated successfully.",
+      "single_instance_allowed": "Only a single instance is supported."
     },
     "progress": {
-      "connecting": "Connecting and validating configuration..."
+      "connecting": "Connecting and validating configuration...",
+      "discovering": "Searching for local services and devices...",
+      "searching": "Searching available entries...",
+      "validating": "Validating credentials and fetching metadata...",
+      "authenticating": "Authenticating with service...",
+      "loading": "Loading options and service capabilities..."
     }
   },
   "options": {
@@ -504,6 +517,17 @@
     "passkey_required": {
       "title": "Требуется Passkey WhatsApp — Требуется действие",
       "description": "WhatsApp требует **проверку Passkey** после сканирования QR-кода. Это [известное ограничение]({baileys_issue_url}) библиотеки Baileys.\n\n**Решение:** Откройте WhatsApp на телефоне → **Настройки → Аккаунт → Ключи доступа → Удалить все ключи доступа**."
+    },
+    "restart_required": {
+      "title": "Restart required to finish updating {domain}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Restart Home Assistant",
+            "description": "{domain} was updated to {version}. Confirm to restart Home Assistant now and load the new version."
+          }
+        }
+      }
     }
   }
 }
