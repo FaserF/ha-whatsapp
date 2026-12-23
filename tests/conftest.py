@@ -86,7 +86,7 @@ def pytest_sessionstart(session: Any) -> None:  # noqa: ARG001
 
 
 @pytest.fixture(autouse=True)
-def _patch_aiodns_resolver() -> Generator[None, None, None]:
+def _patch_aiodns_resolver() -> Generator[None]:
     """Patch aiodns.DNSResolver.__init__ on Windows to prevent error."""
     import sys
     from unittest.mock import patch
@@ -149,7 +149,7 @@ def pytest_runtest_teardown(item: Any) -> None:  # noqa: ARG001
 
 
 @pytest.fixture(autouse=True)
-def enable_socket() -> Generator[None, None, None]:
+def enable_socket() -> Generator[None]:
     """Enable socket access during custom component testing."""
     _ensure_sockets()
     yield
@@ -159,7 +159,7 @@ def enable_socket() -> Generator[None, None, None]:
 @pytest.fixture(autouse=True)
 def socket_enabled(
     socket_enabled: Any = None,  # noqa: ARG001
-) -> Generator[None, None, None]:
+) -> Generator[None]:
     """Ensure socket_enabled fixture always includes IPv6 ::1 and localhost."""
     _ensure_sockets()
     yield
@@ -167,7 +167,7 @@ def socket_enabled(
 
 
 @pytest.fixture(autouse=True)  # type: ignore[untyped-decorator]
-def cleanup_whatsapp_module_cache() -> Generator[None, None, None]:
+def cleanup_whatsapp_module_cache() -> Generator[None]:
     """Clear sys.modules between tests to ensure fresh global variables."""
     import sys
 

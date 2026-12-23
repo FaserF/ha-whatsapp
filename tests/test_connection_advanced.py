@@ -181,7 +181,7 @@ async def test_get_qr_code_states(api_client: WhatsAppApiClient) -> None:
     from contextlib import asynccontextmanager
 
     @asynccontextmanager
-    async def _mock_cm(sess: Any) -> AsyncGenerator[Any, None]:
+    async def _mock_cm(sess: Any) -> AsyncGenerator[Any]:
         yield sess
 
     # 1. Ready state returns the QR data URL

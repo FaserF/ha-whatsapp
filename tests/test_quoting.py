@@ -26,7 +26,7 @@ from custom_components.whatsapp.notify import WhatsAppNotificationEntity  # noqa
 
 
 @pytest.fixture  # type: ignore[untyped-decorator]
-def mock_client() -> Generator[MagicMock, None, None]:
+def mock_client() -> Generator[MagicMock]:
     """Fixture to mock WhatsAppApiClient."""
     with patch(
         "custom_components.whatsapp.notify.WhatsAppApiClient", autospec=True
