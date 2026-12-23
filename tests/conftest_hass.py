@@ -373,4 +373,5 @@ def build_mock_hass(mock_client: MagicMock) -> MagicMock:
     hass.data = {}
     return hass
 
+
 hass = build_mock_hass
