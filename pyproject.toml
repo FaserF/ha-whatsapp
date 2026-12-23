@@ -27,7 +27,6 @@ build-backend = "poetry.core.masonry.api"
 extend = ".github/faserf/ruff.toml"
 target-version = "py313"
 line-length = 88
-target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "C4"]
