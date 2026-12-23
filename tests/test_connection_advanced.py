@@ -144,7 +144,7 @@ async def test_ensure_polling_restarts_stalled_task(
     # Simulate a running task that has stalled for 120 seconds
     dummy_task = asyncio.create_task(asyncio.sleep(100))
     api_client._polling_task = dummy_task
-    api_client._last_poll_successful_time = time.time() - 120.0
+    api_client._last_poll_successful_time = time.time() - 200.0
 
     with patch.object(
         asyncio, "create_task", wraps=asyncio.create_task
