@@ -9,7 +9,7 @@ from unittest.mock import AsyncMock, MagicMock
 import ha_stubs
 
 
-def hass(mock_client: MagicMock) -> MagicMock:
+def build_mock_hass(mock_client: MagicMock) -> MagicMock:
     """Fixture to mock Home Assistant object."""
     hass = MagicMock()
     hass.data = {}
@@ -372,3 +372,5 @@ def hass(mock_client: MagicMock) -> MagicMock:
 
     hass.data = {}
     return hass
+
+hass = build_mock_hass
