@@ -139,9 +139,9 @@ async def async_setup(hass: HomeAssistant, _config: dict[str, Any]) -> bool:
     return True
 
 
-from .services_dispatch import make_service_dispatcher
-from .services_register_a import register_core_services
-from .services_register_b import register_extended_services
+from .services_dispatch import make_service_dispatcher  # noqa: E402
+from .services_register_a import register_core_services  # noqa: E402
+from .services_register_b import register_extended_services  # noqa: E402
 from .services_search import make_search_groups_handler  # noqa: E402
 from .setup_entry import async_setup_entry as _async_setup_entry_impl  # noqa: E402
 

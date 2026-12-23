@@ -255,7 +255,7 @@ class ApiCoreMixin:
                 return await resp.text()
 
     @contextlib.asynccontextmanager
-    async def _get_session(self) -> AsyncGenerator[aiohttp.ClientSession, None]:
+    async def _get_session(self) -> AsyncGenerator[aiohttp.ClientSession]:
         """Get HTTP session, reusing self._session if open."""
         if self._session and not self._session.closed:
             yield self._session
