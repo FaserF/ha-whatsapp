@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "domain": "whatsapp",
+  "integration_name": "WhatsApp Integration",
+  "panel": {
+    "element": "whatsapp-panel",
+    "entry": "custom_components/whatsapp/static/panel/whatsapp-panel.js",
+    "title": "WhatsApp Integration"
+  },
+  "config_entries": [
+    {
+      "entry_id": "whatsapp_demo_entry",
+      "domain": "whatsapp",
+      "title": "WhatsApp Integration (Demo)",
+      "state": "loaded",
+      "supports_options": true
+    }
+  ],
+  "devices": [
+    {
+      "id": "whatsapp_demo_device",
+      "name": "WhatsApp Integration Hub",
+      "manufacturer": "FaserF",
+      "model": "WhatsApp Integration",
+      "sw_version": "1.0.0",
+      "identifiers": [["whatsapp", "demo"]]
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "sensor.whatsapp_status",
+      "platform": "whatsapp",
+      "device_id": "whatsapp_demo_device",
+      "config_entry_id": "whatsapp_demo_entry",
+      "name": "Status",
+      "original_name": "Status",
+      "disabled_by": null
+    },
+    {
+      "entity_id": "switch.whatsapp_enabled",
+      "platform": "whatsapp",
+      "device_id": "whatsapp_demo_device",
+      "config_entry_id": "whatsapp_demo_entry",
+      "name": "Enabled",
+      "original_name": "Enabled",
+      "disabled_by": null
+    }
+  ],
+  "states": {
+    "sensor.whatsapp_status": {
+      "entity_id": "sensor.whatsapp_status",
+      "state": "Connected",
+      "attributes": { "friendly_name": "Status" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    },
+    "switch.whatsapp_enabled": {
+      "entity_id": "switch.whatsapp_enabled",
+      "state": "on",
+      "attributes": { "friendly_name": "Enabled" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    }
+  },
+  "options_flow": {
+    "flow_id": "whatsapp_demo_flow",
+    "type": "form",
+    "step_id": "init",
+    "data_schema": [
+      { "name": "scan_interval", "type": "integer", "default": 30, "description": { "suggested_value": 30 } }
+    ]
+  },
+  "translations": {},
+  "ws_responses": {},
+  "scenarios": {
+    "default": { "label": "Normal Operation", "states": {} },
+    "attention": {
+      "label": "Warning State",
+      "states": {
+        "sensor.whatsapp_status": { "state": "Degraded", "attributes": { "friendly_name": "Status" } }
+      }
+    }
+  }
+}
