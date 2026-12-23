@@ -56,9 +56,8 @@ class WhatsAppModerationMasterSwitch(
         self._attr_device_info = coordinator.client.get_device_info()
 
     async def async_added_to_hass(self) -> None:
-        """React to entity added to hass; sync registry enabled state first."""
+        """React to entity added to hass."""
         await super().async_added_to_hass()
-        self._sync_registry_enabled()
 
     def _sync_registry_enabled(self) -> None:
         """Enable or disable this entity in the registry based on moderation state."""
@@ -160,9 +159,8 @@ class WhatsAppTelegramBridgeMasterSwitch(
         self._attr_device_info = coordinator.client.get_device_info()
 
     async def async_added_to_hass(self) -> None:
-        """React to entity added to hass; sync registry enabled state first."""
+        """React to entity added to hass."""
         await super().async_added_to_hass()
-        self._sync_registry_enabled()
 
     def _sync_registry_enabled(self) -> None:
         """Enable or disable this entity in the registry based on bridge state."""

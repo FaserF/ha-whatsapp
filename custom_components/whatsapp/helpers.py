@@ -69,11 +69,15 @@ def _sync_entity_registry_enabled(
     """Enable or disable an entity in the registry based on its active condition."""
     if entity.hass is None or entity.registry_entry is None:
         return
-    if entity.registry_entry.disabled != (not is_active):
+    disabled_by = entity.registry_entry.disabled_by
+    if is_active and disabled_by == RegistryEntryDisabler.INTEGRATION:
+        er = async_get_entity_registry(entity.hass)
+        er.async_update_entity(entity.entity_id, disabled_by=None)
+    elif not is_active and disabled_by is None:
         er = async_get_entity_registry(entity.hass)
         er.async_update_entity(
             entity.entity_id,
-            disabled_by=None if is_active else RegistryEntryDisabler.INTEGRATION,
+            disabled_by=RegistryEntryDisabler.INTEGRATION,
         )
 
 
