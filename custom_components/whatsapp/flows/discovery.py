@@ -55,7 +55,7 @@ else:
     _DiscoveryMixinBase = object
 
 
-from .discovery_reauth import WhatsAppDiscoveryReauthMixin
+from .discovery_reauth import WhatsAppDiscoveryReauthMixin  # noqa: E402
 
 
 class WhatsAppDiscoveryMixin(WhatsAppDiscoveryReauthMixin, _DiscoveryMixinBase):
