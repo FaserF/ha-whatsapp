@@ -460,6 +460,9 @@
       },
       "pending_captchas": {
         "name": "Ausstehende Captcha-Verifizierungen"
+      },
+      "moderation_raid_status": {
+        "name": "Anti-Raid-Schutzstatus"
       }
     },
     "switch": {
@@ -476,6 +479,12 @@
     "binary_sensor": {
       "connection": {
         "name": "Verbindung"
+      },
+      "moderation_status": {
+        "name": "WhatsApp-Moderations-Engine"
+      },
+      "telegram_bridge_status": {
+        "name": "Telegram-Bridge-Status"
       }
     },
     "button": {
