@@ -1,0 +1,19 @@
+{
+  "services": {
+    "send_message": "mdi:message-text",
+    "send_poll": "mdi:poll",
+    "send_image": "mdi:image",
+    "send_document": "mdi:file-document",
+    "send_video": "mdi:video",
+    "send_audio": "mdi:microphone",
+    "send_location": "mdi:map-marker",
+    "send_event": "mdi:calendar-plus",
+    "send_contact": "mdi:account-box",
+    "send_reaction": "mdi:emoticon-outline",
+    "send_buttons": "mdi:gesture-tap-button",
+    "send_list": "mdi:format-list-bulleted",
+    "revoke_message": "mdi:message-off",
+    "edit_message": "mdi:message-draw",
+    "update_presence": "mdi:account-check"
+  }
+}
