@@ -162,7 +162,7 @@ data:
 
 ### `whatsapp.send_buttons`
 
-Sends a message with interactive buttons that the recipient can tap. Note: WhatsApp/Meta has deprecated legacy interactive buttons on standard Multi-Device (Web) accounts, which may cause modern WhatsApp clients to display only text without clickable buttons. For reliable 1-click interactions, use 'whatsapp.send_poll' instead. See [Buttons Guide](https://faserf.github.io/ha-whatsapp/buttons) for details.
+Sends a message with interactive buttons that the recipient can tap. Note: WhatsApp/Meta has deprecated legacy interactive buttons on standard Multi-Device (Web) accounts, which may cause modern WhatsApp clients to display only text without clickable buttons. For reliable 1-click interactions, use 'whatsapp.send_poll' instead. See [Buttons Guide](buttons.md) for details.
 
 ```yaml
 service: whatsapp.send_buttons

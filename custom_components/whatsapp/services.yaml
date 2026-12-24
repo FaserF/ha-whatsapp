@@ -748,7 +748,7 @@ send_buttons:
     Note: WhatsApp/Meta has deprecated legacy interactive buttons on standard Multi-Device
     (Web) accounts, which may cause modern WhatsApp clients to display only text without
     clickable buttons. For reliable 1-click interactions, use ''whatsapp.send_poll''
-    instead. See [Buttons Guide](https://faserf.github.io/ha-whatsapp/buttons) for
+    instead. See [Buttons Guide](https://github.com/FaserF/ha-whatsapp/blob/main/docs/buttons.md) for
     details.
 
     '
