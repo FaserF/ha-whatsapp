@@ -27,6 +27,22 @@
 - Run test: `pytest tests/test_config_flow.py`
 - Lint: `ruff check custom_components tests --fix && mypy custom_components`
 - Format: `ruff format custom_components tests`
+
+## 5. Fast Access, Testing & Paired Add-on Verification
+
+Privacy-safe access patterns for testing `ha-whatsapp` alongside its companion WhatsApp add-on/bridge (no personal domains, private/Tailscale IPs, user-home paths, or secrets).
+
+| Target / Tool | Access Pattern | Best Used For |
+|---|---|---|
+| **SSH: `dell-worker`** | `ssh dell-worker` (often already local) | `pytest`, `ruff`, `mypy`, and mocked Baileys/REST contract tests |
+| **SSH: `ha`** | `ssh ha` | Live `ha core logs`, integration reload checks, and paired WhatsApp add-on status |
+| **HA Dev Instance** | Dev add-on / `ha-dev` (`:8124`) | Isolated `config_flow`, re-auth, notify/service, and QR pairing tests |
+| **MCPHub Gateway** | `$MCPHUB_URL` (`Authorization: Bearer $MCPHUB_TOKEN`) | Unified MCP access for HA state checks, logs, and docs |
+| **Infisical** | `$INFISICAL_HOST` / `infisical run -- ...` | Inject bridge/webhook tokens for local E2E tests; never commit JIDs, phone numbers, or auth sessions |
+
+- **Paired add-on rule:** Verify webhook/REST payload compatibility with `FaserF/hassio-addons/whatsapp` whenever changing `api.py`, JID normalization, or session auth flows.
+- **Privacy rule:** Never commit real phone numbers, JIDs, QR payloads, or WhatsApp session credentials to code, logs, or test fixtures.
+
 ---
 
 <!-- faserf-agents-tooling-v10 -->
