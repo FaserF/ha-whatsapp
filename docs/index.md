@@ -14,6 +14,8 @@ The self-hosted, privacy-first WhatsApp Gateway Add-on & Home Assistant Integrat
 > [!NOTE]
 > **This project is 100% free and open-source.** There are no hidden costs, premium versions, or paid features.
 
+<!-- separator -->
+
 > [!CAUTION]
 > **Disclaimer**: Using this integration may violate WhatsApp's Terms of Service regarding automated or bulk messaging. Use at your own risk.
 
