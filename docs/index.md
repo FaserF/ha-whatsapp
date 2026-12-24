@@ -21,7 +21,7 @@ The self-hosted, privacy-first WhatsApp Gateway Add-on & Home Assistant Integrat
 
 ## Quick Navigation
 
-- [Interactive Live Demo](/ha-whatsapp/demo/)
+- [Interactive Live Demo](https://faserf.github.io/ha-whatsapp/demo/)
 - [Installation](installation.md)
 - [Configuration](configuration.md)
 - [Services Reference](services.md)
