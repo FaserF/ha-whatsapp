@@ -161,7 +161,9 @@ async def test_send_buttons_graceful_text_fallback_when_unsupported() -> None:
         patch.object(
             client,
             "_send_with_retry",
-            new=AsyncMock(side_effect=HomeAssistantError("Failed to send buttons: unsupported")),
+            new=AsyncMock(
+                side_effect=HomeAssistantError("Failed to send buttons: unsupported")
+            ),
         ),
         patch.object(
             client, "send_message", new=AsyncMock(return_value="fallback_btn_1")
@@ -187,7 +189,9 @@ async def test_send_buttons_graceful_text_fallback_when_unsupported() -> None:
         new=AsyncMock(side_effect=WhatsAppAuthError("Invalid API Key")),
     ):
         with pytest.raises(WhatsAppAuthError):
-            await client.send_buttons("49123456789", "Hello", [{"id": "b1", "text": "OK"}])
+            await client.send_buttons(
+                "49123456789", "Hello", [{"id": "b1", "text": "OK"}]
+            )
 
 
 @pytest.mark.asyncio  # type: ignore[untyped-decorator]
@@ -221,13 +225,17 @@ async def test_send_list_graceful_text_fallback_and_camelcase_payload() -> None:
         patch.object(
             client,
             "_send_with_retry",
-            new=AsyncMock(side_effect=HomeAssistantError("Failed to send list: deprecated")),
+            new=AsyncMock(
+                side_effect=HomeAssistantError("Failed to send list: deprecated")
+            ),
         ),
         patch.object(
             client, "send_message", new=AsyncMock(return_value="fallback_list_1")
         ) as mock_send_msg,
     ):
-        msg_id = await client.send_list("49123456789", "Menu", "Pick one:", "Open", sections)
+        msg_id = await client.send_list(
+            "49123456789", "Menu", "Pick one:", "Open", sections
+        )
         assert msg_id == "fallback_list_1"
         sent_text = mock_send_msg.call_args.args[1]
         assert "*Menu*" in sent_text

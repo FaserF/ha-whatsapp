@@ -71,7 +71,9 @@ def _format_list_fallback_text(
         if sec_title:
             lines.extend(["", f"*{sec_title}*"])
         for row in sec.get("rows") or []:
-            row_title = str(row.get("title") or row.get("id") or row.get("rowId") or "").strip()
+            row_title = str(
+                row.get("title") or row.get("id") or row.get("rowId") or ""
+            ).strip()
             row_desc = str(row.get("description") or "").strip()
             if row_title:
                 lines.append(f"- {row_title}" + (f": {row_desc}" if row_desc else ""))
