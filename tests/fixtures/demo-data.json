@@ -8,76 +8,117 @@
     "title": "WhatsApp Integration"
   },
   "config_entries": [
-    {
-      "entry_id": "whatsapp_demo_entry",
-      "domain": "whatsapp",
-      "title": "WhatsApp Integration (Demo)",
-      "state": "loaded",
-      "supports_options": true
-    }
+    { "entry_id": "whatsapp_demo_entry", "domain": "whatsapp", "title": "WhatsApp Gateway (+49 151 0000 0001)", "state": "loaded", "supports_options": true }
   ],
   "devices": [
-    {
-      "id": "whatsapp_demo_device",
-      "name": "WhatsApp Integration Hub",
-      "manufacturer": "FaserF",
-      "model": "WhatsApp Integration",
-      "sw_version": "1.0.0",
-      "identifiers": [["whatsapp", "demo"]]
-    }
+    { "id": "whatsapp_demo_device", "name": "WhatsApp Gateway", "manufacturer": "FaserF (Demo)", "model": "Baileys Multi-Device", "sw_version": "2.1.11", "identifiers": [["whatsapp", "demo_primary"]] }
   ],
   "entities": [
-    {
-      "entity_id": "sensor.whatsapp_status",
-      "platform": "whatsapp",
-      "device_id": "whatsapp_demo_device",
-      "config_entry_id": "whatsapp_demo_entry",
-      "name": "Status",
-      "original_name": "Status",
-      "disabled_by": null
-    },
-    {
-      "entity_id": "switch.whatsapp_enabled",
-      "platform": "whatsapp",
-      "device_id": "whatsapp_demo_device",
-      "config_entry_id": "whatsapp_demo_entry",
-      "name": "Enabled",
-      "original_name": "Enabled",
-      "disabled_by": null
-    }
+    { "entity_id": "binary_sensor.whatsapp_connection", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Connection", "original_name": "Connection", "disabled_by": null },
+    { "entity_id": "sensor.whatsapp_sent", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Messages Sent", "original_name": "Messages Sent", "disabled_by": null },
+    { "entity_id": "sensor.whatsapp_received", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Messages Received", "original_name": "Messages Received", "disabled_by": null },
+    { "entity_id": "sensor.whatsapp_failed", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Messages Failed", "original_name": "Messages Failed", "disabled_by": null },
+    { "entity_id": "sensor.whatsapp_chats", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Active Chats & Groups", "original_name": "Active Chats & Groups", "disabled_by": null },
+    { "entity_id": "sensor.whatsapp_moderation_warnings", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Moderation Warnings", "original_name": "Moderation Warnings", "disabled_by": null },
+    { "entity_id": "sensor.whatsapp_pending_captchas", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Pending Captchas", "original_name": "Pending Captchas", "disabled_by": null },
+    { "entity_id": "switch.whatsapp_moderation_master", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Moderation Engine", "original_name": "Moderation Engine", "disabled_by": null },
+    { "entity_id": "switch.whatsapp_auto_responder", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Auto-Responder", "original_name": "Auto-Responder", "disabled_by": null },
+    { "entity_id": "switch.whatsapp_telegram_bridge", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Telegram Bridge", "original_name": "Telegram Bridge", "disabled_by": null },
+    { "entity_id": "button.whatsapp_reconnect", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Reconnect Session", "original_name": "Reconnect Session", "disabled_by": null },
+    { "entity_id": "button.whatsapp_diagnostic_test", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "Run Diagnostic Test", "original_name": "Run Diagnostic Test", "disabled_by": null },
+    { "entity_id": "update.whatsapp_integration", "platform": "whatsapp", "device_id": "whatsapp_demo_device", "config_entry_id": "whatsapp_demo_entry", "name": "WhatsApp Integration Update", "original_name": "WhatsApp Integration Update", "disabled_by": null }
   ],
   "states": {
-    "sensor.whatsapp_status": {
-      "entity_id": "sensor.whatsapp_status",
-      "state": "Connected",
-      "attributes": { "friendly_name": "Status" },
-      "last_changed": "2026-12-21T10:00:00+00:00",
-      "last_updated": "2026-12-21T10:00:00+00:00"
-    },
-    "switch.whatsapp_enabled": {
-      "entity_id": "switch.whatsapp_enabled",
+    "binary_sensor.whatsapp_connection": {
+      "entity_id": "binary_sensor.whatsapp_connection",
       "state": "on",
-      "attributes": { "friendly_name": "Enabled" },
-      "last_changed": "2026-12-21T10:00:00+00:00",
-      "last_updated": "2026-12-21T10:00:00+00:00"
-    }
+      "attributes": { "friendly_name": "WhatsApp Connection", "device_class": "connectivity", "phone": "+49 151 0000 0001", "engine": "Baileys Multi-Device", "session_status": "open", "webhook_healthy": true }
+    },
+    "sensor.whatsapp_sent": {
+      "entity_id": "sensor.whatsapp_sent",
+      "state": "1248",
+      "attributes": { "friendly_name": "Messages Sent", "last_target": "Family Home Group", "last_message": "Front door lock confirmed at 22:00", "last_time": "2026-12-24T00:15:00+00:00" }
+    },
+    "sensor.whatsapp_received": {
+      "entity_id": "sensor.whatsapp_received",
+      "state": "3412",
+      "attributes": { "friendly_name": "Messages Received", "last_sender": "Smart Home Alerts", "last_message": "/status", "last_time": "2026-12-24T00:18:22+00:00" }
+    },
+    "sensor.whatsapp_failed": {
+      "entity_id": "sensor.whatsapp_failed",
+      "state": "2",
+      "attributes": { "friendly_name": "Messages Failed", "last_error": "Transient retry succeeded on attempt 2" }
+    },
+    "sensor.whatsapp_chats": {
+      "entity_id": "sensor.whatsapp_chats",
+      "state": "8",
+      "attributes": { "friendly_name": "Active Chats & Groups", "groups": ["Family Home", "Home Lab Ops", "Neighborhood Watch"], "direct_chats": 5 }
+    },
+    "sensor.whatsapp_moderation_warnings": {
+      "entity_id": "sensor.whatsapp_moderation_warnings",
+      "state": "3",
+      "attributes": { "friendly_name": "Moderation Warnings", "active_rules": 12, "spam_blocked_24h": 7 }
+    },
+    "sensor.whatsapp_pending_captchas": {
+      "entity_id": "sensor.whatsapp_pending_captchas",
+      "state": "1",
+      "attributes": { "friendly_name": "Pending Captchas", "timeout_seconds": 180 }
+    },
+    "switch.whatsapp_moderation_master": {
+      "entity_id": "switch.whatsapp_moderation_master",
+      "state": "on",
+      "attributes": { "friendly_name": "Moderation Engine", "global_enabled": true, "managed_groups_count": 3, "managed_groups": ["Family Home", "Home Lab Ops", "Neighborhood Watch"], "protected_groups": ["Home Lab Ops", "Neighborhood Watch"], "anti_raid_shields": 2 }
+    },
+    "switch.whatsapp_auto_responder": {
+      "entity_id": "switch.whatsapp_auto_responder",
+      "state": "on",
+      "attributes": { "friendly_name": "Auto-Responder", "rules_count": 4, "last_trigger": "!help" }
+    },
+    "switch.whatsapp_telegram_bridge": {
+      "entity_id": "switch.whatsapp_telegram_bridge",
+      "state": "off",
+      "attributes": { "friendly_name": "Telegram Bridge", "mappings_count": 2 }
+    },
+    "button.whatsapp_reconnect": { "entity_id": "button.whatsapp_reconnect", "state": "2026-12-23T08:00:00+00:00", "attributes": { "friendly_name": "Reconnect Session" } },
+    "button.whatsapp_diagnostic_test": { "entity_id": "button.whatsapp_diagnostic_test", "state": "2026-12-23T12:30:00+00:00", "attributes": { "friendly_name": "Run Diagnostic Test", "api_ping": "14 ms", "webhook": "OK" } },
+    "update.whatsapp_integration": { "entity_id": "update.whatsapp_integration", "state": "off", "attributes": { "friendly_name": "WhatsApp Integration Update", "installed_version": "2.1.11", "latest_version": "2.1.11" } }
   },
   "options_flow": {
     "flow_id": "whatsapp_demo_flow",
     "type": "form",
     "step_id": "init",
     "data_schema": [
-      { "name": "scan_interval", "type": "integer", "default": 30, "description": { "suggested_value": 30 } }
+      { "name": "polling_interval", "type": "integer", "default": 30, "description": { "suggested_value": 30 } },
+      { "name": "mark_as_read", "type": "boolean", "default": true, "description": { "suggested_value": true } },
+      { "name": "buttons_as_polls", "type": "boolean", "default": true, "description": { "suggested_value": true } },
+      { "name": "mask_sensitive_data", "type": "boolean", "default": true, "description": { "suggested_value": true } },
+      { "name": "debug_payloads", "type": "boolean", "default": false, "description": { "suggested_value": false } },
+      { "name": "retry_attempts", "type": "integer", "default": 3, "description": { "suggested_value": 3 } }
     ]
   },
-  "translations": {},
+  "translations": {
+    "component.whatsapp.options.step.init.title": "WhatsApp Integration Options",
+    "component.whatsapp.options.step.init.data.polling_interval": "Polling interval (seconds)",
+    "component.whatsapp.options.step.init.data.mark_as_read": "Mark messages as read (blue ticks)",
+    "component.whatsapp.options.step.init.data.buttons_as_polls": "Emulate buttons via native polls",
+    "component.whatsapp.options.step.init.data.mask_sensitive_data": "Mask sensitive data in logs",
+    "component.whatsapp.options.step.init.data.debug_payloads": "Debug incoming webhook payloads",
+    "component.whatsapp.options.step.init.data.retry_attempts": "Retry attempts on failure"
+  },
   "ws_responses": {},
   "scenarios": {
-    "default": { "label": "Normal Operation", "states": {} },
+    "default": { "label": "Connected & Active", "states": {} },
     "attention": {
-      "label": "Warning State",
+      "label": "Moderation Alert",
       "states": {
-        "sensor.whatsapp_status": { "state": "Degraded", "attributes": { "friendly_name": "Status" } }
+        "sensor.whatsapp_moderation_warnings": { "state": "14", "attributes": { "friendly_name": "Moderation Warnings", "spam_blocked_24h": 41 } },
+        "sensor.whatsapp_pending_captchas": { "state": "6", "attributes": { "friendly_name": "Pending Captchas" } }
+      }
+    },
+    "reconnecting": {
+      "label": "Session Reconnecting",
+      "states": {
+        "binary_sensor.whatsapp_connection": { "state": "off", "attributes": { "friendly_name": "WhatsApp Connection", "session_status": "reconnecting" } }
       }
     }
   }

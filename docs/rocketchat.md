@@ -86,7 +86,7 @@ To send a message back to WhatsApp, prefix your message with the recipient's pho
 If you are running multiple WhatsApp accounts via the same App:
 
 1. **Incoming Messages**: The App sends all events to the same Webhook URL. The event payload now includes `session_id` and `entry_id`, which can be used by advanced Rocket.Chat apps to route messages to different rooms.
-2. **Outgoing Messages**: In the Rocket.Chat Bridge settings, you can append `?session_id=YOUR_ID` to the **WhatsApp Home Assistant App URL** (e.g., `http://192.168.1.50:8066?session_id=MyBot`) to specify which account should be used for replies.
+2. **Outgoing Messages**: In the Rocket.Chat Bridge settings, you can append `?session_id=YOUR_ID` to the **WhatsApp Home Assistant App URL** (e.g., `http://homeassistant.local:8066?session_id=MyBot`) to specify which account should be used for replies.
 
 ---
 

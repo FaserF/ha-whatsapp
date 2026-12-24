@@ -26,3 +26,5 @@ data/
 node_modules/
 frontend/node_modules/
 coverage.xml
+demo/bundle/
+demo/demo-data.json

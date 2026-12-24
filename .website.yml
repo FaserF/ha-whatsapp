@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/FaserF/repo-template/main/website-template/schema/website.schema.json
+site:
+  title: "WhatsApp for HA"
+  description: "Self-hosted WhatsApp Gateway integration for Home Assistant powered by Baileys — messaging, interactive buttons, polls, autoresponder, group moderation, and webhooks."
+  url: "https://faserf.github.io/ha-whatsapp/"
+  repo_url: "https://github.com/FaserF/ha-whatsapp"
+  branch: "main"
+  author: "Fabian Seitz (FaserF)"
+  sponsor_url: "https://github.com/sponsors/FaserF"
+  default_lang: "en"
+  logo: "docs/assets/logo.png"
+  languages:
+    - code: "en"
+      label: "English"
+    - code: "de"
+      label: "Deutsch"
+  nav:
+    - label: "Overview"
+      short_label: "Home"
+      href: "/"
+      i18n_key: "nav.home"
+    - label: "Live Demo"
+      short_label: "Demo"
+      href: "/demo/"
+      i18n_key: "nav.demo"
+    - label: "Features"
+      href: "/#features"
+      i18n_key: "nav.features"
+    - label: "Docs"
+      href: "/docs/"
+      i18n_key: "nav.docs"
+  legal:
+    name: "Fabian Seitz"
+    hosting_provider: "github-pages"
+    uses_turnstile: false
+    uses_github_api: false
+
+theme:
+  brand_hue: 145
+  brand_chroma: 0.16
+  default_mode: "auto"
+  eco: "ha"
+
+hero:
+  status_pill: "Home Assistant · Platinum Quality Scale"
+  status_tone: "ok"
+  status_icon: "message-circle"
+  title: "Two-way WhatsApp automation for"
+  highlight: "Home Assistant."
+  subtitle: "Connect a self-hosted Baileys Multi-Device gateway with 60+ native services: text, media, interactive buttons, polls, auto-responder rules, group moderation, Telegram/Rocket.Chat bridges, and real-time webhook events."
+  actions:
+    - label: "Launch Live Demo"
+      href: "/demo/"
+      variant: "primary"
+      icon: "sparkles"
+      i18n_key: "hero.action.0"
+    - label: "Read Docs"
+      href: "/docs/"
+      variant: "ghost"
+      icon: "book"
+      i18n_key: "hero.action.1"
+    - label: "GitHub Repository"
+      href: "https://github.com/FaserF/ha-whatsapp"
+      variant: "ghost"
+      icon: "external-link"
+      external: true
+      i18n_key: "hero.action.2"
+
+bento:
+  heading: "Messaging, moderation & bridges"
+  lead: "Everything runs locally inside your Home Assistant network with zero third-party messaging clouds."
+  cards:
+    - eyebrow: "Messaging"
+      title: "Rich Media, Polls & Actionable Buttons"
+      body: "Send formatted text, voice notes, documents, locations, native polls, and button-emulated polls with event callbacks."
+      icon: "message-circle"
+      col_span: 6
+      href: "/docs/services_messaging/"
+      link_label: "Messaging Services"
+    - eyebrow: "Moderation"
+      title: "Group Shield, Anti-Raid & Captchas"
+      body: "Protect WhatsApp groups with automated warnings, link filters, anti-raid shields, captcha challenges, and admin commands."
+      icon: "shield"
+      col_span: 6
+      href: "/docs/moderation/"
+      link_label: "Moderation Guide"
+    - eyebrow: "Auto-Responder"
+      title: "Keyword & Status Triggers"
+      body: "Answer !status, !wifi, or custom smart-home queries automatically with cooldown and seen-state controls."
+      icon: "bot"
+      col_span: 4
+      href: "/docs/autoresponder/"
+      link_label: "Auto-Responder"
+    - eyebrow: "Events & n8n"
+      title: "Real-Time Webhooks & Automation"
+      body: "Stream incoming messages, reactions, and poll votes straight into Home Assistant triggers or n8n workflows."
+      icon: "zap"
+      col_span: 4
+      href: "/docs/webhooks/"
+      link_label: "Webhooks Guide"
+    - eyebrow: "Bridges"
+      title: "Telegram & Rocket.Chat Sync"
+      body: "Bridge chats bidirectionally with Telegram bots or self-hosted Rocket.Chat workspaces."
+      icon: "share-2"
+      col_span: 4
+      href: "/docs/telegram/"
+      link_label: "Telegram Bridge"
+
+docs:
+  title: "WhatsApp Integration Documentation"
+  include_changelog: true
+  include_security: true
+  include_architecture: true
+
+demo:
+  enabled: true
+  label: "Live Demo"
+  mode: "custom-dir"
+  source_dir: "demo"
+  fixture_script: "scripts/build_demo.mjs"
+  fixture_file: "tests/fixtures/demo-data.json"
+  routes:
+    - "/demo/"
+  interactive_selectors:
+    - "#theme-toggle"
+    - "#scenario-select"
+    - "#faserf-demo-reset-btn"
+
+i18n:
+  en:
+    nav:
+      home: "Overview"
+      demo: "Live Demo"
+      features: "Features"
+      docs: "Docs"
+    footer:
+      imprint: "Imprint (§ 5 DDG)"
+      privacy: "Privacy Policy (DSGVO)"
+  de:
+    nav:
+      home: "Übersicht"
+      demo: "Live-Demo"
+      features: "Funktionen"
+      docs: "Doku"
+    footer:
+      imprint: "Impressum (§ 5 DDG)"
+      privacy: "Datenschutz (DSGVO)"
+    hero:
+      status_pill: "Home Assistant · Platinum Quality Scale"
+      title: "Bidirektionales WhatsApp für"
+      highlight: "Home Assistant."
+      subtitle: "Verbinde dein selbstgehostetes Baileys-Multi-Device-Gateway mit 60+ nativen Diensten: Text, Medien, Buttons, Umfragen, Auto-Responder, Gruppen-Moderation, Telegram-/Rocket.Chat-Bridges und Echtzeit-Webhooks."
+      action:
+        "0": "Live-Demo starten"
+        "1": "Dokumentation lesen"
+        "2": "GitHub-Repository"
+    bento:
+      heading: "Nachrichten, Moderation & Bridges"
+      lead: "Alles läuft lokal in deinem Home-Assistant-Netzwerk ohne Drittanbieter-Clouds."
+      "0":
+        eyebrow: "Nachrichten"
+        title: "Medien, Umfragen & interaktive Buttons"
+        body: "Sende formatierte Texte, Sprachnachrichten, Dokumente, Standorte, Umfragen und Button-Aktionen mit Rückmeldung."
+        link_label: "Messaging-Services"
+      "1":
+        eyebrow: "Moderation"
+        title: "Gruppenschutz, Anti-Raid & Captchas"
+        body: "Schütze Gruppen mit Verwarnungen, Link-Filtern, Anti-Raid-Schilden, Captchas und Admin-Befehlen."
+        link_label: "Moderations-Guide"
+      "2":
+        eyebrow: "Auto-Responder"
+        title: "Keyword- & Status-Antworten"
+        body: "Beantworte !status, !wifi oder eigene Smart-Home-Befehle automatisch inklusive Cooldown-Steuerung."
+        link_label: "Auto-Responder"
+      "3":
+        eyebrow: "Events & n8n"
+        title: "Echtzeit-Webhooks & Automationen"
+        body: "Leite eingehende Nachrichten, Reaktionen und Umfrage-Stimmen direkt an Home Assistant oder n8n weiter."
+        link_label: "Webhooks-Guide"
+      "4":
+        eyebrow: "Bridges"
+        title: "Telegram- & Rocket.Chat-Sync"
+        body: "Verknüpfe Chats bidirektional mit Telegram-Bots oder selbstgehostetem Rocket.Chat."
+        link_label: "Telegram-Bridge"

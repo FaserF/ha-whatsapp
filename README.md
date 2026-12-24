@@ -14,7 +14,9 @@
 [![License](https://img.shields.io/github/license/FaserF/ha-whatsapp.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-whatsapp&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=whatsapp)
-[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/)
+[![Flagship Website](https://img.shields.io/badge/website-Live_Site-brightgreen.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/)
+[![Live Demo](https://img.shields.io/badge/demo-Interactive-success.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/demo/)
+[![Documentation](https://img.shields.io/badge/docs-Complete_Reference-blue.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/docs/)
 <!-- ha-marketplace:exclude-end -->
 
 Homeassistant Integration to interact with WhatsApp
@@ -23,16 +25,16 @@ Homeassistant Integration to interact with WhatsApp
 
 | | | | |
 | :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-whatsapp/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-whatsapp/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+| [🌐 Website](https://faserf.github.io/ha-whatsapp/) | [🚀 Live Demo](https://faserf.github.io/ha-whatsapp/demo/) | [📖 Docs](https://faserf.github.io/ha-whatsapp/docs/) | [🐛 Issues](https://github.com/FaserF/ha-whatsapp/issues) |
+| [📦 Installation](#-installation) | [🏠 All HA Projects](https://fabiseitz.de/ha) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
 ## 📖 Documentation & Guides
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/ha-whatsapp/](https://faserf.github.io/ha-whatsapp/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-whatsapp/docs/](https://faserf.github.io/ha-whatsapp/docs/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
-[📦 Installation](https://faserf.github.io/ha-whatsapp/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-whatsapp/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-whatsapp/troubleshooting/) · [✨ Features](https://faserf.github.io/ha-whatsapp/features/) · [🔌 API](https://faserf.github.io/ha-whatsapp/api/) · [🏗️ Architecture](https://faserf.github.io/ha-whatsapp/architecture/) · [🧪 Development](https://faserf.github.io/ha-whatsapp/development/) · [🛡️ Security](https://faserf.github.io/ha-whatsapp/security/)
+[📦 Installation](https://faserf.github.io/ha-whatsapp/docs/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-whatsapp/docs/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-whatsapp/docs/troubleshooting/) · [✨ Features](https://faserf.github.io/ha-whatsapp/docs/features/) · [🔌 API](https://faserf.github.io/ha-whatsapp/docs/api/) · [🏗️ Architecture](https://faserf.github.io/ha-whatsapp/docs/architecture/) · [🧪 Development](https://faserf.github.io/ha-whatsapp/docs/development/) · [🛡️ Security](https://faserf.github.io/ha-whatsapp/docs/security/)
 <!-- readme:docs-end -->
 
 <!-- readme:auto-start -->
