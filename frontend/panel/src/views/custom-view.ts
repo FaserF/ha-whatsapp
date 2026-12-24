@@ -119,9 +119,9 @@ export function renderCustomView(
         onEmptyAction: actions?.onRefresh,
         errorHeading: "Unable to load WhatsApp telemetry",
         onRetry: actions?.onRefresh,
-        renderData: (summary) => {
+        renderData: (summary: WhatsappSummary) => {
           const states = hass?.states ?? {};
-          const series = summary.sensors.slice(0, 8).map((s, idx) => ({
+          const series = summary.sensors.slice(0, 8).map((s: HaEntityRegistryEntry, idx: number) => ({
             label: s.name || s.entity_id.split(".")[1] || `E${idx + 1}`,
             value: Number.isFinite(Number(states[s.entity_id]?.state))
               ? Number(states[s.entity_id]?.state)
@@ -233,7 +233,7 @@ export function renderCustomView(
             <div class="wa-card">
               <h3 class="wa-section-title">Entity Diagnostics (${fmtNumber(summary.total)})</h3>
               <div class="wa-entity-list">
-                ${summary.entities.slice(0, 12).map((ent) => {
+                ${summary.entities.slice(0, 12).map((ent: HaEntityRegistryEntry) => {
                   const st = states[ent.entity_id];
                   const val = st?.state ?? "unknown";
                   const isBad = val === "unavailable" || val === "unknown";
