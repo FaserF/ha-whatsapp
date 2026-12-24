@@ -142,7 +142,16 @@
           "reset_session": "Reimposta sessione (disconnetti e cancella i dati)",
           "recipient_aliases": "Alias dei destinatari (dizionario YAML che associa nomi a numeri/JID)"
         },
-        "description": "⚠️ ATTENZIONE: 'Reimposta sessione' ti disconnette ed elimina i dati di sessione sull'add-on."
+        "description": "⚠️ ATTENZIONE: 'Reimposta sessione' ti disconnette ed elimina i dati di sessione sull'add-on.",
+        "sections": {
+          "github_api": {
+            "name": "API GitHub (Opzionale)",
+            "description": "Token API GitHub opzionale per limiti di frequenza più elevati (5.000 rich./h). Se HA Sentinel è installato e connesso a GitHub, viene utilizzato automaticamente.",
+            "data": {
+              "github_token": "Token di accesso personale GitHub (sostituzione opzionale)"
+            }
+          }
+        }
       }
     },
     "error": {
