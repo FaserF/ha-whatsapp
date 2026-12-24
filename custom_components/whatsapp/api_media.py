@@ -10,6 +10,10 @@ import aiohttp
 from homeassistant.exceptions import HomeAssistantError
 
 from .api_errors import WhatsAppAuthError
+from .api_interactive import (
+    _format_list_fallback_text,
+    _is_interactive_unsupported_error,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -348,16 +352,36 @@ class ApiMediaMixin:
         target_jid = self.ensure_jid(number)
         if not target_jid:
             raise HomeAssistantError(f"Could not parse valid JID from target: {number}")
-        return cast(
-            str,
-            await self._send_with_retry(
-                self._send_list_internal,
-                target_jid,
-                title,
-                text,
-                button_text,
-                sections,
-                quoted_message_id,
-                expiration,
-            ),
-        )
+        try:
+            return cast(
+                str,
+                await self._send_with_retry(
+                    self._send_list_internal,
+                    target_jid,
+                    title,
+                    text,
+                    button_text,
+                    sections,
+                    quoted_message_id,
+                    expiration,
+                ),
+            )
+        except HomeAssistantError as err:
+            if not _is_interactive_unsupported_error(err):
+                raise
+            _LOGGER.warning(
+                "Interactive list unsupported by gateway (%s); falling back to plain text.",
+                err,
+            )
+            fallback_text = _format_list_fallback_text(
+                title, text, button_text, sections
+            )
+            return cast(
+                str,
+                await self.send_message(
+                    target_jid,
+                    fallback_text,
+                    quoted_message_id=quoted_message_id,
+                    expiration=expiration,
+                ),
+            )

@@ -11,12 +11,12 @@ The self-hosted, privacy-first WhatsApp Gateway Add-on & Home Assistant Integrat
 - **Flexible Deployment**: Run the Baileys backend as an official Home Assistant Add-on (HA OS) or Standalone Docker Gateway alongside the HACS Integration.
 - **Webhooks & Bridges**: Forward real-time events to Node-RED, n8n, Rocket.Chat, Telegram, or any custom HTTP server with built-in Group Moderation & Auto Responder.
 
-> [!NOTE]
+> **NOTE:**
 > **This project is 100% free and open-source.** There are no hidden costs, premium versions, or paid features.
 
 <!-- separator -->
 
-> [!CAUTION]
+> **CAUTION:**
 > **Disclaimer**: Using this integration may violate WhatsApp's Terms of Service regarding automated or bulk messaging. Use at your own risk.
 
 ## Quick Navigation

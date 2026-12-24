@@ -147,3 +147,98 @@ async def test_send_buttons_duplicate_text_autofix() -> None:
         assert btn_map["Option"] == "btn_opt_1"
         assert btn_map["Option (2)"] == "btn_opt_2"
         assert btn_map["Option (3)"] == "btn_opt_3"
+
+
+@pytest.mark.asyncio  # type: ignore[untyped-decorator]
+async def test_send_buttons_graceful_text_fallback_when_unsupported() -> None:
+    """Test send_buttons falls back to formatted plain text when unsupported."""
+    from homeassistant.exceptions import HomeAssistantError
+
+    from custom_components.whatsapp.api import WhatsAppAuthError
+
+    client = WhatsAppApiClient(host="http://localhost:8066", api_key="test")
+    with (
+        patch.object(
+            client,
+            "_send_with_retry",
+            new=AsyncMock(
+                side_effect=HomeAssistantError("Failed to send buttons: unsupported")
+            ),
+        ),
+        patch.object(
+            client, "send_message", new=AsyncMock(return_value="fallback_btn_1")
+        ) as mock_send_msg,
+    ):
+        msg_id = await client.send_buttons(
+            "49123456789",
+            "Alarm triggered!",
+            [{"id": "arm", "text": "Arm"}, {"id": "ignore", "displayText": "Dismiss"}],
+            footer="Home Security",
+        )
+        assert msg_id == "fallback_btn_1"
+        mock_send_msg.assert_awaited_once()
+        sent_text = mock_send_msg.call_args.args[1]
+        assert "Alarm triggered!" in sent_text
+        assert "1. Arm" in sent_text
+        assert "2. Dismiss" in sent_text
+        assert "Home Security" in sent_text
+
+    with patch.object(
+        client,
+        "_send_with_retry",
+        new=AsyncMock(side_effect=WhatsAppAuthError("Invalid API Key")),
+    ):
+        with pytest.raises(WhatsAppAuthError):
+            await client.send_buttons(
+                "49123456789", "Hello", [{"id": "b1", "text": "OK"}]
+            )
+
+
+@pytest.mark.asyncio  # type: ignore[untyped-decorator]
+async def test_send_list_graceful_text_fallback_and_camelcase_payload() -> None:
+    """Test send_list sends buttonText and falls back to plain text when unsupported."""
+    from homeassistant.exceptions import HomeAssistantError
+
+    client = WhatsAppApiClient(host="http://localhost:8066", api_key="test")
+    sections = [
+        {
+            "title": "Lighting",
+            "rows": [
+                {"id": "on", "title": "Lights On", "description": "Turn all lights on"},
+                {"id": "off", "title": "Lights Off"},
+            ],
+        }
+    ]
+    with patch("aiohttp.ClientSession.post") as mock_post:
+        mock_response = AsyncMock()
+        mock_response.status = 200
+        mock_response.json = AsyncMock(return_value={"id": "list_1"})
+        mock_post.return_value.__aenter__.return_value = mock_response
+        with patch("aiohttp.ClientSession") as mock_session_cls:
+            mock_session = mock_session_cls.return_value.__aenter__.return_value
+            mock_session.post = mock_post
+            await client.send_list("123", "Title", "Body", "Open Menu", sections)
+            assert mock_post.call_args.kwargs["json"]["buttonText"] == "Open Menu"
+            assert mock_post.call_args.kwargs["json"]["button_text"] == "Open Menu"
+
+    with (
+        patch.object(
+            client,
+            "_send_with_retry",
+            new=AsyncMock(
+                side_effect=HomeAssistantError("Failed to send list: deprecated")
+            ),
+        ),
+        patch.object(
+            client, "send_message", new=AsyncMock(return_value="fallback_list_1")
+        ) as mock_send_msg,
+    ):
+        msg_id = await client.send_list(
+            "49123456789", "Menu", "Pick one:", "Open", sections
+        )
+        assert msg_id == "fallback_list_1"
+        sent_text = mock_send_msg.call_args.args[1]
+        assert "*Menu*" in sent_text
+        assert "*Lighting*" in sent_text
+        assert "- Lights On: Turn all lights on" in sent_text
+        assert "- Lights Off" in sent_text
