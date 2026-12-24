@@ -45,7 +45,7 @@ hero:
   status_pill: "Home Assistant · Platinum Quality Scale"
   status_tone: "ok"
   status_icon: "message-circle"
-  title: "Two-way WhatsApp automation for"
+  title: "WhatsApp automation for"
   highlight: "Home Assistant."
   subtitle: "Connect a self-hosted Baileys Multi-Device gateway with 60+ native services: text, media, interactive buttons, polls, auto-responder rules, group moderation, Telegram/Rocket.Chat bridges, and real-time webhook events."
   actions:
@@ -147,7 +147,7 @@ i18n:
       privacy: "Datenschutz (DSGVO)"
     hero:
       status_pill: "Home Assistant · Platinum Quality Scale"
-      title: "Bidirektionales WhatsApp für"
+      title: "WhatsApp-Automation für"
       highlight: "Home Assistant."
       subtitle: "Verbinde dein selbstgehostetes Baileys-Multi-Device-Gateway mit 60+ nativen Diensten: Text, Medien, Buttons, Umfragen, Auto-Responder, Gruppen-Moderation, Telegram-/Rocket.Chat-Bridges und Echtzeit-Webhooks."
       action:
