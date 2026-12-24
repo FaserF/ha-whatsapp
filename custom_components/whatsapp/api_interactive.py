@@ -14,6 +14,72 @@ from .api_errors import WhatsAppAuthError
 _LOGGER = logging.getLogger(__name__)
 
 
+_UNSUPPORTED_INTERACTIVE_MARKERS = (
+    "deprecated",
+    "not supported",
+    "unsupported",
+    "not implemented",
+    "missing parameters",
+    "failed to send buttons",
+    "failed to send list",
+    "400",
+    "404",
+    "422",
+    "501",
+)
+
+
+def _is_interactive_unsupported_error(err: Exception) -> bool:
+    """Return True if an error indicates interactive buttons/lists are unsupported."""
+    if isinstance(err, WhatsAppAuthError):
+        return False
+    msg = str(err).lower()
+    return any(marker in msg for marker in _UNSUPPORTED_INTERACTIVE_MARKERS)
+
+
+def _format_buttons_fallback_text(
+    text: str,
+    buttons: list[dict[str, str]],
+    footer: str | None = None,
+) -> str:
+    """Render interactive buttons as a clean plain-text fallback message."""
+    lines = [text.strip(), ""]
+    for i, btn in enumerate(buttons, start=1):
+        label = str(
+            btn.get("text") or btn.get("displayText") or btn.get("id") or f"Option {i}"
+        ).strip()
+        lines.append(f"{i}. {label}")
+    if footer:
+        lines.extend(["", str(footer).strip()])
+    return "\n".join(lines).strip()
+
+
+def _format_list_fallback_text(
+    title: str,
+    text: str,
+    button_text: str,
+    sections: list[dict[str, Any]],
+) -> str:
+    """Render an interactive list menu as a clean plain-text fallback message."""
+    lines: list[str] = []
+    if title.strip():
+        lines.append(f"*{title.strip()}*")
+    if text.strip():
+        lines.append(text.strip())
+    for sec in sections or []:
+        sec_title = str(sec.get("title") or "").strip()
+        if sec_title:
+            lines.extend(["", f"*{sec_title}*"])
+        for row in sec.get("rows") or []:
+            row_title = str(row.get("title") or row.get("id") or row.get("rowId") or "").strip()
+            row_desc = str(row.get("description") or "").strip()
+            if row_title:
+                lines.append(f"- {row_title}" + (f": {row_desc}" if row_desc else ""))
+    if not lines and button_text.strip():
+        lines.append(button_text.strip())
+    return "\n".join(lines).strip()
+
+
 class ApiInteractiveMixin:
     """Methods `_send_list_internal` .. `get_groups` for WhatsAppApiClient."""
 
@@ -33,6 +99,7 @@ class ApiInteractiveMixin:
             "number": number,
             "title": title,
             "text": text,
+            "buttonText": button_text,
             "button_text": button_text,
             "sections": sections,
         }
@@ -271,23 +338,40 @@ class ApiInteractiveMixin:
 
         _LOGGER.warning(
             "WhatsApp has deprecated interactive buttons on standard Multi-Device "
-            "(Web) accounts. The message was dispatched, but mobile clients may only "
-            "display plain text without buttons. For reliable 1-click interactions, "
-            "enable the 'Emulate buttons using Polls' option in integration settings "
-            "or use 'whatsapp.send_poll' directly."
+            "(Web) accounts. The message will be dispatched with graceful text "
+            "fallback if unsupported. For reliable 1-click interactions, enable "
+            "'Emulate buttons using Polls' or use 'whatsapp.send_poll'."
         )
-        return cast(
-            str,
-            await self._send_with_retry(
-                self._send_buttons_internal,
-                target_jid,
-                text,
-                buttons,
-                footer,
-                quoted_message_id,
-                expiration,
-            ),
-        )
+        try:
+            return cast(
+                str,
+                await self._send_with_retry(
+                    self._send_buttons_internal,
+                    target_jid,
+                    text,
+                    buttons,
+                    footer,
+                    quoted_message_id,
+                    expiration,
+                ),
+            )
+        except HomeAssistantError as err:
+            if not _is_interactive_unsupported_error(err):
+                raise
+            _LOGGER.warning(
+                "Interactive buttons unsupported by gateway (%s); falling back to plain text.",
+                err,
+            )
+            fallback_text = _format_buttons_fallback_text(text, buttons, footer)
+            return cast(
+                str,
+                await self.send_message(
+                    target_jid,
+                    fallback_text,
+                    quoted_message_id=quoted_message_id,
+                    expiration=expiration,
+                ),
+            )
 
     async def _send_buttons_internal(
         self,
