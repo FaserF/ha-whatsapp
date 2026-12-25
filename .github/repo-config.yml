@@ -1,6 +1,4 @@
-# FaserF Fleet Repository Configuration
-# Schema version: 1.3
-
+# Repository Configuration
 type: ha-integration
 ha_integration:
   domain: whatsapp
@@ -45,7 +43,7 @@ readme:
   tagline: Homeassistant Integration to interact with WhatsApp
   docs_url: https://faserf.github.io/ha-whatsapp/
   banner:
-    mode: capsule
+    mode: github
   quick_links: true
   show_support: true
   show_agent_commands: true
