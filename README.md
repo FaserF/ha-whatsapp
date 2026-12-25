@@ -1,40 +1,36 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=WhatsApp%20Integration&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Homeassistant%20Integration%20to%20interact%20with%20WhatsApp&descAlignY=68&descSize=18" alt="WhatsApp Integration Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-whatsapp" alt="WhatsApp Integration Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # WhatsApp Integration
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-whatsapp/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-whatsapp/latest/whatsapp.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-whatsapp/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-whatsapp?style=flat-square)](https://github.com/FaserF/ha-whatsapp/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-whatsapp.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-whatsapp&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=whatsapp)
-[![Flagship Website](https://img.shields.io/badge/website-Live_Site-brightgreen.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/)
-[![Live Demo](https://img.shields.io/badge/demo-Interactive-success.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/demo/)
-[![Documentation](https://img.shields.io/badge/docs-Complete_Reference-blue.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/docs/)
+[![Documentation](https://img.shields.io/badge/docs-Astro_7_Flagship-blue.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/)
+[![Live Demo](https://img.shields.io/badge/demo-Live_Playground-10b981.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/demo/)
 <!-- ha-marketplace:exclude-end -->
 
 Homeassistant Integration to interact with WhatsApp
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [🌐 Website](https://faserf.github.io/ha-whatsapp/) | [🚀 Live Demo](https://faserf.github.io/ha-whatsapp/demo/) | [📖 Docs](https://faserf.github.io/ha-whatsapp/docs/) | [🐛 Issues](https://github.com/FaserF/ha-whatsapp/issues) |
-| [📦 Installation](#-installation) | [🏠 All HA Projects](https://fabiseitz.de/ha) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-whatsapp/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-whatsapp/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## 📖 Documentation & Guides
+## 📖 Website, Live Demo & Documentation
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/ha-whatsapp/docs/](https://faserf.github.io/ha-whatsapp/docs/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the website & interactive documentation at **[https://faserf.github.io/ha-whatsapp/](https://faserf.github.io/ha-whatsapp/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
-[📦 Installation](https://faserf.github.io/ha-whatsapp/docs/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-whatsapp/docs/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-whatsapp/docs/troubleshooting/) · [✨ Features](https://faserf.github.io/ha-whatsapp/docs/features/) · [🔌 API](https://faserf.github.io/ha-whatsapp/docs/api/) · [🏗️ Architecture](https://faserf.github.io/ha-whatsapp/docs/architecture/) · [🧪 Development](https://faserf.github.io/ha-whatsapp/docs/development/) · [🛡️ Security](https://faserf.github.io/ha-whatsapp/docs/security/)
+[🚀 Live Demo](https://faserf.github.io/ha-whatsapp/demo/) · [📦 Installation](https://faserf.github.io/ha-whatsapp/docs/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-whatsapp/docs/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-whatsapp/docs/troubleshooting/) · [✨ Features](https://faserf.github.io/ha-whatsapp/docs/features/) · [🔌 API](https://faserf.github.io/ha-whatsapp/docs/api/) · [🏗️ Architecture](https://faserf.github.io/ha-whatsapp/docs/architecture/) · [🧪 Development](https://faserf.github.io/ha-whatsapp/docs/development/)
 <!-- readme:docs-end -->
 
 <!-- readme:auto-start -->
@@ -98,7 +94,7 @@ Homeassistant Integration to interact with WhatsApp (`v2.1.11-dev0`)
 ## 🛠️ Troubleshooting
 
 - `addon_install_error`: Failed to install the WhatsApp Add-on. Please check the Supervisor logs.
-- `cannot_connect`: Failed to connect to the WhatsApp Addon. Please ensure the [WhatsApp Addon](https://github.com/FaserF/hassio-addons/tree/master/whatsapp) is installed and running.
+- `cannot_connect`: Failed to connect to the WhatsApp Addon. Please ensure the [WhatsApp Addon]({addon_url}) is installed and running.
 - `connection_error`: Not connected to WhatsApp. Please scan the QR code first.
 - `invalid_api_key_format`: The API Token must be 8 to 128 alphanumeric characters (a-z, A-Z, 0-9, _, -).
 - `invalid_auth`: Invalid authentication
