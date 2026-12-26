@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import re
 from datetime import UTC, datetime
@@ -235,13 +236,11 @@ def is_connection_or_dns_error(err: Any) -> bool:
     """Return True if an error represents a transient DNS, network, or timeout failure."""
     if isinstance(err, (TimeoutError, OSError)):
         return True
-    try:
+    with contextlib.suppress(ImportError):
         import aiohttp
 
         if isinstance(err, aiohttp.ClientError):
             return True
-    except ImportError:
-        pass
     err_str = str(err).lower()
     return any(
         kw in err_str

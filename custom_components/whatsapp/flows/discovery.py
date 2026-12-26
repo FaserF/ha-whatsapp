@@ -22,6 +22,7 @@ except ImportError:
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from ..api import WhatsAppApiClient
+from ..config_flow_base import async_read_local_api_token
 from ..const import (
     CONF_API_KEY,
     CONF_URL,
@@ -105,18 +106,9 @@ class WhatsAppDiscoveryMixin(WhatsAppDiscoveryReauthMixin, _DiscoveryMixinBase):
             if addon_info.options and (api_key := addon_info.options.get(CONF_API_KEY)):
                 self.discovery_info[CONF_API_KEY] = api_key
             else:
-                try:
-                    import os
-
-                    data_dir = "/data" if os.name != "nt" else os.path.abspath("data")
-                    token_file = os.path.join(data_dir, ".api_token")
-                    if os.path.exists(token_file):
-                        with open(token_file, encoding="utf-8") as f:
-                            tok = f.read().strip()
-                            if tok:
-                                self.discovery_info[CONF_API_KEY] = tok
-                except Exception:
-                    pass
+                tok = await async_read_local_api_token()
+                if tok:
+                    self.discovery_info[CONF_API_KEY] = tok
 
             _LOGGER.debug("Pre-filled addon info: %s", self.discovery_info)
         except Exception as e:
@@ -247,19 +239,10 @@ class WhatsAppDiscoveryMixin(WhatsAppDiscoveryReauthMixin, _DiscoveryMixinBase):
         # Always attempt to resolve API key from discovery_info or local token file
         api_key = self.discovery_info.get(CONF_API_KEY) or ""
         if not api_key:
-            try:
-                import os
-
-                data_dir = "/data" if os.name != "nt" else os.path.abspath("data")
-                token_file = os.path.join(data_dir, ".api_token")
-                if os.path.exists(token_file):
-                    with open(token_file, encoding="utf-8") as f:
-                        tok = f.read().strip()
-                        if tok:
-                            api_key = tok
-                            self.discovery_info[CONF_API_KEY] = tok
-            except Exception:
-                pass
+            tok = await async_read_local_api_token()
+            if tok:
+                api_key = tok
+                self.discovery_info[CONF_API_KEY] = tok
 
         if user_input is not None:
             return await self.async_step_user(

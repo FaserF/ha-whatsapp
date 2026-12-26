@@ -23,7 +23,7 @@ except ImportError:
     selector = MagicMock()  # type: ignore[assignment]
 
 from .api import WhatsAppApiClient
-from .config_flow_base import BaseConfigFlow
+from .config_flow_base import BaseConfigFlow, async_read_local_api_token
 from .const import (
     CONF_API_KEY,
     CONF_URL,
@@ -128,20 +128,11 @@ class ConfigFlow(
 
         if user_input is None:
             # If CONF_API_KEY is missing from discovery_info,
-            # attempt to read token from local disk
+            # attempt to read token from local disk without blocking event loop
             if not self.discovery_info.get(CONF_API_KEY):
-                try:
-                    import os
-
-                    data_dir = "/data" if os.name != "nt" else os.path.abspath("data")
-                    token_file = os.path.join(data_dir, ".api_token")
-                    if os.path.exists(token_file):
-                        with open(token_file, encoding="utf-8") as f:
-                            tok = f.read().strip()
-                            if tok:
-                                self.discovery_info[CONF_API_KEY] = tok
-                except Exception:
-                    pass
+                tok = await async_read_local_api_token()
+                if tok:
+                    self.discovery_info[CONF_API_KEY] = tok
 
             return self.async_show_form(
                 step_id="user",

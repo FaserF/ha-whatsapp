@@ -153,8 +153,8 @@ class WhatsAppPairingMixin(_PairingMixinBase):
                 dashboard = await self.client.get_dashboard()
                 if dashboard.get("passkeyDetected"):
                     return await self.async_step_passkey_warning()
-            except Exception:
-                pass
+            except Exception as dash_err:
+                _LOGGER.debug("Passkey detection dashboard check skipped: %s", dash_err)
 
             # If verification failed (not connected), show error and let user retry
             self.qr_code = None
@@ -163,8 +163,8 @@ class WhatsAppPairingMixin(_PairingMixinBase):
                     self.qr_code = await self.client.get_qr_code()
                     if self.qr_code:
                         break
-                except Exception:
-                    pass
+                except Exception as qr_err:
+                    _LOGGER.debug("QR retry fetch failed: %s", qr_err)
                 await asyncio.sleep(1)
 
             transparent_placeholder = (
@@ -209,8 +209,8 @@ class WhatsAppPairingMixin(_PairingMixinBase):
                         if my_number:
                             await self.async_set_unique_id(my_number)
                         return await self.async_create_flow_entry(my_number)
-                except Exception:
-                    pass
+                except Exception as qr_err:
+                    _LOGGER.debug("QR polling attempt failed: %s", qr_err)
                 await asyncio.sleep(1)
 
         transparent_placeholder = (

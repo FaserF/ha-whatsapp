@@ -264,8 +264,8 @@ class ApiChatsMixin:
             ):
                 if resp.status == 200:
                     return cast(dict[str, Any], await resp.json())
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.debug("prepare_update notification failed: %s", err)
         return {}
 
     async def set_telegram_bridge_enabled(self, enabled: bool) -> dict[str, Any]:

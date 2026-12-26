@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import sys
 from logging import getLogger
 from typing import Any
@@ -103,13 +104,11 @@ async def async_setup_entry(
     )
 
     is_hassio_env = False
-    try:
+    with contextlib.suppress(ImportError, AttributeError):
         import homeassistant.components.hassio as hassio_mod
 
         if hasattr(hassio_mod, "is_hassio"):
             is_hassio_env = bool(hassio_mod.is_hassio(hass))  # type: ignore[attr-defined]
-    except (ImportError, AttributeError):
-        pass
 
     if is_hassio_env and is_internal_host:
         slug = (
