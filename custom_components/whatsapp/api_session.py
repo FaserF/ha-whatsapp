@@ -221,14 +221,9 @@ class ApiSessionMixin:
 
     def get_device_info(self) -> DeviceInfo:
         """Return device information for HA."""
-        name = f"WhatsApp ({self.session_id})"
-        number = self.stats.get("my_number")
-        if number and number != "Unknown":
-            name = f"WhatsApp ({number})"
-
         return DeviceInfo(
             identifiers={(DOMAIN, self.session_id)},
-            name=name,
+            name="WhatsApp",
             manufacturer="WhatsApp",
             model="WhatsApp API",
             sw_version=self.stats.get("version"),

@@ -82,6 +82,7 @@ class WhatsAppStatSensor(
 
     _attr_has_entity_name = True
     _attr_state_class = SensorStateClass.TOTAL_INCREASING
+    _unrecorded_attributes = frozenset({"last_message", "last_target", "last_sender"})
 
     def __init__(
         self,

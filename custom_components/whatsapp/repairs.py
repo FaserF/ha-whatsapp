@@ -123,4 +123,25 @@ async def async_setup_repair_flow(
     """
     if issue_id in ("session_expired", "connection_error_baileys", "passkey_required"):
         return WhatsAppRepairFlow(issue_id)
+    if issue_id.startswith("restart_required_"):
+        return RestartConfirmRepairFlow()
     return ConfirmRepairFlow()
+
+
+class RestartConfirmRepairFlow(RepairsFlow):  # type: ignore[misc]
+    """Confirm restarting Home Assistant after an integration update."""
+
+    async def async_step_init(
+        self, user_input: dict[str, object] | None = None
+    ) -> RepairsFlowResult:
+        """Handle the first step of a fix flow."""
+        return await self.async_step_confirm(user_input)
+
+    async def async_step_confirm(
+        self, user_input: dict[str, object] | None = None
+    ) -> RepairsFlowResult:
+        """Confirm restarting Home Assistant."""
+        if user_input is not None:
+            await self.hass.services.async_call("homeassistant", "restart")
+            return self.async_create_entry(title="", data={})
+        return self.async_show_form(step_id="confirm")

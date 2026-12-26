@@ -63,6 +63,9 @@ class WhatsAppConnectionSensor(
     _attr_has_entity_name = True
     _attr_name = None
     _attr_translation_key = "connection"
+    _unrecorded_attributes = frozenset(
+        {"last_message_sent", "last_message_target", "phone_number"}
+    )
 
     def __init__(
         self, coordinator: WhatsAppDataUpdateCoordinator, entry: ConfigEntry

@@ -36,6 +36,7 @@ from .coordinator import WhatsAppDataUpdateCoordinator
 from .ha_sentinel_discovery import async_register_with_ha_sentinel
 from .helpers import is_connection_or_dns_error
 from .incoming_handler import make_incoming_message_handler
+from .pii_migration import async_sanitize_entry_and_registry
 
 _LOGGER = getLogger(__name__)
 
@@ -72,6 +73,8 @@ async def async_setup_entry(
         :class:`~homeassistant.exceptions.ConfigEntryNotReady` if the
         initial coordinator refresh fails.
     """
+
+    await async_sanitize_entry_and_registry(hass, entry, "WhatsApp")
 
     addon_url = (
         entry.data.get(CONF_URL) or entry.data.get("host") or "http://localhost:8066"
