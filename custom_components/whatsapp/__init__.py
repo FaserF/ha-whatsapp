@@ -21,6 +21,8 @@ is responsible for:
 
 from __future__ import annotations
 
+from .pii_migration import async_sanitize_entry_and_registry
+
 from logging import getLogger
 from typing import Any
 
