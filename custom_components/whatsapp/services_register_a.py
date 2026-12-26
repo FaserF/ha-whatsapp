@@ -106,6 +106,8 @@ def register_core_services(
         vol.Required("url"): cv.string,
         vol.Optional("file_name"): cv.string,
         vol.Optional("message"): cv.string,
+        vol.Optional("mimetype"): cv.string,
+        vol.Optional("mime_type"): cv.string,
     }
     hass.services.async_register(
         DOMAIN,
