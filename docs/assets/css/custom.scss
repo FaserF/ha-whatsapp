@@ -117,6 +117,27 @@ code {
     filter: brightness(1.1);
     transform: translateY(-3px);
   }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+.nav-list-link:focus-visible {
+  outline: 2px solid $wa-green;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-list-link,
+  .btn {
+    transition: none !important;
+  }
+
+  .btn:hover {
+    transform: none !important;
+  }
 }
 
 // --- Mermaid Adjustments ---

@@ -7,6 +7,10 @@
           "host": "URL host dell'add-on",
           "api_key": "Token API (dall'interfaccia dell'add-on)"
         },
+        "data_description": {
+          "host": "URL di base dell'API HTTP dell'add-on WhatsApp, ad esempio http://localhost:8066.",
+          "api_key": "Token di autenticazione mostrato nell'interfaccia web dell'add-on WhatsApp (8-128 caratteri)."
+        },
         "description": "Inserisci l'URL dell'add-on WhatsApp.\n\nURL tipici:\n- `http://localhost:8066` (Docker/locale)\n- `http://addon-slug:8066` (add-on di HA)\n\n[Guida all'installazione]({setup_url})"
       },
       "scan": {
@@ -15,12 +19,19 @@
           "request_new_qr": "Richiedi un nuovo codice QR",
           "use_phone_pairing": "Associa invece con il numero di telefono"
         },
+        "data_description": {
+          "request_new_qr": "Genera un nuovo codice QR se quello visualizzato è scaduto.",
+          "use_phone_pairing": "Passa al collegamento dell'account WhatsApp tramite codice di associazione telefonica."
+        },
         "description": "Scansiona il codice QR qui sotto con l'app WhatsApp sul telefono (Dispositivi collegati).\n\n![Codice QR]({qr_image})\n\n**Dopo aver scansionato il codice, fai clic su Invia.**"
       },
       "phone_pairing": {
         "title": "Associa con il numero di telefono",
         "data": {
           "phone_number": "Numero di telefono (con prefisso internazionale, es. 39347...)"
+        },
+        "data_description": {
+          "phone_number": "Numero di telefono internazionale completo senza '+' né spazi per generare il codice di associazione."
         },
         "description": "Inserisci il tuo numero di telefono per richiedere un codice di associazione."
       },
@@ -32,6 +43,9 @@
         "title": "Installa l'add-on ufficiale",
         "data": {
           "version": "Versione dell'add-on"
+        },
+        "data_description": {
+          "version": "Scegli tra il canale stabile (Stable) e il canale di sviluppo (Edge)."
         },
         "description": "Vuoi installare l'add-on WhatsApp ufficiale? È il modo consigliato per usare questa integrazione su Home Assistant OS."
       },
@@ -52,6 +66,9 @@
         "data": {
           "continue_with_passkey": "Prova l'opzione 2: approva la passkey sul telefono (sperimentale)"
         },
+        "data_description": {
+          "continue_with_passkey": "Tenta il flusso sperimentale di approvazione della passkey sul telefono invece di rimuovere le passkey."
+        },
         "description": "## 🔑 Rilevata passkey WhatsApp\n\nDopo la scansione del codice QR, WhatsApp richiede una **verifica con passkey**. È una [limitazione nota]({baileys_issue_url}) della libreria Baileys su cui si basa questo add-on: la procedura con passkey non è ancora implementata del tutto.\n\n---\n\n### ✅ Opzione 1 — Soluzione consigliata\n\n1. Apri **WhatsApp** sul telefono\n2. Vai in **Impostazioni → Account → Passkey**\n3. Tocca **Rimuovi tutte le passkey**\n4. Fai clic su **Invia** (senza spuntare la casella qui sotto): verrai guidato nei passaggi successivi\n\n---\n\n### 🧪 Opzione 2 — Approva la passkey sul telefono (sperimentale)\n\nUn fork della community ([Qiua/Baileys]({qiua_fork_url}) / [PR #2676]({baileys_pr_url})) sta lavorando al supporto nativo delle passkey. Spunta la casella qui sotto per provare questa strada: verrai guidato ad approvare la richiesta di passkey sul telefono.\n\n> ⚠️ **Non è ancora stabile.** La connessione potrebbe andare in timeout o fallire senza avvisi."
       },
       "passkey_waiting": {
@@ -62,6 +79,9 @@
         "title": "Sessione esistente trovata",
         "data": {
           "action": "Come vuoi procedere?"
+        },
+        "data_description": {
+          "action": "Scegli se riutilizzare la sessione WhatsApp attiva o disconnetterti per associare un altro telefono."
         },
         "description": "È stata trovata una sessione WhatsApp attiva per **{phone_number}**.\n\nPuoi usare questa sessione oppure disconnetterti per associare un altro telefono."
       },
@@ -75,6 +95,10 @@
           "host": "URL host dell'add-on",
           "api_key": "Token API (dall'interfaccia dell'add-on)"
         },
+        "data_description": {
+          "host": "URL di base aggiornato dell'API HTTP dell'add-on WhatsApp.",
+          "api_key": "Token di autenticazione aggiornato dall'interfaccia web dell'add-on WhatsApp."
+        },
         "description": "Aggiorna l'URL dell'host o il token API per il tuo add-on WhatsApp e ricollega la tua sessione."
       },
       "privacy": {
@@ -84,6 +108,11 @@
           "privacy_accepted": "Comprendo e accetto questo trattamento dei dati",
           "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
           "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+        },
+        "data_description": {
+          "privacy_accepted": "Conferma richiesta di aver letto le modalità di trattamento dei dati di questa integrazione.",
+          "sentinel_issues_opt_in": "Consente a HA Sentinel di inviare segnalazioni di errore anonimizzate per correggere bug (opzionale).",
+          "sentinel_analytics_opt_in": "Consente a HA Sentinel di inviare contatori di utilizzo aggregati e anonimi (opzionale)."
         }
       }
     },
@@ -142,6 +171,19 @@
           "reset_session": "Reimposta sessione (disconnetti e cancella i dati)",
           "recipient_aliases": "Alias dei destinatari (dizionario YAML che associa nomi a numeri/JID)"
         },
+        "data_description": {
+          "debug_payloads": "Registra i payload grezzi degli eventi in arrivo a livello debug per la risoluzione dei problemi.",
+          "polling_interval": "Secondi tra i controlli dello stato dell'add-on e del watchdog eventi.",
+          "mask_sensitive_data": "Oscura numeri di telefono e contenuto dei messaggi nei log dell'integrazione.",
+          "mark_as_read": "Invia automaticamente conferme di lettura (spunte blu) per i messaggi in arrivo.",
+          "api_key": "Token di autenticazione utilizzato per comunicare con l'add-on WhatsApp.",
+          "retry_attempts": "Numero di tentativi aggiuntivi dopo un errore temporaneo di invio.",
+          "whitelist": "Numeri di telefono o JID gruppo separati da virgola; lascia vuoto per consentire tutti.",
+          "self_messages": "Fallback legacy per elaborare i messaggi inviati dal tuo account come eventi in arrivo.",
+          "buttons_as_polls": "Invia i pulsanti interattivi come sondaggi nativi WhatsApp e genera eventi pulsante al voto.",
+          "reset_session": "Disconnette WhatsApp ed elimina le credenziali di sessione salvate sull'add-on.",
+          "recipient_aliases": "Mappatura YAML opzionale da nomi alias a numeri di telefono o JID."
+        },
         "description": "⚠️ ATTENZIONE: 'Reimposta sessione' ti disconnette ed elimina i dati di sessione sull'add-on.",
         "sections": {
           "github_api": {
@@ -149,6 +191,9 @@
             "description": "Token API GitHub opzionale per limiti di frequenza più elevati (5.000 rich./h). Se HA Sentinel è installato e connesso a GitHub, viene utilizzato automaticamente.",
             "data": {
               "github_token": "Token di accesso personale GitHub (sostituzione opzionale)"
+            },
+            "data_description": {
+              "github_token": "Token GitHub opzionale per aumentare i limiti di frequenza delle API durante i controlli degli aggiornamenti."
             }
           }
         }

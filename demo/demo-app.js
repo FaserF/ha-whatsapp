@@ -17,6 +17,7 @@ const state = {
 };
 
 const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nowTime = () => new Date().toTimeString().slice(0, 8);
 const pingApi = (path, body) => fetch(`/api/demo/whatsapp/${path}`, { method: "POST", body: JSON.stringify(body || {}) }).catch(() => {});
 const notify = (msg) => {
@@ -69,22 +70,22 @@ function renderControl() {
   $("#tab-control").innerHTML = `
     <div class="kpis">
       <div class="kpi"><div class="kpi-lbl">Gateway Status</div><div class="kpi-val">${conn ? "Connected" : "Reconnecting"}</div><div class="kpi-sub">+49 151 0000 0001 · Baileys</div></div>
-      <div class="kpi"><div class="kpi-lbl">Messages Sent</div><div class="kpi-val">${sent}</div><div class="kpi-sub">Received: ${recv}</div></div>
-      <div class="kpi"><div class="kpi-lbl">Moderation Warnings</div><div class="kpi-val">${warns}</div><div class="kpi-sub">Pending captchas: ${captchas}</div></div>
-      <div class="kpi"><div class="kpi-lbl">Active Chats</div><div class="kpi-val">${st["sensor.whatsapp_chats"]?.state || "0"}</div><div class="kpi-sub">3 managed groups</div></div>
+      <div class="kpi"><div class="kpi-lbl">Messages Sent</div><div class="kpi-val">${esc(sent)}</div><div class="kpi-sub">Received: ${esc(recv)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Moderation Warnings</div><div class="kpi-val">${esc(warns)}</div><div class="kpi-sub">Pending captchas: ${esc(captchas)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Active Chats</div><div class="kpi-val">${esc(st["sensor.whatsapp_chats"]?.state || "0")}</div><div class="kpi-sub">3 managed groups</div></div>
     </div>
     <div class="grid">
       <article class="card">
         <div class="card-hdr"><div><h2>Interactive Test Sender</h2><p class="muted">Simulates <code>send_message</code>, <code>send_buttons</code>, and <code>send_poll</code>.</p></div><span class="pill ${conn ? "ok" : "warn"}">${conn ? "Ready" : "Queued"}</span></div>
         <div class="row" style="margin-bottom:10px">
-          ${["message", "buttons", "poll"].map((m) => `<button class="btn sm mode-btn ${state.sendMode === m ? "primary" : ""}" data-mode="${m}" type="button">${m[0].toUpperCase() + m.slice(1)}</button>`).join("")}
+          ${["message", "buttons", "poll"].map((m) => `<button class="btn sm mode-btn ${state.sendMode === m ? "primary" : ""}" data-mode="${esc(m)}" type="button">${esc(m[0].toUpperCase() + m.slice(1))}</button>`).join("")}
         </div>
         <form id="send-form">
           <label class="fld">Target Chat<select name="target"><option>Family Home Group</option><option>Home Lab Ops</option><option>+49 151 0000 0042</option></select></label>
           <label class="fld">${state.sendMode === "poll" ? "Poll Question" : "Message Text"}<textarea name="body" rows="2" required>${state.sendMode === "poll" ? "Dinner tonight?" : "Home Assistant alert: front gate opened."}</textarea></label>
           ${state.sendMode === "buttons" ? `<label class="fld">Buttons (comma-separated)<input name="extra" type="text" value="Acknowledge, Snooze 30m, View Camera" /></label>` : ""}
           ${state.sendMode === "poll" ? `<label class="fld">Options (comma-separated)<input name="extra" type="text" value="Pizza, Pasta, Salad" /></label>` : ""}
-          <button class="btn primary" type="submit">Dispatch Test ${state.sendMode}</button>
+          <button class="btn primary" type="submit">Dispatch Test ${esc(state.sendMode)}</button>
         </form>
       </article>
       <article class="card">
@@ -92,7 +93,7 @@ function renderControl() {
         <div class="list">
           ${modSwitches.map((sw) => {
             const on = st[sw.id]?.state === "on";
-            return `<div class="list-item"><div><strong>${sw.label}</strong><div class="muted"><code>${sw.id}</code></div></div><button class="btn sm sw-btn ${on ? "danger" : "primary"}" data-id="${sw.id}" type="button">${on ? "Disable" : "Enable"}</button></div>`;
+            return `<div class="list-item"><div><strong>${esc(sw.label)}</strong><div class="muted"><code>${esc(sw.id)}</code></div></div><button class="btn sm sw-btn ${on ? "danger" : "primary"}" data-id="${esc(sw.id)}" type="button">${on ? "Disable" : "Enable"}</button></div>`;
           }).join("")}
         </div>
       </article>
@@ -100,11 +101,11 @@ function renderControl() {
     <div class="grid">
       <article class="card">
         <div class="card-hdr"><div><h3>Auto-Responder Rules</h3><p class="muted">Toggle keyword triggers in the sandbox.</p></div></div>
-        <div class="list">${state.rules.map((r, i) => `<div class="list-item"><div><code>${r.trigger}</code> <span class="muted">${r.reply}</span></div><button class="btn sm rule-btn ${r.enabled ? "primary" : ""}" data-i="${i}" type="button">${r.enabled ? "ON" : "OFF"}</button></div>`).join("")}</div>
+        <div class="list">${state.rules.map((r, i) => `<div class="list-item"><div><code>${esc(r.trigger)}</code> <span class="muted">${esc(r.reply)}</span></div><button class="btn sm rule-btn ${r.enabled ? "primary" : ""}" data-i="${i}" type="button">${r.enabled ? "ON" : "OFF"}</button></div>`).join("")}</div>
       </article>
       <article class="card">
         <div class="card-hdr"><div><h3>Live Event &amp; Webhook Stream</h3><p class="muted">Recent simulated HA bus events &amp; service calls.</p></div></div>
-        <div class="log-list">${state.logs.map((l) => `<div class="log-item"><span><strong>${l.event}</strong> — ${l.detail}</span><span class="muted">${l.time}</span></div>`).join("")}</div>
+        <div class="log-list">${state.logs.map((l) => `<div class="log-item"><span><strong>${esc(l.event)}</strong> — ${esc(l.detail)}</span><span class="muted">${esc(l.time)}</span></div>`).join("")}</div>
       </article>
     </div>`;
 

@@ -66,7 +66,15 @@ export const whatsappPanelStyles = css`
     transition: transform 140ms ease, border-color 140ms ease;
   }
   .wa-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--accent); }
+  .wa-btn:focus-visible, .wa-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
   .wa-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  @media (prefers-reduced-motion: reduce) {
+    .wa-btn { transition: none; }
+    .wa-btn:hover:not(:disabled) { transform: none; }
+  }
   .wa-btn-primary {
     background: var(--accent);
     border-color: var(--accent);

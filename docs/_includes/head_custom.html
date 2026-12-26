@@ -282,4 +282,30 @@
     align-items: center !important;
     height: 100% !important;
   }
+
+  .btn:focus-visible,
+  .btn-myha:focus-visible,
+  .nav-list-link:focus-visible,
+  .search-input:focus-visible {
+    outline: 2px solid var(--wa-green) !important;
+    outline-offset: 2px !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-section,
+    .nav-list-link,
+    .btn,
+    .mermaid,
+    .btn-myha {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .nav-list-link:hover,
+    .btn:hover,
+    .mermaid:hover,
+    .btn-myha:hover {
+      transform: none !important;
+    }
+  }
 </style>

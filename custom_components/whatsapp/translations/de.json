@@ -7,6 +7,10 @@
           "host": "Addon Host URL",
           "api_key": "API Token (aus Addon UI)"
         },
+        "data_description": {
+          "host": "Basis-URL der HTTP-API des WhatsApp-Addons, z. B. http://localhost:8066.",
+          "api_key": "Authentifizierungstoken aus der Weboberfläche des WhatsApp-Addons (8–128 Zeichen)."
+        },
         "description": "{start_banner}\n\nGib die URL deines WhatsApp-Addons ein.\n\nTypische URLs:\n- `http://localhost:8066` (Docker/Lokal)\n- `http://addon-slug:8066` (HA Addon)\n\n[Einrichtungsanleitung]({setup_url})"
       },
       "scan": {
@@ -15,12 +19,19 @@
           "request_new_qr": "Neuen QR-Code anfordern",
           "use_phone_pairing": "Stattdessen mit Telefonnummer koppeln"
         },
+        "data_description": {
+          "request_new_qr": "Erzeugt einen neuen QR-Code, falls der angezeigte Code abgelaufen ist.",
+          "use_phone_pairing": "Wechselt zur Kopplung über einen Pairing-Code per Telefonnummer."
+        },
         "description": "Bitte scanne den untenstehenden QR-Code mit deiner WhatsApp-Mobil-App (Verknüpfte Geräte).\n\n![QR Code]({qr_image})\n\n**Bitte klicke nach erfolgreichem Scannen auf Absenden.**"
       },
       "phone_pairing": {
         "title": "Mit Telefonnummer koppeln",
         "data": {
           "phone_number": "Telefonnummer (mit Ländercode, z.B. 49151...)"
+        },
+        "data_description": {
+          "phone_number": "Vollständige internationale Telefonnummer ohne '+' oder Leerzeichen für den Kopplungscode."
         },
         "description": "Gib deine Telefonnummer ein, um einen Kopplungscode anzufordern."
       },
@@ -32,6 +43,9 @@
         "title": "Offizielles Add-on installieren",
         "data": {
           "version": "Add-on Version"
+        },
+        "data_description": {
+          "version": "Wähle zwischen dem stabilen Release-Kanal (Stable) und dem Entwicklungskanal (Edge)."
         },
         "description": "Möchtest du das offizielle WhatsApp-Addon installieren? Dies ist die empfohlene Methode, um diese Integration unter Home Assistant OS zu nutzen."
       },
@@ -52,6 +66,9 @@
         "data": {
           "continue_with_passkey": "Option 2 versuchen: Passkey auf dem Handy freigeben (experimentell)"
         },
+        "data_description": {
+          "continue_with_passkey": "Versucht die experimentelle Passkey-Freigabe auf dem Telefon, statt Passkeys zu entfernen."
+        },
         "description": "## 🔑 WhatsApp Passkey erkannt\n\nWhatsApp erfordert nach dem Scannen des QR-Codes eine **Passkey-Verifizierung**. Dies ist eine [bekannte Einschränkung]({baileys_issue_url}) der Baileys-Bibliothek, auf der dieses Addon basiert – der Passkey-Handshake ist noch nicht vollständig implementiert.\n\n---\n\n### ✅ Option 1 — Empfohlene Lösung\n\n1. Öffne **WhatsApp** auf deinem Telefon\n2. Gehe zu **Einstellungen → Konto → Passkeys**\n3. Tippe auf **Alle Passkeys entfernen**\n4. Klicke unten auf **Absenden** (ohne das Kontrollkästchen unten zu aktivieren) — du wirst durch die nächsten Schritte geführt\n\n---\n\n### 🧪 Option 2 — Passkey auf dem Telefon freigeben (Experimentell)\n\nEin Community-Fork ([Qiua/Baileys]({qiua_fork_url}) / [PR #2676]({baileys_pr_url})) arbeitet an nativer Passkey-Unterstützung. Aktiviere das Kontrollkästchen unten, um diesen Weg zu versuchen — du wirst angewiesen, die Passkey-Aufforderung auf deinem Telefon freizugeben.\n\n> ⚠️ Dies ist **noch nicht stabil**. Die Verbindung kann ein Timeout erleiden oder geräuschlos fehlschlagen."
       },
       "passkey_waiting": {
@@ -62,6 +79,9 @@
         "title": "Bestehende Sitzung gefunden",
         "data": {
           "action": "Wie möchtest du fortfahren?"
+        },
+        "data_description": {
+          "action": "Wähle, ob die aktive WhatsApp-Sitzung weiterverwendet oder abgemeldet und neu gekoppelt werden soll."
         },
         "description": "Eine aktive WhatsApp-Sitzung für **{phone_number}** wurde gefunden.\n\nDu kannst diese bestehende Sitzung verwenden oder dich abmelden, um ein anderes Telefon zu koppeln."
       },
@@ -75,6 +95,10 @@
           "host": "Addon Host URL",
           "api_key": "API Token (aus Addon UI)"
         },
+        "data_description": {
+          "host": "Aktualisierte Basis-URL der HTTP-API des WhatsApp-Addons.",
+          "api_key": "Aktualisiertes Authentifizierungstoken aus der Weboberfläche des WhatsApp-Addons."
+        },
         "description": "Aktualisiere die Host-URL oder das API-Token deines WhatsApp-Addons und verknüpfe deine Sitzung erneut."
       },
       "privacy": {
@@ -84,13 +108,18 @@
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
           "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
           "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen"
+        },
+        "data_description": {
+          "privacy_accepted": "Erforderliche Bestätigung, dass du die Hinweise zur Datenverarbeitung gelesen hast.",
+          "sentinel_issues_opt_in": "Erlaubt HA Sentinel, geschwärzte Fehlerberichte zur Fehlerbehebung zu senden (optional).",
+          "sentinel_analytics_opt_in": "Erlaubt HA Sentinel, anonyme aggregierte Nutzungszähler zu senden (optional)."
         }
       }
     },
     "error": {
       "cannot_connect": "Verbindung zum WhatsApp-Addon fehlgeschlagen. Bitte stelle sicher, dass das [WhatsApp Addon]({addon_url}) installiert ist und läuft.",
       "invalid_auth": "Ungültige Authentifizierung",
-      "invalid_api_key_format": "Der API-Token muss 8 bis 128 alfanumerische Zeichen lang sein (a-z, A-Z, 0-9, _, -).",
+      "invalid_api_key_format": "Der API-Token muss 8 bis 128 alphanumerische Zeichen lang sein (a-z, A-Z, 0-9, _, -).",
       "connection_error": "Nicht mit WhatsApp verbunden. Bitte scanne zuerst den QR-Code.",
       "addon_install_error": "Installation des WhatsApp-Addons fehlgeschlagen. Bitte prüfe die Supervisor-Logs.",
       "rate_limit": "Zu viele Anfragen. Bitte warte 15 Minuten und versuche es erneut.",
@@ -140,7 +169,20 @@
           "self_messages": "Nachrichten von sich selbst verarbeiten (Legacy-Fallback; message_sent Event empfohlen)",
           "buttons_as_polls": "Buttons über Umfragen emulieren (Sendet Buttons automatisch als native Umfrage und feuert Button-Events bei Abstimmung)",
           "reset_session": "Sitzung zurücksetzen (Abmelden und Addon-Daten löschen)",
-          "recipient_aliases": "Recipient Aliases (YAML dict mapping names to numbers/JIDs)"
+          "recipient_aliases": "Empfänger-Aliase (YAML-Zuordnung von Namen zu Nummern/JIDs)"
+        },
+        "data_description": {
+          "debug_payloads": "Protokolliert eingehende Roh-Event-Payloads auf Debug-Ebene zur Fehleranalyse.",
+          "polling_interval": "Sekunden zwischen Addon-Status- und Event-Watchdog-Prüfungen.",
+          "mask_sensitive_data": "Maskiert Telefonnummern und Nachrichteninhalte in den Integrationsprotokollen.",
+          "mark_as_read": "Sendet automatisch Lesebestätigungen (blaue Haken) für eingehende Nachrichten.",
+          "api_key": "Authentifizierungstoken für die Kommunikation mit dem WhatsApp-Addon.",
+          "retry_attempts": "Anzahl zusätzlicher Wiederholungsversuche nach vorübergehenden Sendefehlern.",
+          "whitelist": "Kommagetrennte Telefonnummern oder Gruppen-JIDs; leer erlaubt alle Kontakte.",
+          "self_messages": "Legacy-Fallback, um selbst gesendete Nachrichten als eingehende Events zu verarbeiten.",
+          "buttons_as_polls": "Sendet interaktive Buttons als native WhatsApp-Umfragen und löst bei Abstimmung Button-Events aus.",
+          "reset_session": "Meldet WhatsApp ab und löscht die gespeicherten Sitzungsdaten im Addon.",
+          "recipient_aliases": "Optionale YAML-Zuordnung von Aliasnamen zu Telefonnummern oder JIDs."
         },
         "description": "⚠️ ACHTUNG: 'Sitzung zurücksetzen' meldet dich ab und löscht die Sitzungsdaten im Addon.",
         "sections": {
@@ -149,6 +191,9 @@
             "description": "Optionaler GitHub-API-Token für höhere Limits (5.000 Anfr./h). Wenn HA Sentinel installiert und mit GitHub verbunden ist, wird es automatisch genutzt.",
             "data": {
               "github_token": "GitHub Personal Access Token (optionales Override)"
+            },
+            "data_description": {
+              "github_token": "Optionales GitHub-Token für höhere API-Rate-Limits bei Update-Prüfungen."
             }
           }
         }

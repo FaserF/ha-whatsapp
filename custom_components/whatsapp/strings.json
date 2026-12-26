@@ -7,6 +7,10 @@
           "host": "Addon Host URL",
           "api_key": "API Token (from Addon UI)"
         },
+        "data_description": {
+          "host": "Base URL of the WhatsApp addon HTTP API, for example http://localhost:8066.",
+          "api_key": "Authentication token shown in the WhatsApp addon web UI (8-128 characters)."
+        },
         "description": "{start_banner}\n\nEnter the URL of your WhatsApp Addon.\n\nTypical URLs:\n- `http://localhost:8066` (Docker/Local)\n- `http://addon-slug:8066` (HA Addon)\n\n[Setup Guide]({setup_url})"
       },
       "scan": {
@@ -15,12 +19,19 @@
           "request_new_qr": "Request new QR Code",
           "use_phone_pairing": "Pair with Phone Number instead"
         },
+        "data_description": {
+          "request_new_qr": "Generate a fresh QR code if the displayed code has expired.",
+          "use_phone_pairing": "Switch to linking your WhatsApp account with a phone number pairing code."
+        },
         "description": "Please scan the QR code below with your WhatsApp mobile app (Linked Devices).\n\n![QR Code]({qr_image})\n\n**Please click Submit after successfully scanning the code.**"
       },
       "phone_pairing": {
         "title": "Pair with Phone Number",
         "data": {
           "phone_number": "Phone Number (with country code, e.g. 49151...)"
+        },
+        "data_description": {
+          "phone_number": "Full international phone number without '+' or spaces to generate a pairing code."
         },
         "description": "Enter your phone number to request a pairing code."
       },
@@ -32,6 +43,9 @@
         "title": "Install official Add-on",
         "data": {
           "version": "Add-on Version"
+        },
+        "data_description": {
+          "version": "Choose between the Stable release channel and the Edge development channel."
         },
         "description": "Do you want to install the official WhatsApp Add-on? This is the recommended way to use this integration on Home Assistant OS."
       },
@@ -52,6 +66,9 @@
         "data": {
           "continue_with_passkey": "Try Option 2: Approve passkey on phone (experimental)"
         },
+        "data_description": {
+          "continue_with_passkey": "Attempt the experimental phone passkey approval flow instead of removing passkeys."
+        },
         "description": "## 🔑 WhatsApp Passkey Detected\n\nWhatsApp is requiring a **passkey verification** after scanning the QR code. This is a [known limitation]({baileys_issue_url}) of the Baileys library that powers this addon — the passkey handshake is not yet fully implemented.\n\n---\n\n### ✅ Option 1 — Recommended Fix\n\n1. Open **WhatsApp** on your phone\n2. Go to **Settings → Account → Passkeys**\n3. Tap **Remove all passkeys**\n4. Click **Submit** (without checking the box below) — you will be guided through the next steps\n\n---\n\n### 🧪 Option 2 — Approve Passkey on Phone (Experimental)\n\nA community fork ([Qiua/Baileys]({qiua_fork_url}) / [PR #2676]({baileys_pr_url})) is working on native passkey support. Check the box below to attempt this path — you will be guided to approve the passkey prompt on your phone.\n\n> ⚠️ This is **not yet stable**. The connection may time out or fail silently."
       },
       "passkey_waiting": {
@@ -62,6 +79,9 @@
         "title": "Existing Session Found",
         "data": {
           "action": "How would you like to proceed?"
+        },
+        "data_description": {
+          "action": "Select whether to reuse the active WhatsApp session or log out and pair a new phone."
         },
         "description": "An active WhatsApp session was found for **{phone_number}**.\n\nYou can use this existing session or log out to pair a different phone."
       },
@@ -75,6 +95,10 @@
           "host": "Addon Host URL",
           "api_key": "API Token (from Addon UI)"
         },
+        "data_description": {
+          "host": "Updated base URL of the WhatsApp addon HTTP API.",
+          "api_key": "Updated authentication token from the WhatsApp addon web UI."
+        },
         "description": "Update the host URL or API key for your WhatsApp Addon and re-link your session."
       },
       "privacy": {
@@ -84,6 +108,11 @@
           "privacy_accepted": "I understand and accept this data processing",
           "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
           "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+        },
+        "data_description": {
+          "privacy_accepted": "Required confirmation that you reviewed how this integration processes data.",
+          "sentinel_issues_opt_in": "Allow HA Sentinel to send redacted error reports to help fix bugs (optional).",
+          "sentinel_analytics_opt_in": "Allow HA Sentinel to send anonymous aggregate usage counters (optional)."
         }
       }
     },
@@ -142,6 +171,19 @@
           "buttons_as_polls": "Emulate Buttons via Polls (Converts send_buttons to native Polls & fires button events on vote)",
           "reset_session": "Reset Session (Logout & Clear Data)"
         },
+        "data_description": {
+          "debug_payloads": "Log raw incoming event payloads at debug level for troubleshooting.",
+          "polling_interval": "Seconds between addon status and event watchdog checks.",
+          "mask_sensitive_data": "Redact phone numbers and message contents in integration log output.",
+          "mark_as_read": "Automatically send read receipts (blue ticks) for incoming messages.",
+          "api_key": "Authentication token used to communicate with the WhatsApp addon.",
+          "retry_attempts": "Number of additional retry attempts after a transient send failure.",
+          "whitelist": "Comma-separated phone numbers or group JIDs allowed to exchange messages; empty allows all.",
+          "recipient_aliases": "Optional YAML mapping from friendly alias names to phone numbers or JIDs.",
+          "self_messages": "Legacy fallback to process messages sent by your own account as incoming events.",
+          "buttons_as_polls": "Send interactive button prompts as native WhatsApp polls and emit button events on vote.",
+          "reset_session": "Log out of WhatsApp and delete stored session credentials on the addon."
+        },
         "description": "⚠️ CAUTION: 'Reset Session' will log you out and delete session data on the Addon.",
         "sections": {
           "github_api": {
@@ -149,6 +191,9 @@
             "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
             "data": {
               "github_token": "GitHub Personal Access Token (optional override)"
+            },
+            "data_description": {
+              "github_token": "Optional fine-grained GitHub token to increase API rate limits for update checks."
             }
           }
         }
