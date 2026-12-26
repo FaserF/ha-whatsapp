@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Any
-from unittest.mock import patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from test_connection import mock_aiohttp_post
@@ -216,3 +216,138 @@ async def test_get_qr_code_states(api_client: WhatsAppApiClient) -> None:
     with patch.object(api_client, "_get_session", side_effect=OSError("Offline")):
         qr = await api_client.get_qr_code()
         assert qr == ""
+
+
+@pytest.mark.asyncio  # type: ignore[untyped-decorator]
+async def test_ensure_polling_keeps_active_degraded_loop(
+    api_client: WhatsAppApiClient,
+) -> None:
+    """Watchdog must NOT restart a polling task that is actively heartbeating."""
+    import asyncio
+    import time
+
+    api_client._polling_enabled = True
+    dummy_task = asyncio.create_task(asyncio.sleep(100))
+    api_client._polling_task = dummy_task
+    now = time.time()
+    # Upstream has been failing >180s, but loop heartbeated 2s ago
+    api_client._last_poll_successful_time = now - 200.0
+    api_client._last_poll_attempt_time = now - 2.0
+
+    with patch.object(
+        asyncio, "create_task", wraps=asyncio.create_task
+    ) as mock_create_task:
+        api_client.ensure_polling(interval=5)
+        assert not dummy_task.cancelled()
+        assert mock_create_task.call_count == 0
+        assert api_client._poll_degraded_logged is True
+
+    dummy_task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await dummy_task
+
+
+@pytest.mark.asyncio  # type: ignore[untyped-decorator]
+async def test_ensure_polling_restarts_when_heartbeat_stalled(
+    api_client: WhatsAppApiClient,
+) -> None:
+    """Watchdog restarts polling task when attempt heartbeat exceeds timeout."""
+    import asyncio
+    import time
+
+    api_client._polling_enabled = True
+    dummy_task = asyncio.create_task(asyncio.sleep(100))
+    api_client._polling_task = dummy_task
+    now = time.time()
+    api_client._last_poll_successful_time = now - 200.0
+    api_client._last_poll_attempt_time = now - 195.0
+
+    with patch.object(
+        asyncio, "create_task", wraps=asyncio.create_task
+    ) as mock_create_task:
+        api_client.ensure_polling(interval=5)
+        assert (
+            dummy_task.cancelled() or getattr(dummy_task, "cancelling", lambda: 0)() > 0
+        )
+        assert mock_create_task.call_count == 1
+    if api_client._polling_task:
+        api_client._polling_task.cancel()
+
+
+@pytest.mark.asyncio  # type: ignore[untyped-decorator]
+async def test_poll_once_timeouts_and_retry_after(
+    api_client: WhatsAppApiClient,
+) -> None:
+    """_poll_once passes explicit socket timeouts and respects Retry-After on 429."""
+    from collections.abc import AsyncGenerator
+    from contextlib import asynccontextmanager
+
+    captured_timeout: list[Any] = []
+
+    resp = MagicMock()
+    resp.status = 429
+    resp.headers = {"Retry-After": "45"}
+    resp.text = AsyncMock(return_value="rate limited")
+    resp.__aenter__ = AsyncMock(return_value=resp)
+    resp.__aexit__ = AsyncMock(return_value=None)
+
+    session = MagicMock()
+
+    def _get(*_args: Any, **kwargs: Any) -> Any:
+        captured_timeout.append(kwargs.get("timeout"))
+        return resp
+
+    session.get = MagicMock(side_effect=_get)
+
+    @asynccontextmanager
+    async def _mock_cm() -> AsyncGenerator[Any]:
+        yield session
+
+    api_client._last_poll_attempt_time = 0.0
+    with patch.object(api_client, "_get_session", side_effect=_mock_cm):
+        backoff = await api_client._poll_once(
+            "http://localhost:8066/events", {}, {"session_id": "default"}
+        )
+
+    assert backoff == 45.0
+    assert api_client._last_poll_attempt_time > 0.0
+    assert len(captured_timeout) == 1
+    timeout = captured_timeout[0]
+    assert timeout.total == 10
+    assert timeout.connect == 5
+    assert timeout.sock_connect == 5
+    assert timeout.sock_read == 10
+    assert api_client._parse_poll_retry_after({"Retry-After": "5"}) == 15.0
+    assert api_client._parse_poll_retry_after({"Retry-After": "999"}) == 120.0
+    assert api_client._parse_poll_retry_after({"Retry-After": "bad"}) == 15.0
+
+
+@pytest.mark.asyncio  # type: ignore[untyped-decorator]
+async def test_poll_loop_handles_timeout_and_updates_heartbeat(
+    api_client: WhatsAppApiClient,
+) -> None:
+    """_poll_loop survives TimeoutError and refreshes _last_poll_attempt_time."""
+    import asyncio
+
+    api_client._last_poll_attempt_time = 0.0
+    calls = 0
+
+    async def _fake_once(*_args: Any) -> float | None:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            raise TimeoutError("slow poll")
+        raise asyncio.CancelledError
+
+    with (
+        patch.object(api_client, "_poll_once", side_effect=_fake_once),
+        patch(
+            "custom_components.whatsapp.api_core.asyncio.sleep",
+            new_callable=AsyncMock,
+        ) as mock_sleep,
+    ):
+        await api_client._poll_loop(interval=2)
+
+    assert calls == 2
+    assert api_client._last_poll_attempt_time > 0.0
+    assert [c.args for c in mock_sleep.await_args_list] == [(5,), (2,)]

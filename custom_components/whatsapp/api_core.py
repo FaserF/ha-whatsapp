@@ -251,7 +251,7 @@ class ApiCoreMixin:
                 return await resp.json()
             try:
                 return await resp.json()
-            except Exception:
+            except (ValueError, aiohttp.ContentTypeError):
                 return await resp.text()
 
     @contextlib.asynccontextmanager
@@ -269,7 +269,10 @@ class ApiCoreMixin:
             return
 
         self._polling_enabled = True
-        self._last_poll_successful_time = time.time()
+        now = time.time()
+        self._last_poll_successful_time = now
+        self._last_poll_attempt_time = now
+        self._poll_degraded_logged = False
         self._polling_task = asyncio.create_task(self._poll_loop(interval))
         _LOGGER.debug("Started polling loop with interval %ss", interval)
 
@@ -293,30 +296,139 @@ class ApiCoreMixin:
         stalled_timeout = float(
             getattr(self, "_watchdog_timeout", max(180.0, interval * 10.0))
         )
-        is_stalled = (
-            self._last_poll_successful_time > 0
-            and (now - self._last_poll_successful_time) > stalled_timeout
+        last_attempt = float(getattr(self, "_last_poll_attempt_time", 0.0) or 0.0)
+        last_success = float(getattr(self, "_last_poll_successful_time", 0.0) or 0.0)
+        # Fall back to last successful poll time if no attempt heartbeat was recorded
+        # (e.g. legacy state or tests that mutate only _last_poll_successful_time).
+        last_heartbeat = last_attempt if last_attempt > 0 else last_success
+        is_stalled = last_heartbeat > 0 and (now - last_heartbeat) > stalled_timeout
+        is_degraded = (
+            not is_stalled
+            and last_success > 0
+            and (now - last_success) > stalled_timeout
         )
 
-        if self._polling_task is None or self._polling_task.done() or is_stalled:
-            reason = (
-                "task was None"
-                if self._polling_task is None
-                else (
-                    "task was done"
-                    if self._polling_task.done()
-                    else f"polling stalled ({now - self._last_poll_successful_time:.1f}s > {stalled_timeout}s without successful poll)"
+        task = self._polling_task
+        if task is None or task.done() or is_stalled:
+            task_exc: BaseException | None = None
+            if task is not None and task.done() and not task.cancelled():
+                with contextlib.suppress(Exception):
+                    task_exc = task.exception()
+            if task is None:
+                reason = "task was None"
+            elif task.done():
+                reason = (
+                    f"task ended with error: {task_exc}"
+                    if task_exc is not None
+                    else "task was done"
                 )
+            else:
+                reason = (
+                    f"polling stalled ({now - last_heartbeat:.1f}s > "
+                    f"{stalled_timeout}s without heartbeat)"
+                )
+            log_fn = (
+                _LOGGER.warning
+                if (is_stalled or task_exc is not None)
+                else _LOGGER.debug
             )
-            log_fn = _LOGGER.warning if is_stalled else _LOGGER.debug
             log_fn(
                 "Event polling loop watchdog triggered (%s). Restarting polling loop...",
                 reason,
             )
-            if self._polling_task and not self._polling_task.done():
-                self._polling_task.cancel()
+            if task and not task.done():
+                task.cancel()
             self._last_poll_successful_time = now
+            self._last_poll_attempt_time = now
+            self._poll_degraded_logged = False
             self._polling_task = asyncio.create_task(self._poll_loop(interval))
+        elif is_degraded and not getattr(self, "_poll_degraded_logged", False):
+            self._poll_degraded_logged = True
+            _LOGGER.debug(
+                "Event polling loop is actively running but has not received HTTP 200 "
+                "for %.1fs (> %.1fs); keeping active backoff loop alive.",
+                now - last_success,
+                stalled_timeout,
+            )
+
+    @staticmethod
+    def _parse_poll_retry_after(headers: Any, default: float = 15.0) -> float:
+        """Parse Retry-After header for poll backoff, clamped to [15, 120] seconds."""
+        raw = headers.get("Retry-After") if headers else None
+        if raw is None:
+            return default
+        try:
+            return min(max(float(raw), default), 120.0)
+        except (TypeError, ValueError):
+            return default
+
+    async def _poll_once(
+        self,
+        url: str,
+        headers: dict[str, str],
+        params: dict[str, str],
+    ) -> float | None:
+        """Execute a single event poll request; return extra backoff seconds if needed."""
+        poll_timeout = aiohttp.ClientTimeout(
+            total=10, connect=5, sock_connect=5, sock_read=10
+        )
+        async with (
+            self._get_session() as session,
+            session.get(
+                url,
+                headers=headers,
+                params=params,
+                timeout=poll_timeout,
+            ) as resp,
+        ):
+            self._last_poll_attempt_time = time.time()
+            if resp.status == 200:
+                now = time.time()
+                self._last_poll_successful_time = now
+                self._last_poll_attempt_time = now
+                self._poll_degraded_logged = False
+                try:
+                    events = await resp.json()
+                except Exception as json_err:
+                    _LOGGER.debug("Failed to decode events JSON payload: %s", json_err)
+                    events = None
+
+                if isinstance(events, list) and self._callback:
+                    for event in events:
+                        if not isinstance(event, dict):
+                            continue
+                        if _LOGGER.isEnabledFor(logging.DEBUG):
+                            _LOGGER.debug("Received event: %s", event)
+                        try:
+                            self._callback(event)
+                        except Exception as cb_err:  # noqa: BLE001
+                            _LOGGER.error(
+                                "Error executing incoming event callback: %s",
+                                cb_err,
+                                exc_info=True,
+                            )
+                return None
+            if resp.status == 401:
+                await resp.text()
+                _LOGGER.error("Polling failed: Invalid API Key")
+                return 10.0
+            if resp.status == 429:
+                await resp.text()
+                retry_delay = self._parse_poll_retry_after(
+                    getattr(resp, "headers", None), default=15.0
+                )
+                _LOGGER.warning(
+                    "Event polling rate limited (HTTP 429) by WhatsApp gateway, backing off for %.0fs...",
+                    retry_delay,
+                )
+                return retry_delay
+            resp_text = await resp.text()
+            _LOGGER.debug(
+                "Polling received HTTP status %s: %s",
+                resp.status,
+                resp_text,
+            )
+            return 5.0
 
     async def _poll_loop(self, interval: int) -> None:
         """Poll for new events."""
@@ -325,63 +437,25 @@ class ApiCoreMixin:
         headers = {"X-Auth-Token": self.api_key} if self.api_key else {}
 
         while True:
+            self._last_poll_attempt_time = time.time()
             try:
-                async with (
-                    self._get_session() as session,
-                    session.get(
-                        url,
-                        headers=headers,
-                        params=params,
-                        timeout=aiohttp.ClientTimeout(total=10),
-                    ) as resp,
-                ):
-                    if resp.status == 200:
-                        self._last_poll_successful_time = time.time()
-                        try:
-                            events = await resp.json()
-                        except Exception as json_err:
-                            _LOGGER.debug(
-                                "Failed to decode events JSON payload: %s", json_err
-                            )
-                            events = None
-
-                        if isinstance(events, list) and self._callback:
-                            for event in events:
-                                if not isinstance(event, dict):
-                                    continue
-                                if _LOGGER.isEnabledFor(logging.DEBUG):
-                                    _LOGGER.debug("Received event: %s", event)
-                                try:
-                                    self._callback(event)
-                                except Exception as cb_err:  # noqa: BLE001
-                                    _LOGGER.error(
-                                        "Error executing incoming event callback: %s",
-                                        cb_err,
-                                        exc_info=True,
-                                    )
-                    elif resp.status == 401:
-                        await resp.text()
-                        _LOGGER.error("Polling failed: Invalid API Key")
-                        await asyncio.sleep(10)
-                    elif resp.status == 429:
-                        await resp.text()
-                        _LOGGER.warning(
-                            "Event polling rate limited (HTTP 429) by WhatsApp gateway, backing off for 15s..."
-                        )
-                        await asyncio.sleep(15)
-                    else:
-                        resp_text = await resp.text()
-                        _LOGGER.debug(
-                            "Polling received HTTP status %s: %s",
-                            resp.status,
-                            resp_text,
-                        )
-                        await asyncio.sleep(5)
-
+                backoff = await asyncio.wait_for(
+                    self._poll_once(url, headers, params),
+                    timeout=15.0,
+                )
+                if backoff is not None:
+                    await asyncio.sleep(backoff)
             except asyncio.CancelledError:
                 break
+            except TimeoutError:
+                _LOGGER.debug(
+                    "Polling request timed out after 15s; retrying after backoff"
+                )
+                await asyncio.sleep(5)
             except Exception as e:
                 _LOGGER.debug("Polling error: %s", e)
                 await asyncio.sleep(5)
+            finally:
+                self._last_poll_attempt_time = time.time()
 
             await asyncio.sleep(interval)

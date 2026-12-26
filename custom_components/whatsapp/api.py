@@ -121,8 +121,11 @@ class WhatsAppApiClient(  # noqa: PLR0904 – many public API methods are intent
             "my_number": None,
         }
         self._callback: Any = None
+        self._polling_enabled: bool = False
         self._polling_task: asyncio.Task[Any] | None = None  # type: ignore[assignment]
         self._last_poll_successful_time: float = 0.0
+        self._last_poll_attempt_time: float = 0.0
+        self._poll_degraded_logged: bool = False
         self._session: aiohttp.ClientSession | None = session  # type: ignore[assignment]
         self._owns_session: bool = session is None
         # Tracks IDs of messages sent by this HA integration so echoes can be
