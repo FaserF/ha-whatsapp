@@ -9,7 +9,7 @@ nav_order: 5
 Manage your integration like a pro and resolve common issues.
 
 > **Tip:**
-> **[🛡️ Whitelist Guide](configuration.md#security-whitelist-feature)**: Secure your integration by restricting interaction to specific numbers and groups.
+> **[🛡️ Whitelist Guide](configuration.md#-security-whitelist-feature)**: Secure your integration by restricting interaction to specific numbers and groups.
 
 ---
 

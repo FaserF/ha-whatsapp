@@ -14,18 +14,15 @@ Welcome to the comprehensive guide for the **WhatsApp Group Moderation, Defender
 
 1. [Architecture & How It Works](#-architecture--how-it-works)
 2. [Role-Based Access Control (RBAC)](#-role-based-access-control-rbac)
-3. [Complete Command Reference](#-complete-command-reference)
-   - [Public User Commands](#-public-user-commands)
-   - [Admin Moderation Commands](#-admin-moderation-commands)
-   - [Admin Management & Configuration Commands](#-admin-management--configuration-commands)
+3. [Command Reference Sub-Pages](#command-reference-sub-pages)
 4. [Content Locks & Security Controls](#-content-locks--security-controls)
 5. [Warnings & Automated Penalty Decay](#-warnings--automated-penalty-decay)
 6. [Welcome Greetings & Captcha Verification](#-welcome-greetings--captcha-verification)
 7. [Notes & Auto-Responder Filters](#-notes--auto-responder-filters)
-8. [Gemini AI Capabilities](#-gemini-ai-capabilities)
+8. [Multi-AI Provider Capabilities](#-multi-ai-provider-capabilities-openai--gemini)
 9. [Anti-Raid & Flood Protection](#-anti-raid--flood-protection)
 10. [Global Ban Federations](#-global-ban-federations)
-11. [Automated Moderation Testing](#-automated-moderation-testing)
+11. [Home Assistant Control Entities](#-home-assistant-control-entities)
 
 ---
 
