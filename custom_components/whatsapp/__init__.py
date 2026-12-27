@@ -21,8 +21,6 @@ is responsible for:
 
 from __future__ import annotations
 
-from .pii_migration import async_sanitize_entry_and_registry
-
 from logging import getLogger
 from typing import Any
 
@@ -31,6 +29,8 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
+
+from .pii_migration import async_sanitize_entry_and_registry
 
 try:
     from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
@@ -151,6 +151,7 @@ from .setup_entry import async_setup_entry as _async_setup_entry_impl  # noqa: E
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up HA WhatsApp from a config entry."""
+    await async_sanitize_entry_and_registry(hass, entry, "WhatsApp")
     return await _async_setup_entry_impl(
         hass,
         entry,
