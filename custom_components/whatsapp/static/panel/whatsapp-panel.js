@@ -1,4 +1,4 @@
-// ../../repo-template/frontend-template/node_modules/@lit/reactive-element/decorators/custom-element.js
+// node_modules/@lit/reactive-element/decorators/custom-element.js
 var e = (e) => (t, n) => {
 	n === void 0 ? customElements.define(e, t) : n.addInitializer(() => {
 		customElements.define(e, t);
@@ -256,7 +256,7 @@ var S = class extends HTMLElement {
 	firstUpdated(e) {}
 };
 S.elementStyles = [], S.shadowRootOptions = { mode: "open" }, S[y("elementProperties")] = /* @__PURE__ */ new Map(), S[y("finalized")] = /* @__PURE__ */ new Map(), v?.({ ReactiveElement: S }), (g.reactiveElementVersions ??= []).push("2.1.2");
-// ../../repo-template/frontend-template/node_modules/@lit/reactive-element/decorators/property.js
+// node_modules/@lit/reactive-element/decorators/property.js
 var ne = {
 	attribute: !0,
 	type: String,
@@ -292,7 +292,7 @@ function C(e) {
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
-// ../../repo-template/frontend-template/node_modules/@lit/reactive-element/decorators/state.js
+// node_modules/@lit/reactive-element/decorators/state.js
 function w(e) {
 	return C({
 		...e,
@@ -300,11 +300,11 @@ function w(e) {
 		attribute: !1
 	});
 }
-// ../../repo-template/frontend-template/node_modules/@lit/reactive-element/decorators/base.js
+// node_modules/@lit/reactive-element/decorators/base.js
 var ie = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate && typeof t != "object" && Object.defineProperty(e, t, n), n), T = {
 	name: "WhatsApp Integration",
 	domain: "whatsapp",
-	version: "2.1.11-dev0",
+	version: "2.1.11",
 	githubRepo: "",
 	documentation: "https://faserf.github.io/ha-whatsapp/",
 	issueTracker: "https://github.com/FaserF/ha-whatsapp/issues/",
@@ -315,22 +315,22 @@ var ie = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate 
 		{
 			id: "overview",
 			title: "Overview",
-			html: "<p>  &lt;img src=&quot;https://capsule-render.vercel.app/api?type=waving&amp;color=03a9f4&amp;height=200&amp;section=header&amp;text=WhatsApp%20Integration&amp;fontSize=44&amp;fontColor=ffffff&amp;fontAlignY=40&amp;desc=Homeassistant%20Integration%20to%20interact%20with%20WhatsApp&amp;descAlignY=68&amp;descSize=18&quot; alt=&quot;WhatsApp Integration Banner&quot; width=&quot;100%&quot;&gt;</p>\n<p><a href=\"https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml/badge.svg\" target=\"_blank\" rel=\"noopener noreferrer\">![CI</a>](https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml)</p>\n<p><a href=\"https://img.shields.io/github/downloads/FaserF/ha-whatsapp/latest/whatsapp.zip?label=Downloads%20(Current%20release\" target=\"_blank\" rel=\"noopener noreferrer\">![Downloads (Current release)</a>&amp;style=flat-square)](https://github.com/FaserF/ha-whatsapp/releases)</p>\n<p><a href=\"https://img.shields.io/github/v/release/FaserF/ha-whatsapp?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![GitHub Release</a>](https://github.com/FaserF/ha-whatsapp/releases)</p>\n<p><a href=\"https://img.shields.io/github/license/FaserF/ha-whatsapp.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![License</a>](LICENSE)</p>\n<p><a href=\"https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Home Assistant Marketplace (fka HACS)</a>](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-whatsapp&amp;category=integration)</p>\n<p><a href=\"https://my.home-assistant.io/badges/config_flow_start.svg\" target=\"_blank\" rel=\"noopener noreferrer\">![Add to Home Assistant</a>](https://my.home-assistant.io/redirect/config_flow_start/?domain=whatsapp)</p>\n<p><a href=\"https://img.shields.io/badge/website-Live_Site-brightgreen.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Flagship Website</a>](https://faserf.github.io/ha-whatsapp/)</p>\n<p><a href=\"https://img.shields.io/badge/demo-Interactive-success.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Live Demo</a>](https://faserf.github.io/ha-whatsapp/demo/)</p>\n<p><a href=\"https://img.shields.io/badge/docs-Complete_Reference-blue.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Documentation</a>](https://faserf.github.io/ha-whatsapp/docs/)</p>\n<p>Homeassistant Integration to interact with WhatsApp</p>"
+			html: "<p>  &lt;img src=&quot;https://opengraph.githubassets.com/1/FaserF/ha-whatsapp&quot; alt=&quot;WhatsApp Integration Banner&quot; width=&quot;100%&quot;&gt;</p>\n<p><a href=\"https://img.shields.io/github/actions/workflow/status/FaserF/ha-whatsapp/ci.yml?label=CI&amp;style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![CI</a>](https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml)</p>\n<p><a href=\"https://img.shields.io/github/downloads/FaserF/ha-whatsapp/latest/whatsapp.zip?label=Downloads&amp;style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Downloads</a>](https://github.com/FaserF/ha-whatsapp/releases)</p>\n<p><a href=\"https://img.shields.io/github/v/release/FaserF/ha-whatsapp?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![GitHub Release</a>](https://github.com/FaserF/ha-whatsapp/releases)</p>\n<p><a href=\"https://img.shields.io/github/license/FaserF/ha-whatsapp?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![License</a>](LICENSE)</p>\n<p><a href=\"https://img.shields.io/badge/HA-Marketplace-blue?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Home Assistant Marketplace</a>](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-whatsapp&amp;category=integration)</p>\n<p><a href=\"https://my.home-assistant.io/badges/config_flow_start.svg\" target=\"_blank\" rel=\"noopener noreferrer\">![Add to Home Assistant</a>](https://my.home-assistant.io/redirect/config_flow_start/?domain=whatsapp)</p>\n<p><a href=\"https://img.shields.io/badge/docs-Documentation-blue?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Documentation</a>](https://faserf.github.io/ha-whatsapp/)</p>\n<p><a href=\"https://img.shields.io/badge/demo-Live_Demo-10b981?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Live Demo</a>](https://faserf.github.io/ha-whatsapp/demo/)</p>\n<p>Homeassistant Integration to interact with WhatsApp</p>"
 		},
 		{
 			id: "quick-links",
 			title: "🧭 Quick Links",
-			html: "<p>| | | | |</p>\n<p>| :--- | :--- | :--- | :--- |</p>\n<p>| <a href=\"https://faserf.github.io/ha-whatsapp/\" target=\"_blank\" rel=\"noopener noreferrer\">🌐 Website</a> | <a href=\"https://faserf.github.io/ha-whatsapp/demo/\" target=\"_blank\" rel=\"noopener noreferrer\">🚀 Live Demo</a> | <a href=\"https://faserf.github.io/ha-whatsapp/docs/\" target=\"_blank\" rel=\"noopener noreferrer\">📖 Docs</a> | <a href=\"https://github.com/FaserF/ha-whatsapp/issues\" target=\"_blank\" rel=\"noopener noreferrer\">🐛 Issues</a> |</p>\n<p>| [📦 Installation](#-installation) | <a href=\"https://fabiseitz.de/ha\" target=\"_blank\" rel=\"noopener noreferrer\">🏠 All HA Projects</a> | [❤️ Support](#-support-this-project) | [📄 License](#-license) |</p>"
+			html: "<p><a href=\"https://faserf.github.io/ha-whatsapp/\" target=\"_blank\" rel=\"noopener noreferrer\">📖 Docs</a> · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · <a href=\"https://github.com/FaserF/ha-whatsapp/issues\" target=\"_blank\" rel=\"noopener noreferrer\">🐛 Issues</a> · <a href=\"https://faserf.github.io/hassio-addons/store/\" target=\"_blank\" rel=\"noopener noreferrer\">🏠 All HA Projects</a> · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)</p>"
 		},
 		{
-			id: "documentation-guides",
-			title: "📖 Documentation & Guides",
-			html: "<p>&gt; Browse the interactive documentation UI at <strong><a href=\"https://faserf.github.io/ha-whatsapp/docs/\" target=\"_blank\" rel=\"noopener noreferrer\">https://faserf.github.io/ha-whatsapp/docs/</a></strong> — featuring full-text search, dark/light mode, configuration guides, and FAQ.</p>\n<p><a href=\"https://faserf.github.io/ha-whatsapp/docs/installation/\" target=\"_blank\" rel=\"noopener noreferrer\">📦 Installation</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/configuration/\" target=\"_blank\" rel=\"noopener noreferrer\">⚙️ Configuration</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/troubleshooting/\" target=\"_blank\" rel=\"noopener noreferrer\">🛠️ Troubleshooting</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/features/\" target=\"_blank\" rel=\"noopener noreferrer\">✨ Features</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/api/\" target=\"_blank\" rel=\"noopener noreferrer\">🔌 API</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/architecture/\" target=\"_blank\" rel=\"noopener noreferrer\">🏗️ Architecture</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/development/\" target=\"_blank\" rel=\"noopener noreferrer\">🧪 Development</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/security/\" target=\"_blank\" rel=\"noopener noreferrer\">🛡️ Security</a></p>"
+			id: "website-live-demo-documentation",
+			title: "📖 Website, Live Demo & Documentation",
+			html: "<p>&gt; Explore the documentation at <strong><a href=\"https://faserf.github.io/ha-whatsapp/\" target=\"_blank\" rel=\"noopener noreferrer\">https://faserf.github.io/ha-whatsapp/</a></strong> — configuration guides, usage examples, and troubleshooting.</p>\n<p><a href=\"https://faserf.github.io/ha-whatsapp/demo/\" target=\"_blank\" rel=\"noopener noreferrer\">🚀 Live Demo</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/installation/\" target=\"_blank\" rel=\"noopener noreferrer\">📦 Installation</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/configuration/\" target=\"_blank\" rel=\"noopener noreferrer\">⚙️ Configuration</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/troubleshooting/\" target=\"_blank\" rel=\"noopener noreferrer\">🛠️ Troubleshooting</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/features/\" target=\"_blank\" rel=\"noopener noreferrer\">✨ Features</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/api/\" target=\"_blank\" rel=\"noopener noreferrer\">🔌 API</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/architecture/\" target=\"_blank\" rel=\"noopener noreferrer\">🏗️ Architecture</a> · <a href=\"https://faserf.github.io/ha-whatsapp/docs/development/\" target=\"_blank\" rel=\"noopener noreferrer\">🧪 Development</a></p>"
 		},
 		{
-			id: "architecture-overview",
-			title: "🏗️ Architecture Overview",
-			html: "<p>Homeassistant Integration to interact with WhatsApp (<code>v2.1.11-dev0</code>)</p>\n<ul>\n<li><strong>Type:</strong> <code>ha-integration</code></li>\n<li><strong>Repository:</strong> <code>https://github.com/FaserF/ha-whatsapp</code></li>\n<li><strong>HA Domain:</strong> <code>whatsapp</code> (<code>local_push</code>)</li>\n<li><strong>Detected CLI Flags:</strong> 3 option(s)</li>\n</ul>"
+			id: "overview",
+			title: "🏗️ Overview",
+			html: "<p>Homeassistant Integration to interact with WhatsApp</p>\n<ul>\n<li><strong>Home Assistant Domain:</strong> <code>whatsapp</code> (<code>local_push</code>)</li>\n</ul>"
 		},
 		{
 			id: "prerequisites",
@@ -340,7 +340,7 @@ var ie = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate 
 		{
 			id: "quickstart",
 			title: "🚀 Quickstart",
-			html: "<p>1. Install via <strong>Home Assistant Marketplace (fka HACS)</strong> or copy <code>custom_components/whatsapp</code> into your HA <code>/config/custom_components/</code>.</p>\n<p>2. Restart Home Assistant.</p>\n<p>3. Go to <strong>Settings → Devices &amp; Services → Add Integration</strong> and select <strong>WhatsApp Integration</strong>.</p>"
+			html: "<p>1. Install via <strong>Home Assistant Marketplace</strong> or copy <code>custom_components/whatsapp</code> into your HA <code>/config/custom_components/</code>.</p>\n<p>2. Restart Home Assistant.</p>\n<p>3. Go to <strong>Settings → Devices &amp; Services → Add Integration</strong> and select <strong>WhatsApp Integration</strong>.</p>"
 		},
 		{
 			id: "configuration",
@@ -353,29 +353,29 @@ var ie = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate 
 			html: "<p><strong>Home Assistant Services:</strong> <code>whatsapp.add_chat_label</code>, <code>whatsapp.add_group_participant</code>, <code>whatsapp.add_telegram_mapping</code>, <code>whatsapp.archive_chat</code>, <code>whatsapp.block_contact</code>, <code>whatsapp.check_number</code>, <code>whatsapp.clear_chat</code>, <code>whatsapp.clear_warnings</code>, <code>whatsapp.configure_telegram_bot</code>, <code>whatsapp.configure_webhook</code>, <code>whatsapp.create_group</code>, <code>whatsapp.delete_chat</code>, <code>whatsapp.demote_group_participant</code>, <code>whatsapp.disable_moderation</code>, <code>whatsapp.edit_message</code>, <code>whatsapp.enable_moderation</code>, <code>whatsapp.follow_channel</code>, <code>whatsapp.forward_message</code>, <code>whatsapp.get_channel_info</code>, <code>whatsapp.get_chat_messages</code>, <code>whatsapp.get_contact_info</code>, <code>whatsapp.get_contacts</code>, <code>whatsapp.get_profile_picture</code>, <code>whatsapp.import_moderation_config</code>, <code>whatsapp.join_group</code>, <code>whatsapp.leave_group</code>, <code>whatsapp.mark_as_read</code>, <code>whatsapp.mark_as_unread</code>, <code>whatsapp.mute_channel</code>, <code>whatsapp.mute_chat</code>, <code>whatsapp.pin_message</code>, <code>whatsapp.promote_group_participant</code>, <code>whatsapp.remove_chat_label</code>, <code>whatsapp.remove_group_participant</code>, <code>whatsapp.remove_telegram_mapping</code>, <code>whatsapp.reset_auto_responder_seen</code>, <code>whatsapp.revoke_message</code>, <code>whatsapp.search_groups</code>, <code>whatsapp.send_audio</code>, <code>whatsapp.send_buttons</code>, <code>whatsapp.send_contact</code>, <code>whatsapp.send_document</code>, <code>whatsapp.send_event</code>, <code>whatsapp.send_image</code>, <code>whatsapp.send_list</code>, <code>whatsapp.send_location</code>, <code>whatsapp.send_message</code>, <code>whatsapp.send_poll</code>, <code>whatsapp.send_reaction</code>, <code>whatsapp.send_status</code>, <code>whatsapp.send_video</code>, <code>whatsapp.set_auto_responder</code>, <code>whatsapp.star_message</code>, <code>whatsapp.unarchive_chat</code>, <code>whatsapp.unblock_contact</code>, <code>whatsapp.unfollow_channel</code>, <code>whatsapp.unmute_channel</code>, <code>whatsapp.unmute_chat</code>, <code>whatsapp.unpin_message</code>, <code>whatsapp.unstar_message</code>, <code>whatsapp.update_group_description</code>, <code>whatsapp.update_group_settings</code>, <code>whatsapp.update_group_subject</code>, <code>whatsapp.update_presence</code>, <code>whatsapp.warn_user</code></p>"
 		},
 		{
-			id: "automatic-faserf-ecosystem-connectors",
-			title: "🔗 Automatic FaserF Ecosystem Connectors",
-			html: "<p>| Connector | Protocol | Integration |</p>\n<p>| :--- | :--- | :--- |</p>\n<p>| <strong>Home Assistant Supervisor / Core</strong> | <code>native</code> | Standardized <code>faserf-ha-templates</code> / <code>faserf-addon-sdk</code> lifecycle &amp; repairs |</p>"
+			id: "integrations-protocols",
+			title: "🔌 Integrations & Protocols",
+			html: "<p>| Integration | Protocol | Description |</p>\n<p>| :--- | :--- | :--- |</p>\n<p>| <strong>Home Assistant Supervisor / Core</strong> | <code>native</code> | Standardized <code>faserf-ha-templates</code> / <code>faserf-addon-sdk</code> lifecycle &amp; repairs |</p>"
 		},
 		{
 			id: "troubleshooting",
 			title: "🛠️ Troubleshooting",
-			html: "<ul>\n<li><code>addon_install_error</code>: Failed to install the WhatsApp Add-on. Please check the Supervisor logs.</li>\n<li><code>cannot_connect</code>: Failed to connect to the WhatsApp Addon. Please ensure the <a href=\"https://github.com/FaserF/hassio-addons/tree/master/whatsapp\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp Addon</a> is installed and running.</li>\n<li><code>connection_error</code>: Not connected to WhatsApp. Please scan the QR code first.</li>\n<li><code>invalid_api_key_format</code>: The API Token must be 8 to 128 alphanumeric characters (a-z, A-Z, 0-9, _, -).</li>\n<li><code>invalid_auth</code>: Invalid authentication</li>\n<li><code>invalid_url</code>: Invalid URL format.</li>\n<li><code>no_results</code>: No matching results found. Please adjust your search.</li>\n<li><code>passkey_timeout</code>: Passkey approval was not received within 2 minutes. Open WhatsApp on your phone and look for a passkey/notification prompt, then click Submit to try again.</li>\n<li><code>privacy_required</code>: Please confirm the data processing notice to continue.</li>\n<li><code>qr_timeout</code>: QR code generation timed out or failed. Please check the addon log, ensure it is online, and click Submit to try again.</li>\n<li><code>rate_limit</code>: Too many requests. Please wait 15 minutes and try again.</li>\n<li><code>timeout</code>: Connection timed out. Please try again.</li>\n</ul>"
+			html: "<ul>\n<li><code>addon_install_error</code>: Failed to install the WhatsApp Add-on. Please check the Supervisor logs.</li>\n<li><code>cannot_connect</code>: Failed to connect to the WhatsApp Addon. Please ensure the [WhatsApp Addon]({addon_url}) is installed and running.</li>\n<li><code>connection_error</code>: Not connected to WhatsApp. Please scan the QR code first.</li>\n<li><code>invalid_api_key_format</code>: The API Token must be 8 to 128 alphanumeric characters (a-z, A-Z, 0-9, _, -).</li>\n<li><code>invalid_auth</code>: Invalid authentication</li>\n<li><code>invalid_url</code>: Invalid URL format.</li>\n<li><code>no_results</code>: No matching results found. Please adjust your search.</li>\n<li><code>passkey_timeout</code>: Passkey approval was not received within 2 minutes. Open WhatsApp on your phone and look for a passkey/notification prompt, then click Submit to try again.</li>\n<li><code>privacy_required</code>: Please confirm the data processing notice to continue.</li>\n<li><code>qr_timeout</code>: QR code generation timed out or failed. Please check the addon log, ensure it is online, and click Submit to try again.</li>\n<li><code>rate_limit</code>: Too many requests. Please wait 15 minutes and try again.</li>\n<li><code>timeout</code>: Connection timed out. Please try again.</li>\n</ul>"
 		},
 		{
 			id: "installation",
 			title: "📦 Installation",
-			html: "<h4>Home Assistant Marketplace (fka HACS) (Recommended)</h4>\n<p>1. Open <strong>Home Assistant Marketplace</strong> (or <strong>HACS</strong>) in Home Assistant.</p>\n<p>2. Search for <strong>ha-whatsapp</strong> (or add <code>https://github.com/FaserF/ha-whatsapp</code> as a custom repository).</p>\n<p>3. Download the integration and restart Home Assistant.</p>\n<p>4. Add the integration via <strong>Settings → Devices &amp; Services → Add Integration</strong> (<code>whatsapp</code>).</p>\n<p>&gt; 💡 <strong>Browse all FaserF Home Assistant integrations &amp; add-ons:</strong> <a href=\"https://fabiseitz.de/ha\" target=\"_blank\" rel=\"noopener noreferrer\">https://fabiseitz.de/ha</a></p>"
+			html: "<h4>Home Assistant Marketplace (fka HACS) (Recommended)</h4>\n<p>1. Open <strong>Home Assistant Marketplace</strong> (or <strong>HACS</strong>) in Home Assistant.</p>\n<p>2. Search for <strong>ha-whatsapp</strong> (or add <code>https://github.com/FaserF/ha-whatsapp</code> as a custom repository).</p>\n<p>3. Download the integration and restart Home Assistant.</p>\n<p>4. Add the integration via <strong>Settings → Devices &amp; Services → Add Integration</strong> (<code>whatsapp</code>).</p>\n<p>&gt; 💡 <strong>Browse all FaserF Home Assistant integrations &amp; add-ons:</strong> <a href=\"https://faserf.github.io/hassio-addons/store/\" target=\"_blank\" rel=\"noopener noreferrer\">https://faserf.github.io/hassio-addons/store/</a></p>"
+		},
+		{
+			id: "faserf-ecosystem",
+			title: "🌐 FaserF Ecosystem",
+			html: "<p>This integration works together with these FaserF Home Assistant companions (browse all in the <strong><a href=\"https://faserf.github.io/hassio-addons/store/\" target=\"_blank\" rel=\"noopener noreferrer\">Unified HA Store</a></strong>):</p>\n<p>| Companion | Type | Links |</p>\n<p>| :--- | :--- | :--- |</p>\n<p>| <strong>WhatsApp Gateway</strong> — WhatsApp Gateway app | HA App (Add-on) | <a href=\"https://faserf.github.io/hassio-addons/store/whatsapp/\" target=\"_blank\" rel=\"noopener noreferrer\">Store Page</a> · <a href=\"https://faserf.github.io/hassio-addons/demo/?addon=whatsapp\" target=\"_blank\" rel=\"noopener noreferrer\">YAML Configurator</a> · <a href=\"https://my.home-assistant.io/redirect/supervisor_addon/?addon=605cee21_whatsapp\" target=\"_blank\" rel=\"noopener noreferrer\">Open in HA</a> |</p>\n<p><a href=\"https://faserf.github.io/hassio-addons/store/ha-whatsapp/\" target=\"_blank\" rel=\"noopener noreferrer\">Store Listing</a> · <a href=\"https://faserf.github.io/hassio-addons/store/\" target=\"_blank\" rel=\"noopener noreferrer\">Browse All HA Apps &amp; Integrations</a> · <a href=\"https://faserf.github.io/ha-sentinel/\" target=\"_blank\" rel=\"noopener noreferrer\">Optional: HA Sentinel Docs</a></p>"
 		},
 		{
 			id: "support-this-project",
 			title: "❤️ Support This Project",
 			html: "<p>&gt; I maintain this project in my <strong>free time</strong> — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.</p>\n<p>&lt;div align=&quot;center&quot;&gt;</p>\n<p><a href=\"https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&amp;logo=github-sponsors&amp;logoColor=white\" target=\"_blank\" rel=\"noopener noreferrer\">![GitHub Sponsors</a>](https://github.com/sponsors/FaserF)&amp;nbsp;&amp;nbsp;</p>\n<p><a href=\"https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&amp;logo=paypal&amp;logoColor=white\" target=\"_blank\" rel=\"noopener noreferrer\">![PayPal</a>](https://paypal.me/FaserF)</p>\n<p>&lt;/div&gt;</p>\n<p>More sponsorship options: <a href=\"https://github.com/sponsors/FaserF\" target=\"_blank\" rel=\"noopener noreferrer\">https://github.com/sponsors/FaserF</a></p>"
-		},
-		{
-			id: "autonomous-agent-commands",
-			title: "🤖 Autonomous Agent Commands",
-			html: "<p>Interact with <code>faserf-hermes-agent[bot]</code> in issues and pull requests:</p>\n<ul>\n<li><code>@faserf-hermes-agent review</code> — Request an on-demand automated code review.</li>\n<li><code>@faserf-hermes-agent resolve</code> — Request autonomous investigation and bugfix PR generation.</li>\n<li><code>@faserf-hermes-agent help</code> — Display supported commands and capabilities.</li>\n</ul>"
 		},
 		{
 			id: "contributing",
@@ -896,7 +896,7 @@ function ft(e, t = "Unexpected error") {
 	}
 	return k(e, { fallback: t });
 }
-// ../../repo-template/frontend-template/node_modules/lit-html/lit-html.js
+// node_modules/lit-html/lit-html.js
 var pt = globalThis, mt = (e) => e, ht = pt.trustedTypes, gt = ht ? ht.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, _t = "$lit$", en = `lit$${Math.random().toFixed(9).slice(2)}$`, tn = "?" + en, nn = `<${tn}>`, rn = document, an = () => rn.createComment(""), on = (e) => e === null || typeof e != "object" && typeof e != "function", sn = Array.isArray, cn = (e) => sn(e) || typeof e?.[Symbol.iterator] == "function", ln = "[ 	\n\f\r]", un = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, dn = /-->/g, fn = />/g, pn = RegExp(`>|${ln}(?:([^\\s"'>=/]+)(${ln}*=${ln}*(?:[^ 	
 \r"'\`<>=]|("|')|))|$)`, "g"), mn = /'/g, hn = /"/g, gn = /^(?:script|style|textarea|title)$/i, _n = (e) => (t, ...n) => ({
 	_$litType$: e,
@@ -1150,7 +1150,7 @@ var mr = (e, t, n) => {
 	}
 };
 N._$litElement$ = !0, N.finalized = !0, hr.litElementHydrateSupport?.({ LitElement: N }), (0, hr.litElementPolyfillSupport)?.({ LitElement: N }), (hr.litElementVersions ??= []).push("4.2.2");
-// ../../repo-template/frontend-template/ui-core/dist/components/states.js
+// node_modules/@faserf/ui-core/dist/components/states.js
 var gr, _r, ei, ti = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -1364,7 +1364,7 @@ ei = ri, ei.styles = s`
       }
     }
   `, ti([C({ type: Number })], ri.prototype, "count", void 0), ti([C({ type: String })], ri.prototype, "height", void 0), ti([C({ type: String })], ri.prototype, "label", void 0), customElements.get("faserf-empty-state") || customElements.define("faserf-empty-state", P), customElements.get("faserf-error-state") || customElements.define("faserf-error-state", ni), customElements.get("faserf-skeleton") || customElements.define("faserf-skeleton", ri);
-// ../../repo-template/frontend-template/ui-core/dist/view-state.js
+// node_modules/@faserf/ui-core/dist/view-state.js
 function ii(e) {
 	if (!e || typeof e != "object") return !1;
 	let t = e.status;
@@ -1435,7 +1435,7 @@ function ci(e, t) {
 		data: (e) => t.renderData(e)
 	});
 }
-// ../../repo-template/frontend-template/ui-core/dist/tokens.generated.js
+// node_modules/@faserf/ui-core/dist/tokens.generated.js
 var li = {
 	snappy: {
 		cssVar: "--faserf-spring-snappy",
@@ -1528,7 +1528,7 @@ var li = {
 		durationMs: 362
 	}
 };
-// ../../repo-template/frontend-template/ui-core/dist/motion.js
+// node_modules/@faserf/ui-core/dist/motion.js
 function ui(e, t, n = 1) {
 	return Number((2 * e * Math.sqrt(t * n)).toFixed(2));
 }
@@ -1641,7 +1641,7 @@ function di(e) {
 		ignore_case: !0
 	}
 ].map((e) => [new RegExp(e.pattern, e.ignore_case ? "gi" : "g"), e.replacement]);
-// ../../repo-template/frontend-template/ui-core/dist/settings-pillars.js
+// node_modules/@faserf/ui-core/dist/settings-pillars.js
 var fi = [
 	"media_cinema",
 	"music_player",
@@ -1653,6 +1653,38 @@ var fi = [
 	"plugins_extensions"
 ];
 (function(e = "web_pwa") {
+	let t = [];
+	return e !== "web_pwa" && t.push({
+		id: "os_settings",
+		label: "System Settings",
+		iconKey: "android_settings",
+		order: 0
+	}), t.push({
+		id: "general",
+		label: "General",
+		iconKey: "general",
+		order: 1,
+		legacySectionIds: ["launcher_settings"]
+	}, {
+		id: "appearance",
+		label: "Appearance",
+		iconKey: "appearance",
+		order: 2,
+		legacySectionIds: ["in_app_settings"]
+	}, {
+		id: "connections",
+		label: "Connections",
+		iconKey: "connections",
+		order: 3,
+		modules: fi
+	}, {
+		id: "advanced",
+		label: "Advanced",
+		iconKey: "advanced",
+		order: 4,
+		legacySectionIds: ["updates", "about"]
+	}), t;
+})("web_pwa"), function(e = "web_pwa") {
 	let t = [];
 	return e === "android_tv" || e === "android_phone" ? t.push({
 		id: "os_settings",
@@ -1687,8 +1719,8 @@ var fi = [
 		iconKey: "about",
 		order: 4
 	}), t;
-})("web_pwa");
-// ../../repo-template/frontend-template/ui-core/dist/components/connector-badge.js
+}("web_pwa");
+// node_modules/@faserf/ui-core/dist/components/connector-badge.js
 var pi, mi = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -1860,7 +1892,7 @@ pi = gi, pi.styles = s`
 	type: String,
 	attribute: "action-label"
 })], gi.prototype, "actionLabel", void 0), customElements.get("faserf-connector-badge") || customElements.define("faserf-connector-badge", gi);
-// ../../repo-template/frontend-template/ui-core/dist/components/peer-onboarding.js
+// node_modules/@faserf/ui-core/dist/components/peer-onboarding.js
 var F, _i = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -2092,7 +2124,7 @@ F = ea, F.styles = s`
 	type: Boolean,
 	attribute: "allow-manual"
 })], ea.prototype, "allowManual", void 0), _i([w()], ea.prototype, "_manualUrl", void 0), _i([w()], ea.prototype, "_manualError", void 0), customElements.get("faserf-peer-onboarding") || customElements.define("faserf-peer-onboarding", ea);
-// ../../repo-template/frontend-template/ui-core/dist/components/app-shell.js
+// node_modules/@faserf/ui-core/dist/components/app-shell.js
 var ta, na = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -2269,7 +2301,7 @@ ta = ra, ta.styles = s`
 	type: Number,
 	attribute: "heading-level"
 })], ra.prototype, "headingLevel", void 0), customElements.get("faserf-app-shell") || customElements.define("faserf-app-shell", ra);
-// ../../repo-template/frontend-template/ui-core/dist/components/footer.js
+// node_modules/@faserf/ui-core/dist/components/footer.js
 var ia, aa = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -2371,7 +2403,7 @@ ia = la, ia.styles = s`
 	type: String,
 	attribute: "ai-notice"
 })], la.prototype, "aiNotice", void 0), customElements.get("faserf-footer") || customElements.define("faserf-footer", la);
-// ../../repo-template/frontend-template/ui-core/dist/components/theme-switch.js
+// node_modules/@faserf/ui-core/dist/components/theme-switch.js
 var ua, da = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -2588,7 +2620,7 @@ ua = ma, ua.styles = s`
 	type: Boolean,
 	attribute: "hide-oled"
 })], ma.prototype, "hideOled", void 0), customElements.get("faserf-theme-switch") || customElements.define("faserf-theme-switch", ma);
-// ../../repo-template/frontend-template/ui-core/dist/components/about-sheet.js
+// node_modules/@faserf/ui-core/dist/components/about-sheet.js
 var ha, ga = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -2801,7 +2833,7 @@ ha = _a, ha.styles = s`
 		} });
 	};
 }("dialog")], _a.prototype, "_dialog", void 0), customElements.get("faserf-about-sheet") || customElements.define("faserf-about-sheet", _a);
-// ../../repo-template/frontend-template/ui-core/dist/components/status-banner.js
+// node_modules/@faserf/ui-core/dist/components/status-banner.js
 var eo, to = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -2914,7 +2946,7 @@ eo = no, eo.styles = s`
 	type: Boolean,
 	attribute: "auto-listen"
 })], no.prototype, "autoListen", void 0), to([w()], no.prototype, "_updateCallback", void 0), customElements.get("faserf-status-banner") || customElements.define("faserf-status-banner", no);
-// ../../repo-template/frontend-template/ui-core/dist/components/toast.js
+// node_modules/@faserf/ui-core/dist/components/toast.js
 var ro, io = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -3015,7 +3047,7 @@ ro = ao, ro.styles = s`
 	type: String,
 	attribute: "action-label"
 })], ao.prototype, "actionLabel", void 0), customElements.get("faserf-toast") || customElements.define("faserf-toast", ao);
-// ../../repo-template/frontend-template/ui-core/dist/components/faserf-live-card.js
+// node_modules/@faserf/ui-core/dist/components/faserf-live-card.js
 var oo, I = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -3208,7 +3240,7 @@ oo = L, oo.styles = s`
 	type: String,
 	attribute: "undo-label"
 })], L.prototype, "undoLabel", void 0), I([C({ type: Boolean })], L.prototype, "dismissible", void 0), customElements.get("faserf-live-card") || customElements.define("faserf-live-card", L);
-// ../../repo-template/frontend-template/ui-core/dist/components/card.js
+// node_modules/@faserf/ui-core/dist/components/card.js
 var so, co = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -3279,7 +3311,7 @@ so = lo, so.styles = s`
 	type: Boolean,
 	reflect: !0
 })], lo.prototype, "interactive", void 0), customElements.get("faserf-card") || customElements.define("faserf-card", lo);
-// ../../repo-template/frontend-template/ui-core/dist/components/stat.js
+// node_modules/@faserf/ui-core/dist/components/stat.js
 var uo, fo = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -3357,7 +3389,7 @@ uo = po, uo.styles = s`
       background: var(--faserf-err-soft, rgba(239, 68, 68, 0.14));
     }
   `, fo([C({ type: String })], po.prototype, "label", void 0), fo([C({ type: String })], po.prototype, "value", void 0), fo([C({ type: String })], po.prototype, "delta", void 0), fo([C({ type: String })], po.prototype, "trend", void 0), fo([C({ type: String })], po.prototype, "subtitle", void 0), customElements.get("faserf-stat") || customElements.define("faserf-stat", po);
-// ../../repo-template/frontend-template/ui-core/dist/components/data-table.js
+// node_modules/@faserf/ui-core/dist/components/data-table.js
 var mo, ho = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -3494,7 +3526,7 @@ mo = go, mo.styles = s`
 	type: String,
 	attribute: "empty-description"
 })], go.prototype, "emptyDescription", void 0), ho([C({ type: String })], go.prototype, "caption", void 0), customElements.get("faserf-data-table") || customElements.define("faserf-data-table", go);
-// ../../repo-template/frontend-template/ui-core/dist/components/charts.js
+// node_modules/@faserf/ui-core/dist/components/charts.js
 var _o = [
 	"var(--faserf-accent)",
 	"var(--faserf-ok)",
@@ -3699,7 +3731,7 @@ function rs(e, t = {}) {
     </div>
   `;
 }
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/panel-shell/styles.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/panel-shell/styles.js
 var is = s`
   ${s`
   :host {
@@ -4557,7 +4589,7 @@ s`
     font-variant-numeric: tabular-nums;
   }
 `;
-// ../../repo-template/frontend-template/node_modules/lit-html/directive.js
+// node_modules/lit-html/directive.js
 var ps = {
 	ATTRIBUTE: 1,
 	CHILD: 2,
@@ -5008,7 +5040,7 @@ var _s = ms(gs), ec = s`
   .ha-btn-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .ha-btn-row.end { justify-content: flex-end; }
 `;
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/primitives.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/primitives.js
 function nc(e, t = "neutral") {
 	return A`<span class="ha-ui-pill ${t === "neutral" ? "" : t}">${e}</span>`;
 }
@@ -5052,7 +5084,7 @@ function oc(e) {
     </div>
   `;
 }
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/about-view.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/about-view.js
 var sc = 3e5, cc = /* @__PURE__ */ new Map();
 async function lc(e, t = !1, n) {
 	if (!e) return [];
@@ -5311,7 +5343,7 @@ function fc(e, t, n, r, i) {
 		onAction: n ? () => window.open(n, "_blank", "noopener,noreferrer") : void 0
 	});
 }
-// ../../repo-template/frontend-template/node_modules/dompurify/dist/purify.es.mjs
+// node_modules/dompurify/dist/purify.es.mjs
 function pc(e, t) {
 	this.v = e, this.k = t;
 }
@@ -6319,7 +6351,7 @@ function q(e, t, n) {
 		writable: !0
 	}) : e[t] = n, e;
 }
-// ../../repo-template/frontend-template/node_modules/marked/lib/marked.esm.js
+// node_modules/marked/lib/marked.esm.js
 var hp;
 function gp() {
 	return {
@@ -8087,7 +8119,7 @@ X.options = X.setOptions = function(e) {
       border-radius: 6px;
     }
   `;
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/config-view/styles.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/config-view/styles.js
 var t1 = s`
   .ha-cfg-appearance-bar {
     display: flex;
@@ -8386,7 +8418,7 @@ var t1 = s`
     }
   }
 `;
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/config-view/api.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/config-view/api.js
 function n1(e, t) {
 	if (!e) return !1;
 	let n = /* @__PURE__ */ new Set([...Object.keys(e), ...Object.keys(t)]);
@@ -8488,7 +8520,7 @@ function f1(e, t) {
 async function p1(e, t) {
 	await e.callApi("POST", `config/config_entries/entry/${encodeURIComponent(t)}/reload`);
 }
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/config-view/field-controls.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/config-view/field-controls.js
 function m1(e, t, n) {
 	let { field: r, value: i, labelEl: a, infoBtn: o, infoBox: s, errEl: c, invalid: l, onValueChange: u } = e, d = Array.isArray(t) ? t.map((e) => Array.isArray(e) ? [String(e[0]), String(e[1])] : e && typeof e == "object" && "value" in e ? [String(e.value), String(e.label ?? e.value)] : [String(e), String(e)]) : Object.entries(t).map(([e, t]) => [e, String(t)]);
 	if (n) {
@@ -8645,7 +8677,7 @@ function _1(e) {
     </div>
   `;
 }
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/config-view/fields.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/config-view/fields.js
 function e0(e) {
 	return e.replace(/_/g, " ").replace(/\b\w/g, (e) => e.toUpperCase());
 }
@@ -8784,7 +8816,7 @@ function i0(e, t, n, r, i, a, o) {
     </div>
   `;
 }
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/config-view/view.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/config-view/view.js
 function a0(e, t, n, r, i, a, o) {
 	let s = a === "de", c = t.menu_options ?? [], l = Array.isArray(c) ? c.map((e) => [e, e0(e)]) : Object.entries(c).map(([e, t]) => [e, String(t)]);
 	return A`
@@ -8975,7 +9007,7 @@ function o0(e, t, n, r, i, a, o) {
     </div>
   `;
 }
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/controls-styles.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/controls-styles.js
 var s0 = s`
   .ha-filter-bar {
     display: flex;
@@ -9201,7 +9233,7 @@ var s0 = s`
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--neg) 22%, transparent);
   }
 `;
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/controls.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/controls.js
 function c0(e) {
 	return A`
     <div class="ha-filter-bar">
@@ -9249,7 +9281,7 @@ function l0(e, t = "info", n, r, i) {
     </div>
   ` : j;
 }
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/overview-view-sections.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/overview-view-sections.js
 function u0(e, t) {
 	let n = e.toLowerCase();
 	return n === "unavailable" || n === "unknown" || n === "error" || n === "problem" ? "neg" : n === "on" || n === "connected" || n === "ok" || n === "home" || n === "active" ? "pos" : n === "off" || n === "idle" || n === "standby" || n === "not_home" ? "neutral" : t === "update" && n === "on" ? "warn" : "accent";
@@ -9441,7 +9473,7 @@ function ev(e, t, n, r, i, a, o) {
     </div>
   `;
 }
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/overview-view.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/overview-view.js
 var tv = s`
   .ha-ov-kpi-row {
     display: grid;
@@ -9682,7 +9714,7 @@ function rv(e, t, n, r, i) {
     </div>
   `;
 }
-// ../../repo-template/frontend-template/pwa-core/dist/offline-queue.js
+// node_modules/@faserf/pwa-core/dist/offline-queue.js
 var iv = [
 	"/auth/",
 	"/health",
@@ -9860,7 +9892,7 @@ function cv(e) {
 function lv(e) {
 	return e instanceof Error ? e.code === "ERR_NETWORK" || e.name === "TypeError" || /network error|failed to fetch|load failed/i.test(e.message) : !1;
 }
-// ../../repo-template/frontend-template/pwa-core/dist/network-supervisor.js
+// node_modules/@faserf/pwa-core/dist/network-supervisor.js
 var uv = class {
 	constructor(e = {}) {
 		this.listeners = /* @__PURE__ */ new Set(), this.status = "online", this.isRetrying = !1, this.lastError = null, this.tickTimer = null, this.started = !1, this.handleOnline = () => {
@@ -10055,7 +10087,7 @@ Object.freeze({
 		h: 30
 	}
 }), Object.freeze({ type: "SKIP_WAITING" });
-// ../../repo-template/frontend-template/pwa-core/dist/subapp-catalog.js
+// node_modules/@faserf/pwa-core/dist/subapp-catalog.js
 var Z = (e, t, n = "default", r = !1, i = !1, a = !0) => ({
 	channelId: `vapp_${e}`,
 	groupId: t,
@@ -10518,48 +10550,6 @@ var Z = (e, t, n = "default", r = !1, i = !1, a = !0) => ({
 		shareTargetMimeTypes: []
 	},
 	{
-		id: "gameseerr",
-		virtualPackage: "de.faserf.virtual.hermes.gameseerr",
-		title: "GameSeerr",
-		shortTitle: "GameSeerr",
-		subtitle: "Discover PC/Switch games & 1-tap requests",
-		category: "HERMES_LIFESTYLE",
-		iconKey: "gameseerr",
-		accentColorHex: "#DB2777",
-		backgroundColorHex: "#1D0712",
-		pwaSubdomainSlug: "gameseerr",
-		webRoute: "hermes",
-		webTab: "gameseerr",
-		hasSystemAlias: !1,
-		supportsPhone: !0,
-		supportsTv: !0,
-		supportsOffline: !1,
-		notificationChannel: Z("gameseerr", "group_vapp_hermes", "default"),
-		shortcuts: [Q("gameseerr_discover", "Discover", "faserf-app://gameseerr")],
-		shareTargetMimeTypes: []
-	},
-	{
-		id: "shop_studio",
-		virtualPackage: "de.faserf.virtual.hermes.shop",
-		title: "Shop Studio",
-		shortTitle: "Shop",
-		subtitle: "Digital product drafts & publish queue",
-		category: "HERMES_LIFESTYLE",
-		iconKey: "shop_studio",
-		accentColorHex: "#EA580C",
-		backgroundColorHex: "#1D0D05",
-		pwaSubdomainSlug: "shop",
-		webRoute: "hermes",
-		webTab: "shop",
-		hasSystemAlias: !1,
-		supportsPhone: !0,
-		supportsTv: !0,
-		supportsOffline: !1,
-		notificationChannel: Z("shop_studio", "group_vapp_hermes", "default"),
-		shortcuts: [Q("shop_queue", "Publish Queue", "faserf-app://shop_studio")],
-		shareTargetMimeTypes: []
-	},
-	{
 		id: "omnidesk",
 		virtualPackage: "de.faserf.virtual.hermes.omnidesk",
 		title: "OmniDesk",
@@ -10600,74 +10590,85 @@ var Z = (e, t, n = "default", r = !1, i = !1, a = !0) => ({
 		notificationChannel: Z("pwa_host", "group_vapp_hermes", "low"),
 		shortcuts: [Q("pwa_manager", "Manage Web Apps", "faserf-app://pwa_host")],
 		shareTargetMimeTypes: []
-	}
-], pv = [
+	},
 	{
 		id: "nexscore",
 		virtualPackage: "de.faserf.virtual.nexscore",
 		title: "NexScore",
 		shortTitle: "NexScore",
-		subtitle: "Live scoreboards, game rooms & digital decks",
-		category: "PLUGIN",
+		subtitle: "Games, couch boards, party decks, discovery & career",
+		category: "CORE",
 		iconKey: "nexscore",
-		accentColorHex: "#4F46E5",
-		backgroundColorHex: "#0C0A24",
+		accentColorHex: "#7C3AED",
+		backgroundColorHex: "#051A0E",
 		pwaSubdomainSlug: "nexscore",
 		webRoute: "nexscore",
 		webTab: null,
-		hasSystemAlias: !1,
+		hasSystemAlias: !0,
 		supportsPhone: !0,
 		supportsTv: !0,
 		supportsOffline: !0,
-		notificationChannel: Z("nexscore", "group_vapp_hermes", "default"),
-		shortcuts: [Q("nexscore_open", "Scoreboard", "faserf-app://nexscore")],
-		shareTargetMimeTypes: []
-	},
-	{
-		id: "switchcraft",
-		virtualPackage: "de.faserf.virtual.switchcraft",
-		title: "SwitchCraft",
-		shortTitle: "SwitchCraft",
-		subtitle: "Silent installer packaging, WinGet & Intune tools",
-		category: "PLUGIN",
-		iconKey: "switchcraft",
-		accentColorHex: "#0EA5E9",
-		backgroundColorHex: "#061621",
-		pwaSubdomainSlug: "switchcraft",
-		webRoute: "switchcraft",
-		webTab: null,
-		hasSystemAlias: !1,
-		supportsPhone: !0,
-		supportsTv: !1,
-		supportsOffline: !1,
-		notificationChannel: Z("switchcraft", "group_vapp_hermes", "default"),
-		shortcuts: [Q("switchcraft_open", "Open SwitchCraft", "faserf-app://switchcraft")],
-		shareTargetMimeTypes: []
-	},
-	{
-		id: "morphe",
-		virtualPackage: "de.faserf.virtual.morphe",
-		title: "Morphe",
-		shortTitle: "Morphe",
-		subtitle: "Managed APK patching, updates & fleet sync",
-		category: "PLUGIN",
-		iconKey: "morphe",
-		accentColorHex: "#A855F7",
-		backgroundColorHex: "#140A24",
-		pwaSubdomainSlug: "morphe",
-		webRoute: "plugins",
-		webTab: "morphe",
-		hasSystemAlias: !1,
-		supportsPhone: !0,
-		supportsTv: !1,
-		supportsOffline: !1,
-		notificationChannel: Z("morphe", "group_vapp_hermes", "default"),
-		shortcuts: [Q("morphe_open", "Patch Manager", "faserf-app://integrations")],
+		notificationChannel: Z("nexscore", "group_vapp_hermes", "default", !0, !1, !0),
+		shortcuts: [
+			Q("nexscore_arcade", "Arcade & Boards", "faserf-app://nexscore?tab=arcade"),
+			Q("nexscore_couch", "Couch Party", "faserf-app://nexscore?tab=couch"),
+			Q("nexscore_discover", "Discover", "faserf-app://nexscore?tab=discover"),
+			Q("nexscore_career", "Career & Quests", "faserf-app://nexscore?tab=career")
+		],
 		shareTargetMimeTypes: []
 	}
-];
+], pv = [{
+	id: "switchcraft",
+	virtualPackage: "de.faserf.virtual.switchcraft",
+	title: "SwitchCraft",
+	shortTitle: "SwitchCraft",
+	subtitle: "Silent installer packaging, WinGet & Intune tools",
+	category: "PLUGIN",
+	iconKey: "switchcraft",
+	accentColorHex: "#D64938",
+	backgroundColorHex: "#1A0A08",
+	pwaSubdomainSlug: "switchcraft",
+	webRoute: "switchcraft",
+	webTab: null,
+	hasSystemAlias: !0,
+	supportsPhone: !0,
+	supportsTv: !1,
+	supportsOffline: !1,
+	notificationChannel: Z("switchcraft", "group_vapp_hermes", "default", !0),
+	shortcuts: [
+		Q("switchcraft_open", "Open SwitchCraft", "faserf-app://switchcraft"),
+		Q("switchcraft_wizard", "Packaging Wizard", "faserf-app://switchcraft?tab=wizard"),
+		Q("switchcraft_winget", "WinGet Search", "faserf-app://switchcraft?tab=winget")
+	],
+	shareTargetMimeTypes: [
+		"text/plain",
+		"application/octet-stream",
+		"application/x-msdownload",
+		"application/x-msi"
+	]
+}, {
+	id: "morphe",
+	virtualPackage: "de.faserf.virtual.morphe",
+	title: "Morphe",
+	shortTitle: "Morphe",
+	subtitle: "Managed APK patching, updates & fleet sync",
+	category: "PLUGIN",
+	iconKey: "morphe",
+	accentColorHex: "#A855F7",
+	backgroundColorHex: "#140A24",
+	pwaSubdomainSlug: "morphe",
+	webRoute: "plugins",
+	webTab: "morphe",
+	hasSystemAlias: !1,
+	supportsPhone: !0,
+	supportsTv: !1,
+	supportsOffline: !1,
+	notificationChannel: Z("morphe", "group_vapp_hermes", "default"),
+	shortcuts: [Q("morphe_open", "Patch Manager", "faserf-app://integrations")],
+	shareTargetMimeTypes: []
+}];
 [...fv, ...pv];
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/resilience.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/resilience.js
 var mv = class {
 	constructor(e, t) {
 		this.queue = new sv({ appId: `ha-${e}` }), this.perfEngine = new dv({ storageKey: `faserf_ha_perf:${e}` }), this.supervisor = new uv({ onStatusChange: (e) => t?.(this.buildState(e)) });
@@ -11368,7 +11369,7 @@ var mv = class {
   }
 `}
 `;
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/fintech-primitives.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/fintech-primitives.js
 function ey(e, t = "accent") {
 	if (e.length < 2) return A``;
 	let n = Math.min(...e), r = Math.max(...e) - n || 1, i = e.map((t, i) => {
@@ -11674,7 +11675,7 @@ s`
     color: var(--muted);
   }
 `;
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/panel-base-helpers.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/panel-base-helpers.js
 function ny() {
 	return {
 		entities: [],
@@ -11781,7 +11782,7 @@ function ly(e, t, n, r, i) {
 		activePrimary: n === "system" ? "" : n
 	};
 }
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/panel-base-views.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/panel-base-views.js
 async function uy(e, t, n) {
 	try {
 		return {
@@ -11913,7 +11914,7 @@ function my(e) {
 	})}
   `;
 }
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/panel-base.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/panel-base.js
 var hy, gy = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -12120,7 +12121,7 @@ hy = $, hy.baseStyles = [
 	t1,
 	hv
 ], gy([C({ attribute: !1 })], $.prototype, "hass", void 0), gy([C({ attribute: !1 })], $.prototype, "route", void 0), gy([C({ type: Boolean })], $.prototype, "narrow", void 0), gy([C({ type: Boolean })], $.prototype, "standalone", void 0), gy([w()], $.prototype, "_tab", void 0), gy([w()], $.prototype, "_sysTab", void 0), gy([w()], $.prototype, "_preferredEntryId", void 0), gy([w()], $.prototype, "_toast", void 0), gy([w()], $.prototype, "_overview", void 0), gy([w()], $.prototype, "_about", void 0), gy([w()], $.prototype, "_cfg", void 0), gy([w()], $.prototype, "_resilienceState", void 0);
-// ../../repo-template/frontend-template/ha-ui/dist/ha-ui/charts.js
+// node_modules/@faserf/ha-ui/dist/ha-ui/charts.js
 var _y = s`
   .ha-chart-card {
     padding: var(--faserf-space-md, 1rem);
@@ -12491,6 +12492,9 @@ e2 = n2, e2.styles = [gv, s`
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    /**
+     * 4 primary tabs (General · Appearance · Connections · Advanced) + Cmd+K search
+     */
     padding: 4px;
     border-radius: var(--faserf-radius-md, 14px);
     background: var(--faserf-surface-2, var(--surface-2));
