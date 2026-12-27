@@ -1,52 +1,45 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=WhatsApp%20Integration&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Homeassistant%20Integration%20to%20interact%20with%20WhatsApp&descAlignY=68&descSize=18" alt="WhatsApp Integration Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-whatsapp" alt="WhatsApp Integration Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # WhatsApp Integration
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml)
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-whatsapp/latest/whatsapp.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-whatsapp/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-whatsapp/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-whatsapp/actions/workflows/ci.yml)
+[![Downloads](https://img.shields.io/github/downloads/FaserF/ha-whatsapp/latest/whatsapp.zip?label=Downloads&style=flat-square)](https://github.com/FaserF/ha-whatsapp/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-whatsapp?style=flat-square)](https://github.com/FaserF/ha-whatsapp/releases)
-[![License](https://img.shields.io/github/license/FaserF/ha-whatsapp.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-whatsapp&category=integration)
+[![License](https://img.shields.io/github/license/FaserF/ha-whatsapp?style=flat-square)](LICENSE)
+[![Home Assistant Marketplace](https://img.shields.io/badge/HA-Marketplace-blue?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-whatsapp&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=whatsapp)
-[![Flagship Website](https://img.shields.io/badge/website-Live_Site-brightgreen.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/)
-[![Live Demo](https://img.shields.io/badge/demo-Interactive-success.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/demo/)
-[![Documentation](https://img.shields.io/badge/docs-Complete_Reference-blue.svg?style=flat-square)](https://faserf.github.io/ha-whatsapp/docs/)
+[![Documentation](https://img.shields.io/badge/docs-Documentation-blue?style=flat-square)](https://faserf.github.io/ha-whatsapp/)
+[![Live Demo](https://img.shields.io/badge/demo-Live_Demo-10b981?style=flat-square)](https://faserf.github.io/ha-whatsapp/demo/)
 <!-- ha-marketplace:exclude-end -->
 
 Homeassistant Integration to interact with WhatsApp
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [🌐 Website](https://faserf.github.io/ha-whatsapp/) | [🚀 Live Demo](https://faserf.github.io/ha-whatsapp/demo/) | [📖 Docs](https://faserf.github.io/ha-whatsapp/docs/) | [🐛 Issues](https://github.com/FaserF/ha-whatsapp/issues) |
-| [📦 Installation](#-installation) | [🏠 All HA Projects](https://fabiseitz.de/ha) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-whatsapp/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-whatsapp/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## 📖 Documentation & Guides
+## 📖 Website, Live Demo & Documentation
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/ha-whatsapp/docs/](https://faserf.github.io/ha-whatsapp/docs/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the documentation at **[https://faserf.github.io/ha-whatsapp/](https://faserf.github.io/ha-whatsapp/)** — configuration guides, usage examples, and troubleshooting.
 
-[📦 Installation](https://faserf.github.io/ha-whatsapp/docs/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-whatsapp/docs/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-whatsapp/docs/troubleshooting/) · [✨ Features](https://faserf.github.io/ha-whatsapp/docs/features/) · [🔌 API](https://faserf.github.io/ha-whatsapp/docs/api/) · [🏗️ Architecture](https://faserf.github.io/ha-whatsapp/docs/architecture/) · [🧪 Development](https://faserf.github.io/ha-whatsapp/docs/development/) · [🛡️ Security](https://faserf.github.io/ha-whatsapp/docs/security/)
+[🚀 Live Demo](https://faserf.github.io/ha-whatsapp/demo/) · [📦 Installation](https://faserf.github.io/ha-whatsapp/docs/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-whatsapp/docs/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-whatsapp/docs/troubleshooting/) · [✨ Features](https://faserf.github.io/ha-whatsapp/docs/features/) · [🔌 API](https://faserf.github.io/ha-whatsapp/docs/api/) · [🏗️ Architecture](https://faserf.github.io/ha-whatsapp/docs/architecture/) · [🧪 Development](https://faserf.github.io/ha-whatsapp/docs/development/)
 <!-- readme:docs-end -->
 
 <!-- readme:auto-start -->
 
-## 🏗️ Architecture Overview
+## 🏗️ Overview
 
-Homeassistant Integration to interact with WhatsApp (`v2.1.11-dev0`)
+Homeassistant Integration to interact with WhatsApp
 
-- **Type:** `ha-integration`
-- **Repository:** `https://github.com/FaserF/ha-whatsapp`
-- **HA Domain:** `whatsapp` (`local_push`)
-- **Detected CLI Flags:** 3 option(s)
+- **Home Assistant Domain:** `whatsapp` (`local_push`)
 
 ## 📋 Prerequisites
 
@@ -55,7 +48,7 @@ Homeassistant Integration to interact with WhatsApp (`v2.1.11-dev0`)
 
 ## 🚀 Quickstart
 
-1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/whatsapp` into your HA `/config/custom_components/`.
+1. Install via **Home Assistant Marketplace** or copy `custom_components/whatsapp` into your HA `/config/custom_components/`.
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & Services → Add Integration** and select **WhatsApp Integration**.
 
@@ -89,16 +82,16 @@ Homeassistant Integration to interact with WhatsApp (`v2.1.11-dev0`)
 
 **Home Assistant Services:** `whatsapp.add_chat_label`, `whatsapp.add_group_participant`, `whatsapp.add_telegram_mapping`, `whatsapp.archive_chat`, `whatsapp.block_contact`, `whatsapp.check_number`, `whatsapp.clear_chat`, `whatsapp.clear_warnings`, `whatsapp.configure_telegram_bot`, `whatsapp.configure_webhook`, `whatsapp.create_group`, `whatsapp.delete_chat`, `whatsapp.demote_group_participant`, `whatsapp.disable_moderation`, `whatsapp.edit_message`, `whatsapp.enable_moderation`, `whatsapp.follow_channel`, `whatsapp.forward_message`, `whatsapp.get_channel_info`, `whatsapp.get_chat_messages`, `whatsapp.get_contact_info`, `whatsapp.get_contacts`, `whatsapp.get_profile_picture`, `whatsapp.import_moderation_config`, `whatsapp.join_group`, `whatsapp.leave_group`, `whatsapp.mark_as_read`, `whatsapp.mark_as_unread`, `whatsapp.mute_channel`, `whatsapp.mute_chat`, `whatsapp.pin_message`, `whatsapp.promote_group_participant`, `whatsapp.remove_chat_label`, `whatsapp.remove_group_participant`, `whatsapp.remove_telegram_mapping`, `whatsapp.reset_auto_responder_seen`, `whatsapp.revoke_message`, `whatsapp.search_groups`, `whatsapp.send_audio`, `whatsapp.send_buttons`, `whatsapp.send_contact`, `whatsapp.send_document`, `whatsapp.send_event`, `whatsapp.send_image`, `whatsapp.send_list`, `whatsapp.send_location`, `whatsapp.send_message`, `whatsapp.send_poll`, `whatsapp.send_reaction`, `whatsapp.send_status`, `whatsapp.send_video`, `whatsapp.set_auto_responder`, `whatsapp.star_message`, `whatsapp.unarchive_chat`, `whatsapp.unblock_contact`, `whatsapp.unfollow_channel`, `whatsapp.unmute_channel`, `whatsapp.unmute_chat`, `whatsapp.unpin_message`, `whatsapp.unstar_message`, `whatsapp.update_group_description`, `whatsapp.update_group_settings`, `whatsapp.update_group_subject`, `whatsapp.update_presence`, `whatsapp.warn_user`
 
-## 🔗 Automatic FaserF Ecosystem Connectors
+## 🔌 Integrations & Protocols
 
-| Connector | Protocol | Integration |
+| Integration | Protocol | Description |
 | :--- | :--- | :--- |
 | **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
 ## 🛠️ Troubleshooting
 
 - `addon_install_error`: Failed to install the WhatsApp Add-on. Please check the Supervisor logs.
-- `cannot_connect`: Failed to connect to the WhatsApp Addon. Please ensure the [WhatsApp Addon](https://github.com/FaserF/hassio-addons/tree/master/whatsapp) is installed and running.
+- `cannot_connect`: Failed to connect to the WhatsApp Addon. Please ensure the [WhatsApp Addon]({addon_url}) is installed and running.
 - `connection_error`: Not connected to WhatsApp. Please scan the QR code first.
 - `invalid_api_key_format`: The API Token must be 8 to 128 alphanumeric characters (a-z, A-Z, 0-9, _, -).
 - `invalid_auth`: Invalid authentication
@@ -144,14 +137,6 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
-## 🤖 Autonomous Agent Commands
-
-Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
-
-- `@faserf-hermes-agent review` — Request an on-demand automated code review.
-- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
-- `@faserf-hermes-agent help` — Display supported commands and capabilities.
-
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-whatsapp/issues).
