@@ -58,7 +58,7 @@ Prefer a one-time donation? PayPal is the easiest option.
 
 Not in a position to donate financially? No problem — there are many other ways to help!
 
-- ⭐ **Star the repositories** — [Integration](https://github.com/FaserF/ha-whatsapp) & [App](https://github.com/FaserF/hassio-addons) — visibility helps a lot.
+- ⭐ **Star the repositories** — [Integration](https://faserf.github.io/ha-whatsapp/) & [App](https://faserf.github.io/hassio-addons/store/whatsapp/) — visibility helps a lot.
 - 🐛 **Report bugs** and provide detailed logs when you encounter issues.
 - 📖 **Improve the documentation** — open a PR with corrections or additions.
 - 💬 **Help other users** in GitHub Issues and community forums.

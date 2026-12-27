@@ -22,7 +22,7 @@ Homeassistant Integration to interact with WhatsApp
 
 ## 🧭 Quick Links
 
-[📖 Docs](https://faserf.github.io/ha-whatsapp/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-whatsapp/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
+[📖 Docs](https://faserf.github.io/ha-whatsapp/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-whatsapp/issues) · [🏠 All HA Projects](https://faserf.github.io/hassio-addons/store/) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
@@ -116,10 +116,22 @@ Homeassistant Integration to interact with WhatsApp
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`whatsapp`).
 
-> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://faserf.github.io/hassio-addons/store/](https://faserf.github.io/hassio-addons/store/)
 
 <!-- ha-marketplace:exclude-end -->
 <!-- readme:install-end -->
+
+<!-- readme:ecosystem-start -->
+## 🌐 FaserF Ecosystem
+
+This integration works together with these FaserF Home Assistant companions (browse all in the **[Unified HA Store](https://faserf.github.io/hassio-addons/store/)**):
+
+| Companion | Type | Links |
+| :--- | :--- | :--- |
+| **WhatsApp Gateway** — WhatsApp Gateway app | HA App (Add-on) | [Store Page](https://faserf.github.io/hassio-addons/store/whatsapp/) · [YAML Configurator](https://faserf.github.io/hassio-addons/demo/?addon=whatsapp) · [Open in HA](https://my.home-assistant.io/redirect/supervisor_addon/?addon=605cee21_whatsapp) |
+
+[Store Listing](https://faserf.github.io/hassio-addons/store/ha-whatsapp/) · [Browse All HA Apps & Integrations](https://faserf.github.io/hassio-addons/store/) · [Optional: HA Sentinel Docs](https://faserf.github.io/ha-sentinel/)
+<!-- readme:ecosystem-end -->
 
 <!-- readme:support-start -->
 ## ❤️ Support This Project
