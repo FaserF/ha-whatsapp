@@ -179,6 +179,22 @@ class ApiStatusMixin:
                     or re.search(r"smax-invalid|\bsmax\b", error_text, re.IGNORECASE)
                 )
                 if is_deterministic_479 and not is_transport_error:
+                    target_label = "<none>"
+                    if args:
+                        raw_target = str(args[0])
+                        target_label = next(
+                            (
+                                f"*{sfx}"
+                                for sfx in (
+                                    "@s.whatsapp.net",
+                                    "@g.us",
+                                    "@lid",
+                                    "@newsletter",
+                                )
+                                if raw_target.endswith(sfx)
+                            ),
+                            "<redacted>",
+                        )
                     _LOGGER.error(
                         "WhatsApp server rejected message stanza (479 "
                         "smax-invalid) for target %s: %s. This indicates "
@@ -187,7 +203,7 @@ class ApiStatusMixin:
                         "session in the addon; not retrying identical "
                         "payload. Relink the device / update the addon "
                         "if this persists.",
-                        self.mask(str(args[0])) if args else "?",
+                        target_label,
                         e,
                     )
                     raise
