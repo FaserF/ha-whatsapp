@@ -23,7 +23,7 @@
   "issue_tracker": "https://github.com/FaserF/ha-whatsapp/issues/",
   "quality_scale": "platinum",
   "requirements": [],
-  "version": "2.3.1",
+  "version": "2.1.11",
   "zeroconf": [
     {
       "name": "whatsapp*",
