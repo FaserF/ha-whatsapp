@@ -1,3 +1,6 @@
+from ipaddress import IPv4Address
+from pathlib import Path
+from typing import Any
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -108,7 +111,7 @@ async def test_reauth_flow(hass: HomeAssistant) -> None:
         entry_id="test_reauth_entry",
     )
     mock_entry.add_to_hass(hass)
-    hass.config_entries.async_entries.return_value = [mock_entry]
+    hass.config_entries.async_entries.return_value = [mock_entry]  # type: ignore[attr-defined]
 
     from custom_components.whatsapp.config_flow import ConfigFlow
 
@@ -121,7 +124,7 @@ async def test_reauth_flow(hass: HomeAssistant) -> None:
     }
     from unittest.mock import MagicMock
 
-    flow.async_update_reload_and_abort = MagicMock(
+    flow.async_update_reload_and_abort = MagicMock(  # type: ignore[method-assign]
         return_value={"type": FlowResultType.ABORT, "reason": "reauth_successful"}
     )
 
@@ -225,20 +228,20 @@ async def test_zeroconf_abort_already_configured_by_url(hass: HomeAssistant) -> 
         entry_id="test_existing_hub",
     )
     entry.add_to_hass(hass)
-    hass.config_entries.async_entries.return_value = [entry]
+    hass.config_entries.async_entries.return_value = [entry]  # type: ignore[attr-defined]
 
     from unittest.mock import MagicMock
 
-    def mock_update_entry(e, **kwargs):
+    def mock_update_entry(e: Any, **kwargs: Any) -> bool:
         if "data" in kwargs:
             object.__setattr__(e, "data", kwargs["data"])
         return True
 
-    hass.config_entries.async_update_entry = MagicMock(side_effect=mock_update_entry)
+    hass.config_entries.async_update_entry = MagicMock(side_effect=mock_update_entry)  # type: ignore[method-assign]
 
     discovery_info = ZeroconfServiceInfo(
-        ip_address="192.0.2.100",
-        ip_addresses=["192.0.2.100"],
+        ip_address=IPv4Address("192.0.2.100"),
+        ip_addresses=[IPv4Address("192.0.2.100")],
         hostname="whatsapp-gw.local.",
         name="WhatsApp Gateway._ha-whatsapp._tcp.local.",
         port=8066,
@@ -261,15 +264,18 @@ async def test_zeroconf_abort_already_configured_by_url(hass: HomeAssistant) -> 
 
 
 @pytest.mark.asyncio
-async def test_async_read_local_api_token(tmp_path, monkeypatch):
+async def test_async_read_local_api_token(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Test async_read_local_api_token reads a token file without blocking."""
-    from custom_components.whatsapp import config_flow_helpers as cfh
+    import os
+
     from custom_components.whatsapp.config_flow_base import (
         async_read_local_api_token,
     )
 
-    monkeypatch.setattr(cfh.os.path, "abspath", lambda _p: str(tmp_path))
-    monkeypatch.setattr(cfh.os, "name", "nt")
+    monkeypatch.setattr(os.path, "abspath", lambda _p: str(tmp_path))
+    monkeypatch.setattr(os, "name", "nt")
     assert await async_read_local_api_token(".api_token") == ""
 
     token_file = tmp_path / ".api_token"
