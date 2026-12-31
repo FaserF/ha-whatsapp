@@ -582,6 +582,10 @@
           }
         }
       }
+    },
+    "addon_stopped": {
+      "title": "Il componente aggiuntivo associato {addon_name} è {state}",
+      "description": "Il componente aggiuntivo di Home Assistant associato **{addon_name}** (`{addon_slug}`) è attualmente **{state}**. Questa integrazione resta configurata correttamente e riprenderà automaticamente quando il componente aggiuntivo verrà avviato in **Impostazioni → Componenti aggiuntivi**."
     }
   }
 }

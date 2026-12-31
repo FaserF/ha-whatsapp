@@ -432,6 +432,7 @@ async def test_send_message_multiple_targets(hass: HomeAssistant) -> None:
             blocking=True,
             return_response=True,
         )
+        assert res is not None
         assert res["success"] is True
         assert res["message_id"] == "msg_1"
         assert res["message_ids"] == ["msg_1", "msg_2"]
@@ -445,6 +446,7 @@ async def test_send_message_multiple_targets(hass: HomeAssistant) -> None:
             blocking=True,
             return_response=True,
         )
+        assert res2 is not None
         assert res2["success"] is True
         assert res2["message_id"] == "msg_3"
         assert res2["message_ids"] == ["msg_3", "msg_4"]

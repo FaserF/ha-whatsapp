@@ -241,7 +241,7 @@ class ApiStatusMixin:
                     )
 
         if last_error is not None:
-            raise RuntimeError(str(last_error)) from last_error
+            raise last_error
 
         return None
 

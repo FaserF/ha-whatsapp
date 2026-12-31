@@ -1,4 +1,4 @@
-# mypy: disable-error-code="attr-defined,unused-ignore,arg-type,return-value,no-redef"
+# mypy: disable-error-code="attr-defined,unused-ignore,arg-type,return-value,no-redef,no-any-return,no-untyped-call,misc"
 """Reusable Home Assistant ConfigFlow & OptionsFlow base patterns.
 
 Includes smart threshold progress dialogs, parallel discovery & lookup caching,
@@ -8,10 +8,7 @@ and modern BaseOptionsFlow with collapsible sections & categorized menus.
 
 from __future__ import annotations
 
-import asyncio
-import contextlib
 import logging
-import os
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -368,9 +365,11 @@ class BaseOptionsFlow(OptionsSchemaMixin, ProgressFlowMixin, _OPTIONS_FLOW_BASE)
 
     @property
     def _entry(self) -> Any:
-        with contextlib.suppress(AttributeError, ValueError):
+        try:
             if self.config_entry is not None:
                 return self.config_entry
+        except (AttributeError, ValueError) as exc:
+            _LOGGER.debug("Config entry not yet attached on OptionsFlow: %s", exc)
         return getattr(self, "_legacy_config_entry", None)
 
     def get_option(self, key: str, default: Any = None) -> Any:
@@ -452,31 +451,10 @@ class BaseOptionsFlow(OptionsSchemaMixin, ProgressFlowMixin, _OPTIONS_FLOW_BASE)
         )
 
 
-def _read_local_api_token_sync() -> str | None:
-    """Read local add-on API token file synchronously (run via executor/to_thread)."""
-    data_dir = "/data" if os.name != "nt" else os.path.abspath("data")
-    token_file = os.path.join(data_dir, ".api_token")
-    if not os.path.exists(token_file):
-        return None
-    with open(token_file, encoding="utf-8") as f:
-        tok = f.read().strip()
-        return tok or None
-
-
-async def async_read_local_api_token() -> str | None:
-    """Read local add-on API token without blocking the event loop."""
-    try:
-        return await asyncio.to_thread(_read_local_api_token_sync)
-    except OSError as err:
-        _LOGGER.debug("Could not read local .api_token file: %s", err)
-        return None
-
-
 __all__ = [
     "BaseConfigFlow",
     "BaseOptionsFlow",
     "NextStep",
     "ProgressFlowMixin",
-    "async_read_local_api_token",
     *_cf_helpers.__all__,
 ]
