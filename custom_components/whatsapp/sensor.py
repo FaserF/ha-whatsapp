@@ -14,6 +14,7 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.components.sensor import (
+    RestoreSensor,
     SensorEntity,
     SensorStateClass,
 )
@@ -68,7 +69,7 @@ async def async_setup_entry(
 
 class WhatsAppStatSensor(
     CoordinatorEntity[WhatsAppDataUpdateCoordinator],  # type: ignore[misc]
-    SensorEntity,  # type: ignore[misc]
+    RestoreSensor,  # type: ignore[misc]
 ):
     """Integer counter sensor for a single WhatsApp message statistic.
 
@@ -104,6 +105,19 @@ class WhatsAppStatSensor(
         self._attr_unique_id = f"{entry.entry_id}_{stat_key}"
         self._attr_entity_registry_enabled_default = False
         self._attr_device_info = coordinator.client.get_device_info()
+        self._high_water_value: int = 0
+
+    async def async_added_to_hass(self) -> None:
+        """Restore persisted lifetime counter so outages never reset statistics."""
+        await super().async_added_to_hass()
+        last = await self.async_get_last_sensor_data()
+        if last is not None and last.native_value is not None:
+            try:
+                self._high_water_value = max(
+                    self._high_water_value, int(float(str(last.native_value)))
+                )
+            except (TypeError, ValueError):
+                return
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
@@ -156,8 +170,9 @@ class WhatsAppStatSensor(
                 ),
             }
 
+        if self._stat_key in stats:
+            attrs["session_count"] = int(stats.get(self._stat_key) or 0)
         if f"lifetime_{self._stat_key}" in stats:
-            attrs["session_count"] = int(stats.get(self._stat_key, 0))
             attrs["lifetime_count"] = val
 
         return {
@@ -173,11 +188,16 @@ class WhatsAppStatSensor(
 
     @property
     def native_value(self) -> int:
-        """Return the state of the sensor."""
+        """Return monotonic lifetime count, never replacing it with session counts."""
         stats = (self.coordinator.data or {}).get("stats", {})
         lifetime_key = f"lifetime_{self._stat_key}"
         if lifetime_key in stats and stats[lifetime_key] is not None:
-            return int(stats[lifetime_key])
+            val = int(stats[lifetime_key])
+            if val > self._high_water_value:
+                self._high_water_value = val
+            return self._high_water_value
+        if self._high_water_value > 0:
+            return self._high_water_value
         return int(stats.get(self._stat_key, 0))
 
 

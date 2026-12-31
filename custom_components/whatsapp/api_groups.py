@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import logging
 from typing import Any, cast
+from urllib.parse import quote
 
 import aiohttp
 from homeassistant.exceptions import HomeAssistantError
@@ -14,6 +15,29 @@ _LOGGER = logging.getLogger(__name__)
 
 class ApiGroupsMixin:
     """Methods `revoke_group_invite_code` .. `unmute_chat` for WhatsAppApiClient."""
+
+    async def get_group_participants(self, group_jid: str) -> dict[str, Any]:
+        """Fetch normalized participant list for a WhatsApp group."""
+        jid = self.ensure_jid(group_jid)
+        url = f"{self.host}/groups/{quote(jid, safe='')}/participants"
+        headers = {"X-Auth-Token": self.api_key} if self.api_key else {}
+        async with (
+            aiohttp.ClientSession() as session,
+            session.get(
+                url,
+                headers=headers,
+                params={"session_id": self.session_id},
+                timeout=aiohttp.ClientTimeout(total=15),
+            ) as resp,
+        ):
+            if resp.status == 401:
+                raise HomeAssistantError("Invalid API Key")
+            if resp.status == 200:
+                return cast(dict[str, Any], await resp.json())
+            text = await resp.text()
+            raise HomeAssistantError(
+                f"Failed to get group participants: {self._extract_error(text)}"
+            )
 
     async def revoke_group_invite_code(self, group_jid: str) -> dict[str, Any]:
         """Revoke existing group invite code and issue a new one."""

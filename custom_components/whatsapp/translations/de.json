@@ -487,6 +487,20 @@
           "description": "Dauer, nach der die Nachricht verschwindet."
         }
       }
+    },
+    "get_group_participants": {
+      "name": "Gruppenteilnehmer abrufen",
+      "description": "Ruft die vollständige normalisierte Teilnehmerliste einer WhatsApp-Gruppe ab.",
+      "fields": {
+        "account": {
+          "name": "Konto",
+          "description": "Das Ziel-WhatsApp-Konto."
+        },
+        "group_jid": {
+          "name": "Gruppen-JID",
+          "description": "Gruppenkennung (z. B. 120363000000000000@g.us)."
+        }
+      }
     }
   },
   "entity": {

@@ -337,3 +337,15 @@ def register_extended_services(
         _handle_service,
         schema=vol.Schema(s_account),
     )
+
+    get_participants_schema: dict[vol.Marker, Any] = {
+        **s_account,
+        vol.Required("group_jid"): cv.string,
+    }
+    hass.services.async_register(
+        DOMAIN,
+        "get_group_participants",
+        _handle_service,
+        schema=vol.Schema(get_participants_schema),
+        supports_response=SupportsResponse.ONLY,
+    )

@@ -487,6 +487,20 @@
           "description": "Tempo dopo il quale il messaggio scompare."
         }
       }
+    },
+    "get_group_participants": {
+      "name": "Ottieni partecipanti del gruppo",
+      "description": "Recupera l'elenco completo normalizzato dei partecipanti di un gruppo WhatsApp.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp di destinazione."
+        },
+        "group_jid": {
+          "name": "JID del gruppo",
+          "description": "Identificatore del gruppo (es. 120363000000000000@g.us)."
+        }
+      }
     }
   },
   "entity": {
