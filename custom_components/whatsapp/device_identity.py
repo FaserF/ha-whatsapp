@@ -188,7 +188,8 @@ class RouterPeerBridge:
         data = getattr(hass, "data", None)
         if not isinstance(data, dict):
             return {}
-        return data.setdefault(ROUTER_PEERS_DATA_KEY, {})
+        store = data.setdefault(ROUTER_PEERS_DATA_KEY, {})
+        return store if isinstance(store, dict) else {}
 
     @classmethod
     def publish(
