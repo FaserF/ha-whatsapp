@@ -1,4 +1,4 @@
-# mypy: disable-error-code="attr-defined,unused-ignore,arg-type,return-value,no-redef"
+# mypy: disable-error-code="attr-defined,unused-ignore,arg-type,return-value,no-redef,no-any-return"
 """Smart threshold progress dialog mixin for Home Assistant ConfigFlow & OptionsFlow."""
 
 from __future__ import annotations
@@ -60,9 +60,9 @@ class ProgressFlowMixin:
                     )
                 except TimeoutError:
                     _LOGGER.debug(
-                        "Step %s exceeded fast_timeout (%.2fs); showing progress dialog",
-                        name,
+                        "Fast timeout (%.2fs) elapsed for step %s; showing progress",
                         fast_timeout,
+                        name,
                     )
                 except Exception as exc:  # noqa: BLE001
                     self._progress_task = None

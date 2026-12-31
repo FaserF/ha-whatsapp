@@ -28,7 +28,7 @@ from homeassistant.components.repairs import ConfirmRepairFlow, RepairsFlow
 try:
     from homeassistant.components.repairs import RepairsFlowResult  # type: ignore[attr-defined]
 except ImportError:
-    from homeassistant.data_entry_flow import FlowResult as RepairsFlowResult  # type: ignore[no-redef]
+    from homeassistant.data_entry_flow import FlowResult as RepairsFlowResult  # type: ignore[assignment,no-redef]
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 
