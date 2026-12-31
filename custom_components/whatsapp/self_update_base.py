@@ -175,6 +175,7 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
     """Native Home Assistant UpdateEntity that self-updates a custom integration."""
 
     _attr_has_entity_name = True
+    _attr_should_poll = False
     _attr_supported_features = (
         UpdateEntityFeature.INSTALL
         | UpdateEntityFeature.PROGRESS
@@ -492,12 +493,7 @@ async def async_setup_self_update(
 
 
 __all__ = [
-    "CONF_ENABLE_SELF_UPDATE",
-    "DEFAULT_CHECK_INTERVAL",
-    "RESTART_REQUIRED_TRANSLATIONS",
-    "FaserFIntegrationSelfUpdateEntity",
-    "async_setup_self_update",
-    "derive_owner_repo_from_manifest",
-    "is_managed_by_marketplace",
-    "load_component_manifest",
+    "CONF_ENABLE_SELF_UPDATE", "DEFAULT_CHECK_INTERVAL", "RESTART_REQUIRED_TRANSLATIONS",
+    "FaserFIntegrationSelfUpdateEntity", "async_setup_self_update",
+    "derive_owner_repo_from_manifest", "is_managed_by_marketplace", "load_component_manifest",
 ]
