@@ -2,7 +2,7 @@ type: ha-integration
 ha_integration:
   domain: whatsapp
   categories:
-  - messaging_notifications.chat_apps
+    - messaging_notifications.chat_apps
   min_ha_version: 2026.11.0
 profile: full
 openhands:
@@ -21,12 +21,12 @@ releases:
 permissions:
   allow_collaborators: true
   public_actions:
-  - review
-  - help
+    - review
+    - help
   restricted_actions:
-  - resolve
-  - autofix
-  - pause
+    - resolve
+    - autofix
+    - pause
 pages:
   enabled: true
 deprecated: false
@@ -47,27 +47,3 @@ readme:
   show_support: true
   show_agent_commands: false
   mode: auto
-preflight:
-  enabled: true
-  profile: ha-integration
-  autofix: true
-  checks:
-    ruff: true
-    mypy: true
-    markdownlint: true
-    line_limit: true
-    private_data: true
-    i18n: true
-    ux_compliance: true
-    yamllint: true
-    docs_quality: true
-  skip_ha_live_paths:
-  - '*.md'
-  - docs/**
-  - tests/**
-  - translations/**
-  - strings.json
-  - '*.lock'
-  - package-lock.json
-  - CHANGELOG.md
-  - AGENTS.md

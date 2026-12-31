@@ -1,5 +1,6 @@
 from unittest.mock import AsyncMock, patch
 
+import pytest
 from ha_stubs import _build_ha_stub_modules
 
 _build_ha_stub_modules()
@@ -217,7 +218,7 @@ async def test_zeroconf_abort_already_configured_by_url(hass: HomeAssistant) -> 
         title="WhatsApp (49176123456)",
         data={
             CONF_SESSION_ID: "default",
-            CONF_URL: "http://192.168.1.100:8066",
+            CONF_URL: "http://192.0.2.100:8066",
             CONF_API_KEY: "mock_key",
         },
         unique_id="49176123456",
@@ -236,8 +237,8 @@ async def test_zeroconf_abort_already_configured_by_url(hass: HomeAssistant) -> 
     hass.config_entries.async_update_entry = MagicMock(side_effect=mock_update_entry)
 
     discovery_info = ZeroconfServiceInfo(
-        ip_address="192.168.1.100",
-        ip_addresses=["192.168.1.100"],
+        ip_address="192.0.2.100",
+        ip_addresses=["192.0.2.100"],
         hostname="whatsapp-gw.local.",
         name="WhatsApp Gateway._ha-whatsapp._tcp.local.",
         port=8066,
@@ -257,3 +258,20 @@ async def test_zeroconf_abort_already_configured_by_url(hass: HomeAssistant) -> 
     assert result["reason"] == "already_configured"
     # Verify that system_id was backfilled into the existing entry
     assert entry.data.get("system_id") == "test-addon-sys-id-123"
+
+
+@pytest.mark.asyncio
+async def test_async_read_local_api_token(tmp_path, monkeypatch):
+    """Test async_read_local_api_token reads a token file without blocking."""
+    from custom_components.whatsapp import config_flow_helpers as cfh
+    from custom_components.whatsapp.config_flow_base import (
+        async_read_local_api_token,
+    )
+
+    monkeypatch.setattr(cfh.os.path, "abspath", lambda _p: str(tmp_path))
+    monkeypatch.setattr(cfh.os, "name", "nt")
+    assert await async_read_local_api_token(".api_token") == ""
+
+    token_file = tmp_path / ".api_token"
+    token_file.write_text("  test-token-value\n", encoding="utf-8")
+    assert await async_read_local_api_token(".api_token") == "test-token-value"

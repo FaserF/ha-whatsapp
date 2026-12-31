@@ -363,6 +363,13 @@ def read_local_api_token(token_filename: str = ".api_token") -> str:
         return ""
 
 
+async def async_read_local_api_token(token_filename: str = ".api_token") -> str:
+    """Read local shared API token asynchronously without blocking the event loop."""
+    import asyncio
+
+    return await asyncio.to_thread(read_local_api_token, token_filename)
+
+
 def normalize_hassio_discovery(discovery_info: Any) -> dict[str, Any]:
     """Normalize Hass.io Supervisor discovery info across HA versions."""
     config = getattr(discovery_info, "config", None)
@@ -428,6 +435,7 @@ __all__ = [
     "async_discover_local_service",
     "async_ensure_application_credentials",
     "async_get_lan_gateways",
+    "async_read_local_api_token",
     "build_boolean_selector",
     "build_number_selector",
     "build_panel_deep_link",
