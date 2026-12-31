@@ -280,6 +280,48 @@ async def test_services(hass: HomeAssistant) -> None:
             mimetype=None,
         )
 
+        # 13b. Test send_document with explicit mimetype and mime_type alias
+        await hass.services.async_call(
+            DOMAIN,
+            "send_document",
+            {
+                "target": "12345",
+                "url": "http://audio.mp3",
+                "file_name": "sound.mp3",
+                "mimetype": "audio/mpeg",
+            },
+            blocking=True,
+        )
+        mock_instance.send_document.assert_awaited_with(
+            "12345",
+            "http://audio.mp3",
+            "sound.mp3",
+            None,
+            quoted_message_id=None,
+            expiration=None,
+            mimetype="audio/mpeg",
+        )
+
+        await hass.services.async_call(
+            DOMAIN,
+            "send_document",
+            {
+                "target": "12345",
+                "url": "http://report.pdf",
+                "mime_type": "application/pdf",
+            },
+            blocking=True,
+        )
+        mock_instance.send_document.assert_awaited_with(
+            "12345",
+            "http://report.pdf",
+            None,
+            None,
+            quoted_message_id=None,
+            expiration=None,
+            mimetype="application/pdf",
+        )
+
         # 14. Test send_video
         await hass.services.async_call(
             DOMAIN,
