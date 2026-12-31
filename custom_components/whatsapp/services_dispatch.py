@@ -449,6 +449,8 @@ def make_service_dispatcher(
             )
         elif service == "reset_auto_responder_seen":
             return await client.reset_auto_responder_seen()
+        elif service == "get_group_participants":
+            return await client.get_group_participants(data["group_jid"])
         return None
 
     return _handle_service

@@ -111,10 +111,10 @@ send_poll:
 
         '
       example:
-      - Pizza 🍕
-      - Sushi 🍣
-      - Pasta 🍝
-      - Order something else
+        - Pizza 🍕
+        - Sushi 🍣
+        - Pasta 🍝
+        - Order something else
       required: true
       selector:
         object: null
@@ -791,12 +791,12 @@ send_buttons:
 
         '
       example:
-      - id: arm_alarm
-        displayText: 🔒 Arm Alarm
-      - id: view_camera
-        displayText: 📷 View Camera
-      - id: ignore
-        displayText: ✓ Dismiss
+        - id: arm_alarm
+          displayText: 🔒 Arm Alarm
+        - id: view_camera
+          displayText: 📷 View Camera
+        - id: ignore
+          displayText: ✓ Dismiss
       required: true
       selector:
         object: null
@@ -890,22 +890,22 @@ send_list:
 
         '
       example:
-      - title: Lighting
-        rows:
-        - id: lights_on
-          title: 💡 All Lights On
-          description: Turn on all lights in the house
-        - id: lights_off
-          title: 🌙 All Lights Off
-          description: Turn off all lights
-      - title: Climate
-        rows:
-        - id: heating_boost
-          title: 🔥 Heating Boost
-          description: Boost heating for 1 hour
-        - id: ac_on
-          title: ❄️ AC On
-          description: Turn on air conditioning
+        - title: Lighting
+          rows:
+            - id: lights_on
+              title: 💡 All Lights On
+              description: Turn on all lights in the house
+            - id: lights_off
+              title: 🌙 All Lights Off
+              description: Turn off all lights
+        - title: Climate
+          rows:
+            - id: heating_boost
+              title: 🔥 Heating Boost
+              description: Boost heating for 1 hour
+            - id: ac_on
+              title: ❄️ AC On
+              description: Turn on air conditioning
       required: true
       selector:
         object: null
@@ -1022,16 +1022,16 @@ update_presence:
       selector:
         select:
           options:
-          - label: Online
-            value: available
-          - label: Offline
-            value: unavailable
-          - label: Typing...
-            value: composing
-          - label: Recording Audio...
-            value: recording
-          - label: Clear Indicator
-            value: paused
+            - label: Online
+              value: available
+            - label: Offline
+              value: unavailable
+            - label: Typing...
+              value: composing
+            - label: Recording Audio...
+              value: recording
+            - label: Clear Indicator
+              value: paused
 configure_webhook:
   name: Configure Webhook
   description: 'Configures the webhook URL where the WhatsApp Home Assistant App sends
@@ -2013,9 +2013,9 @@ add_telegram_mapping:
       selector:
         select:
           options:
-          - bidirectional
-          - outbound
-          - inbound
+            - bidirectional
+            - outbound
+            - inbound
     sync_self_messages:
       name: Sync Self Messages
       description: 'Enable mirroring messages manually sent by the bot WhatsApp account
@@ -2116,5 +2116,21 @@ reset_auto_responder_seen:
     account:
       name: Account
       description: The WhatsApp account to target.
+      selector:
+        text: null
+
+get_group_participants:
+  name: Get Group Participants
+  description: Retrieve the complete normalized participant list for a WhatsApp group.
+  fields:
+    account:
+      name: Account
+      description: The WhatsApp account to target.
+      selector:
+        text: null
+    group_jid:
+      name: Group JID
+      description: Group identifier (e.g. 120363000000000000@g.us).
+      required: true
       selector:
         text: null
