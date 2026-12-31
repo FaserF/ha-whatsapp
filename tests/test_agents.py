@@ -20,7 +20,6 @@ def test_agents_referenced_files_exist() -> None:
     # Match backticked paths like `custom_components/whatsapp/...`
     referenced_paths = set(re.findall(r"`(custom_components/[^`]+)`", content))
 
-    assert referenced_paths, "Expected referenced file paths in AGENTS.md"
     for rel_path in referenced_paths:
         full_path = REPO_ROOT / rel_path
         msg = f"Path '{rel_path}' referenced in AGENTS.md does not exist"

@@ -47,3 +47,7 @@ readme:
   show_support: true
   show_agent_commands: false
   mode: auto
+line_limit:
+  exclude:
+    - path: custom_components/whatsapp/services.yaml
+      reason: Home Assistant requires all service definitions in a single services.yaml file.
