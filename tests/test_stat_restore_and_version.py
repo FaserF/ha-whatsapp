@@ -45,9 +45,15 @@ def test_release_tag_is_monotonic_and_matches_manifest() -> None:
     tags_raw = subprocess.check_output(
         ["git", "-C", str(REPO_ROOT), "tag", "--list", "v*"], text=True
     )
-    existing = [t for line in tags_raw.splitlines() if (t := _parse_release_tuple(line)) is not None]
+    existing = [
+        t
+        for line in tags_raw.splitlines()
+        if (t := _parse_release_tuple(line)) is not None
+    ]
     if existing:
-        assert current >= max(existing), f"Tag {ref_name} regresses below {max(existing)}"
+        assert current >= max(existing), (
+            f"Tag {ref_name} regresses below {max(existing)}"
+        )
 
 
 def test_stat_sensor_preserves_lifetime_high_water_during_outage() -> None:

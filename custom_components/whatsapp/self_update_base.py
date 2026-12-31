@@ -201,9 +201,13 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
     ) -> None:
         self.hass = hass
         self._entry = entry
-        self._component_dir = (component_dir or Path(__file__).resolve().parent).resolve()
+        self._component_dir = (
+            component_dir or Path(__file__).resolve().parent
+        ).resolve()
         self._manifest = (
-            manifest if manifest is not None else load_component_manifest(self._component_dir)
+            manifest
+            if manifest is not None
+            else load_component_manifest(self._component_dir)
         )
         self._domain = str(
             self._manifest.get("domain") or getattr(entry, "domain", "integration")
@@ -272,7 +276,10 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
         if async_track_time_interval is not None:
             try:
                 self._unsub_interval = async_track_time_interval(
-                    self.hass, self._async_refresh_callback, DEFAULT_CHECK_INTERVAL, cancel_on_shutdown=True
+                    self.hass,
+                    self._async_refresh_callback,
+                    DEFAULT_CHECK_INTERVAL,
+                    cancel_on_shutdown=True,
                 )
             except TypeError:
                 self._unsub_interval = async_track_time_interval(
@@ -280,7 +287,9 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
                 )
         if getattr(self.hass, "is_running", False):
             if hasattr(self.hass, "async_create_task"):
-                self._refresh_task = self.hass.async_create_task(self._async_refresh_callback())
+                self._refresh_task = self.hass.async_create_task(
+                    self._async_refresh_callback()
+                )
             else:
                 await self.async_update()
         elif hasattr(self.hass, "bus"):
@@ -295,7 +304,12 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
             if callable(cb):
                 cb()
         task, self._refresh_task = self._refresh_task, None
-        if task is not None and hasattr(task, "done") and hasattr(task, "cancel") and not task.done():
+        if (
+            task is not None
+            and hasattr(task, "done")
+            and hasattr(task, "cancel")
+            and not task.done()
+        ):
             task.cancel()
 
     async def _async_refresh_callback(self, _now: Any = None) -> None:
@@ -308,16 +322,24 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
         if not self._owner_repo or async_get_clientsession is None:
             return
         await async_load_marketplace_storage(self.hass)
-        if _should_suppress_self_update(self.hass, self._entry, self._owner_repo, self._domain):
+        if _should_suppress_self_update(
+            self.hass, self._entry, self._owner_repo, self._domain
+        ):
             _remove_stale_self_update_entity(self.hass, self._domain)
             if callable(getattr(self, "async_remove", None)):
                 await self.async_remove()
             return
         await async_fetch_github_release(
-            async_get_clientsession(self.hass), self._owner_repo, self._cache,
-            installed_version=self._installed, channel=self._channel,  # type: ignore[arg-type]
-            ttl_seconds=DEFAULT_TTL_SECONDS, require_asset=True,
-            exact_asset=self._asset_name, hass=self.hass, entry=self._entry,
+            async_get_clientsession(self.hass),
+            self._owner_repo,
+            self._cache,
+            installed_version=self._installed,
+            channel=self._channel,  # type: ignore[arg-type]
+            ttl_seconds=DEFAULT_TTL_SECONDS,
+            require_asset=True,
+            exact_asset=self._asset_name,
+            hass=self.hass,
+            entry=self._entry,
         )
         res = self._cache.last_result
         if res is not None and res.target is not None:
@@ -349,7 +371,9 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
             await self.async_update()
             res = self._cache.last_result
         if not res or not self._owner_repo or async_get_clientsession is None:
-            raise HomeAssistantError(f"No installable update available for {self._domain}")
+            raise HomeAssistantError(
+                f"No installable update available for {self._domain}"
+            )
         if (
             version
             and res.target is not None
@@ -369,20 +393,36 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
         self.async_write_ha_state()
         try:
             opts = getattr(self._entry, "options", None) or {}
-            if (backup or opts.get("auto_backup", True)) and getattr(self.hass, "config", None) is not None:
+            if (backup or opts.get("auto_backup", True)) and getattr(
+                self.hass, "config", None
+            ) is not None:
                 cfg_dir = Path(str(self.hass.config.config_dir))
                 ret_days = int(opts.get("backup_retention_days", 30))
                 bk_args = (cfg_dir, self._domain, self._installed)
                 bk_info = (
-                    await self.hass.async_add_executor_job(lambda: backup_component_dir_sync(*bk_args, retention_days=ret_days))
+                    await self.hass.async_add_executor_job(
+                        lambda: backup_component_dir_sync(
+                            *bk_args, retention_days=ret_days
+                        )
+                    )
                     if hasattr(self.hass, "async_add_executor_job")
-                    else await asyncio.to_thread(backup_component_dir_sync, *bk_args, retention_days=ret_days)
+                    else await asyncio.to_thread(
+                        backup_component_dir_sync, *bk_args, retention_days=ret_days
+                    )
                 )
-                if bk_info and hasattr(self.hass, "bus") and callable(getattr(self.hass.bus, "async_fire", None)):
+                if (
+                    bk_info
+                    and hasattr(self.hass, "bus")
+                    and callable(getattr(self.hass.bus, "async_fire", None))
+                ):
                     self.hass.bus.async_fire("faserf_backup_created", bk_info)
             await async_install_integration_release(
-                self.hass, async_get_clientsession(self.hass),
-                owner_repo=self._owner_repo, domain=self._domain, result=res, on_progress=_on_progress,
+                self.hass,
+                async_get_clientsession(self.hass),
+                owner_repo=self._owner_repo,
+                domain=self._domain,
+                result=res,
+                on_progress=_on_progress,
             )
             _MANIFEST_CACHE.pop(self._component_dir, None)
             if res.target is not None:
@@ -405,8 +445,14 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
 
 
 def _register_self_update_entity(
-    hass: Any, entry: Any, async_add_entities: Any, *,
-    domain: str, owner_repo: str | None, component_dir: Path | None, manifest: dict[str, Any],
+    hass: Any,
+    entry: Any,
+    async_add_entities: Any,
+    *,
+    domain: str,
+    owner_repo: str | None,
+    component_dir: Path | None,
+    manifest: dict[str, Any],
 ) -> bool:
     """Register the fallback self-update entity once if not suppressed by Marketplace."""
     flag_key = f"{domain}_self_update_added"
@@ -415,20 +461,40 @@ def _register_self_update_entity(
     resolved_repo = owner_repo or derive_owner_repo_from_manifest(manifest) or ""
     if _should_suppress_self_update(hass, entry, resolved_repo, domain):
         _remove_stale_self_update_entity(hass, domain)
-        _LOGGER.debug("Skipping self-update entity for %s (%s): suppressed by Marketplace/HACS", domain, resolved_repo)
+        _LOGGER.debug(
+            "Skipping self-update entity for %s (%s): suppressed by Marketplace/HACS",
+            domain,
+            resolved_repo,
+        )
         return False
     hass.data[flag_key] = True
     if hasattr(entry, "async_on_unload"):
+
         def _clear_self_update_flag() -> None:
             hass.data.pop(flag_key, None)
+
         entry.async_on_unload(_clear_self_update_flag)
-    async_add_entities([FaserFIntegrationSelfUpdateEntity(hass, entry, owner_repo=owner_repo, component_dir=component_dir, manifest=manifest)])
+    async_add_entities(
+        [
+            FaserFIntegrationSelfUpdateEntity(
+                hass,
+                entry,
+                owner_repo=owner_repo,
+                component_dir=component_dir,
+                manifest=manifest,
+            )
+        ]
+    )
     return True
 
 
 async def async_setup_self_update(
-    hass: Any, entry: Any, async_add_entities: Any, *,
-    owner_repo: str | None = None, component_dir: Path | None = None,
+    hass: Any,
+    entry: Any,
+    async_add_entities: Any,
+    *,
+    owner_repo: str | None = None,
+    component_dir: Path | None = None,
 ) -> bool:
     """Add the native self-update entity unless HA Marketplace/HACS is installed."""
     manifest = await async_load_component_manifest(hass, component_dir)
@@ -440,27 +506,63 @@ async def async_setup_self_update(
     resolved_repo = owner_repo or derive_owner_repo_from_manifest(manifest) or ""
     if _should_suppress_self_update(hass, entry, resolved_repo, domain):
         _remove_stale_self_update_entity(hass, domain)
-        _LOGGER.debug("Skipping self-update entity for %s (%s): managed by Marketplace/HACS", domain, resolved_repo)
+        _LOGGER.debug(
+            "Skipping self-update entity for %s (%s): managed by Marketplace/HACS",
+            domain,
+            resolved_repo,
+        )
         return False
-    if _has_marketplace_configured(hass) and not _marketplace_storage_known(hass) and not getattr(hass, "is_running", False) and hasattr(hass, "bus"):
+    if (
+        _has_marketplace_configured(hass)
+        and not _marketplace_storage_known(hass)
+        and not getattr(hass, "is_running", False)
+        and hasattr(hass, "bus")
+    ):
         started_fired = False
+
         async def _async_deferred_setup(_event: Any = None) -> None:
             nonlocal started_fired
             started_fired = True
             await async_load_marketplace_storage(hass, force=True)
-            _register_self_update_entity(hass, entry, async_add_entities, domain=domain, owner_repo=owner_repo, component_dir=component_dir, manifest=manifest)
-        unsub = hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _async_deferred_setup)
+            _register_self_update_entity(
+                hass,
+                entry,
+                async_add_entities,
+                domain=domain,
+                owner_repo=owner_repo,
+                component_dir=component_dir,
+                manifest=manifest,
+            )
+
+        unsub = hass.bus.async_listen_once(
+            EVENT_HOMEASSISTANT_STARTED, _async_deferred_setup
+        )
         if hasattr(entry, "async_on_unload") and callable(unsub):
+
             def _safe_unsub_start() -> None:
                 if not started_fired:
                     unsub()
+
             entry.async_on_unload(_safe_unsub_start)
         return False
-    return _register_self_update_entity(hass, entry, async_add_entities, domain=domain, owner_repo=owner_repo, component_dir=component_dir, manifest=manifest)
+    return _register_self_update_entity(
+        hass,
+        entry,
+        async_add_entities,
+        domain=domain,
+        owner_repo=owner_repo,
+        component_dir=component_dir,
+        manifest=manifest,
+    )
 
 
 __all__ = [
-    "CONF_ENABLE_SELF_UPDATE", "DEFAULT_CHECK_INTERVAL", "RESTART_REQUIRED_TRANSLATIONS",
-    "FaserFIntegrationSelfUpdateEntity", "async_setup_self_update",
-    "derive_owner_repo_from_manifest", "is_managed_by_marketplace", "load_component_manifest",
+    "CONF_ENABLE_SELF_UPDATE",
+    "DEFAULT_CHECK_INTERVAL",
+    "RESTART_REQUIRED_TRANSLATIONS",
+    "FaserFIntegrationSelfUpdateEntity",
+    "async_setup_self_update",
+    "derive_owner_repo_from_manifest",
+    "is_managed_by_marketplace",
+    "load_component_manifest",
 ]
