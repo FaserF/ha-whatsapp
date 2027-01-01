@@ -11,7 +11,7 @@
           "host": "URL di base dell'API HTTP dell'add-on WhatsApp, ad esempio http://localhost:8066.",
           "api_key": "Token di autenticazione mostrato nell'interfaccia web dell'add-on WhatsApp (8-128 caratteri)."
         },
-        "description": "Inserisci l'URL dell'add-on WhatsApp.\n\nURL tipici:\n- `http://localhost:8066` (Docker/locale)\n- `http://addon-slug:8066` (add-on di HA)\n\n[Guida all'installazione]({setup_url})"
+        "description": "{start_banner}\n\nInserisci l'URL dell'add-on WhatsApp.\n\nURL tipici:\n- `http://localhost:8066` (Docker/locale)\n- `http://addon-slug:8066` (add-on di HA)\n\n[Guida all'installazione]({setup_url})"
       },
       "scan": {
         "title": "Scansiona il codice QR",
@@ -103,11 +103,11 @@
       },
       "privacy": {
         "title": "Trattamento dei dati e privacy",
-        "description": "**{integration_name}** — Riepilogo di trasparenza:\n\n- **Dati trattati:** {data_scope}\n- **Destinazione:** {destination}\n- **Frequenza di aggiornamento:** {frequency}\n- **Archiviazione locale:** {storage}",
+        "description": "**{integration_name}** — Riepilogo di trasparenza:\n\n- **Dati trattati:** {data_scope}\n- **API esterne / origini dei dati:** {external_apis}\n- **Destinazione:** {destination}\n- **Frequenza di aggiornamento:** {frequency}\n- **Archiviazione locale:** {storage}\n\n{sentinel_status_hint}",
         "data": {
           "privacy_accepted": "Comprendo e accetto questo trattamento dei dati",
-          "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
-          "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+          "sentinel_issues_opt_in": "Facoltativo: invia segnalazioni di errori e diagnostica anonimizzate tramite HA Sentinel",
+          "sentinel_analytics_opt_in": "Facoltativo: invia contatori di utilizzo anonimi tramite HA Sentinel"
         },
         "data_description": {
           "privacy_accepted": "Conferma richiesta di aver letto le modalità di trattamento dei dati di questa integrazione.",
@@ -127,9 +127,9 @@
       "passkey_timeout": "Nessuna approvazione della passkey ricevuta entro 2 minuti. Apri WhatsApp sul telefono, cerca la richiesta di passkey o la notifica, poi fai clic su Invia per riprovare.",
       "unknown": "Errore imprevisto",
       "privacy_required": "Conferma l'informativa sul trattamento dei dati per continuare.",
-      "timeout": "Connection timed out. Please try again.",
-      "invalid_url": "Invalid URL format.",
-      "no_results": "No matching results found. Please adjust your search."
+      "timeout": "Tempo di connessione scaduto. Riprova.",
+      "invalid_url": "Formato dell'URL non valido.",
+      "no_results": "Nessun risultato trovato. Modifica la ricerca."
     },
     "abort": {
       "already_configured": "Il dispositivo è già configurato",
@@ -141,17 +141,17 @@
       "unknown": "Si è verificato un errore imprevisto.",
       "not_loaded": "Non caricato.",
       "passkey_remove_required": "Configurazione sospesa. Rimuovi tutte le passkey da WhatsApp (Impostazioni → Account → Passkey → Rimuovi tutte), poi riavvia la configurazione.",
-      "reauth_successful": "Re-authentication succeeded.",
-      "reconfigure_successful": "Configuration updated successfully.",
-      "single_instance_allowed": "Only a single instance is supported."
+      "reauth_successful": "Riautenticazione completata.",
+      "reconfigure_successful": "Configurazione aggiornata.",
+      "single_instance_allowed": "È supportata una sola istanza."
     },
     "progress": {
       "connecting": "Connessione e convalida della configurazione in corso...",
-      "discovering": "Searching for local services and devices...",
-      "searching": "Searching available entries...",
-      "validating": "Validating credentials and fetching metadata...",
-      "authenticating": "Authenticating with service...",
-      "loading": "Loading options and service capabilities..."
+      "discovering": "Ricerca di servizi e dispositivi locali…",
+      "searching": "Ricerca delle voci disponibili…",
+      "validating": "Verifica delle credenziali e lettura dei dati…",
+      "authenticating": "Autenticazione con il servizio…",
+      "loading": "Caricamento delle opzioni e delle funzioni del servizio…"
     }
   },
   "options": {
@@ -255,6 +255,26 @@
         "message": {
           "name": "Didascalia",
           "description": "Didascalia di testo del documento (facoltativa)."
+        },
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
+        },
+        "mimetype": {
+          "name": "Tipo MIME",
+          "description": "Tipo MIME facoltativo del documento (ad es. 'audio/mpeg', 'application/pdf', 'video/mp4'). Se non indicato, viene ricavato dal nome del file."
+        },
+        "quote": {
+          "name": "ID del messaggio da citare",
+          "description": "ID del messaggio da citare nella risposta. Se sono indicati sia 'quote' sia 'reply_to', ha la precedenza 'quote'."
+        },
+        "reply_to": {
+          "name": "ID del messaggio a cui rispondere",
+          "description": "Vecchio nome di quote. ID del messaggio da citare nella risposta."
+        },
+        "expiration": {
+          "name": "Scadenza (secondi)",
+          "description": "Tempo dopo il quale il messaggio scompare (messaggi effimeri). Deve corrispondere all'impostazione della chat (0=disattivato, 86400=24 h, 604800=7 g, 7776000=90 g). Aiuta a evitare l'avviso di \"versione obsoleta\" nelle chat con messaggi effimeri."
         }
       }
     },
@@ -273,6 +293,26 @@
         "message": {
           "name": "Didascalia",
           "description": "Didascalia di testo del video (facoltativa)."
+        },
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
+        },
+        "quote": {
+          "name": "ID del messaggio da citare",
+          "description": "ID del messaggio da citare nella risposta. Se sono indicati sia 'quote' sia 'reply_to', ha la precedenza 'quote'."
+        },
+        "reply_to": {
+          "name": "ID del messaggio a cui rispondere",
+          "description": "Vecchio nome di quote. ID del messaggio da citare nella risposta."
+        },
+        "expiration": {
+          "name": "Scadenza (secondi)",
+          "description": "Tempo dopo il quale il messaggio scompare (messaggi effimeri). Deve corrispondere all'impostazione della chat (0=disattivato, 86400=24 h, 604800=7 g, 7776000=90 g). Aiuta a evitare l'avviso di \"versione obsoleta\" nelle chat con messaggi effimeri."
+        },
+        "seconds": {
+          "name": "Durata (secondi)",
+          "description": "Durata facoltativa del video in secondi."
         }
       }
     },
@@ -295,6 +335,22 @@
         "account": {
           "name": "Account",
           "description": "L'account WhatsApp da usare (istanza del servizio)."
+        },
+        "quote": {
+          "name": "ID del messaggio da citare",
+          "description": "ID del messaggio da citare nella risposta. Se sono indicati sia 'quote' sia 'reply_to', ha la precedenza 'quote'."
+        },
+        "reply_to": {
+          "name": "ID del messaggio a cui rispondere",
+          "description": "Vecchio nome di quote. ID del messaggio da citare nella risposta."
+        },
+        "expiration": {
+          "name": "Scadenza (secondi)",
+          "description": "Tempo dopo il quale il messaggio scompare (messaggi effimeri). Deve corrispondere all'impostazione della chat (0=disattivato, 86400=24 h, 604800=7 g, 7776000=90 g). Aiuta a evitare l'avviso di \"versione obsoleta\" nelle chat con messaggi effimeri."
+        },
+        "seconds": {
+          "name": "Durata (secondi)",
+          "description": "Durata facoltativa dell'audio in secondi."
         }
       }
     },
@@ -309,6 +365,10 @@
         "message_id": {
           "name": "ID messaggio",
           "description": "L'ID del messaggio da eliminare."
+        },
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
         }
       }
     },
@@ -327,6 +387,10 @@
         "message": {
           "name": "Nuovo testo",
           "description": "Il nuovo testo del messaggio."
+        },
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
         }
       }
     },
@@ -353,6 +417,10 @@
         "sections": {
           "name": "Sezioni (JSON)",
           "description": "Le sezioni e le righe (elenco JSON)."
+        },
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
         }
       }
     },
@@ -371,6 +439,10 @@
         "contact_number": {
           "name": "Numero del contatto",
           "description": "Il numero di telefono del contatto."
+        },
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
         }
       }
     },
@@ -389,6 +461,10 @@
         "token": {
           "name": "Token",
           "description": "Token di sicurezza (facoltativo)."
+        },
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
         }
       }
     },
@@ -407,6 +483,10 @@
         "message_id": {
           "name": "ID messaggio",
           "description": "L'ID del messaggio a cui reagire."
+        },
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
         }
       }
     },
@@ -421,6 +501,10 @@
         "target": {
           "name": "Numero destinatario",
           "description": "La chat per cui aggiornare la presenza."
+        },
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
         }
       }
     },
@@ -443,6 +527,22 @@
         "footer": {
           "name": "Piè di pagina",
           "description": "Testo a piè di pagina (facoltativo)."
+        },
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
+        },
+        "quote": {
+          "name": "ID del messaggio da citare",
+          "description": "ID del messaggio da citare nella risposta. Se sono indicati sia 'quote' sia 'reply_to', ha la precedenza 'quote'."
+        },
+        "reply_to": {
+          "name": "ID del messaggio a cui rispondere",
+          "description": "Vecchio nome di quote. ID del messaggio da citare nella risposta."
+        },
+        "expiration": {
+          "name": "Scadenza (secondi)",
+          "description": "Tempo dopo il quale il messaggio scompare (messaggi effimeri). Deve corrispondere all'impostazione della chat (0=disattivato, 86400=24 h, 604800=7 g, 7776000=90 g). Aiuta a evitare l'avviso di \"versione obsoleta\" nelle chat con messaggi effimeri."
         }
       }
     },
@@ -499,6 +599,974 @@
         "group_jid": {
           "name": "JID del gruppo",
           "description": "Identificatore del gruppo (es. 120363000000000000@g.us)."
+        }
+      }
+    },
+    "send_poll": {
+      "name": "Invia sondaggio",
+      "description": "Invia un sondaggio interattivo a un utente o a un gruppo WhatsApp. I destinatari possono votare le opzioni. Ideale per le decisioni di casa, per scegliere la cena o per raccogliere pareri in famiglia. Nota: i risultati del sondaggio arrivano tramite eventi webhook.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
+        },
+        "target": {
+          "name": "Destinatari",
+          "description": "Numero di telefono del destinatario, ID del gruppo, elenco separato da virgole o elenco YAML di destinatari. Esempi: '49123456789', '49123456789, 49987654321' oppure ['49123456789', '49987654321']."
+        },
+        "question": {
+          "name": "Domanda",
+          "description": "La domanda del sondaggio su cui voteranno i destinatari."
+        },
+        "options": {
+          "name": "Opzioni",
+          "description": "Elenco delle opzioni di voto (WhatsApp richiede da 2 a 12 opzioni diverse). Inseriscile come elenco YAML o array JSON."
+        },
+        "allow_multiple_responses": {
+          "name": "Consenti più risposte",
+          "description": "Se attivo, i destinatari possono scegliere più opzioni. Se disattivato, la scelta è singola."
+        },
+        "quote": {
+          "name": "ID del messaggio da citare",
+          "description": "ID del messaggio da citare nella risposta. Se sono indicati sia 'quote' sia 'reply_to', ha la precedenza 'quote'."
+        },
+        "reply_to": {
+          "name": "ID del messaggio a cui rispondere",
+          "description": "Vecchio nome di quote. ID del messaggio da citare nella risposta."
+        },
+        "expiration": {
+          "name": "Scadenza (secondi)",
+          "description": "Tempo dopo il quale il messaggio scompare (messaggi effimeri). Deve corrispondere all'impostazione della chat (0=disattivato, 86400=24 h, 604800=7 g, 7776000=90 g). Aiuta a evitare l'avviso di \"versione obsoleta\" nelle chat con messaggi effimeri."
+        }
+      }
+    },
+    "send_image": {
+      "name": "Invia immagine",
+      "description": "Invia un'immagine, con didascalia facoltativa, a un utente o a un gruppo WhatsApp. L'immagine deve essere raggiungibile con un URL pubblico (consigliato HTTPS). Ideale per istantanee delle telecamere, grafici o notifiche con immagini. Formati supportati: JPEG, PNG, WebP. Dimensione massima: 16 MB.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
+        },
+        "target": {
+          "name": "Destinatari",
+          "description": "Numero di telefono del destinatario, ID del gruppo, elenco separato da virgole o elenco YAML di destinatari. Esempi: '49123456789', '49123456789, 49987654321' oppure ['49123456789', '49987654321']."
+        },
+        "url": {
+          "name": "URL dell'immagine",
+          "description": "URL HTTPS pubblico del file immagine. Per i file locali usa, ad esempio, l'URL esterno di Home Assistant con il percorso /local/ o l'URL dell'istantanea di una telecamera."
+        },
+        "caption": {
+          "name": "Didascalia",
+          "description": "Testo facoltativo mostrato sotto l'immagine. Supporta la formattazione."
+        },
+        "quote": {
+          "name": "ID del messaggio da citare",
+          "description": "ID del messaggio da citare nella risposta. Se sono indicati sia 'quote' sia 'reply_to', ha la precedenza 'quote'."
+        },
+        "reply_to": {
+          "name": "ID del messaggio a cui rispondere",
+          "description": "Vecchio nome di quote. ID del messaggio da citare nella risposta."
+        },
+        "expiration": {
+          "name": "Scadenza (secondi)",
+          "description": "Tempo dopo il quale il messaggio scompare (messaggi effimeri). Deve corrispondere all'impostazione della chat (0=disattivato, 86400=24 h, 604800=7 g, 7776000=90 g). Aiuta a evitare l'avviso di \"versione obsoleta\" nelle chat con messaggi effimeri."
+        }
+      }
+    },
+    "send_location": {
+      "name": "Invia posizione",
+      "description": "Invia una posizione a un utente o a un gruppo WhatsApp. Il destinatario vede un'anteprima della mappa che può toccare per aprirla nella sua app di mappe. Ideale per condividere indirizzi, punti d'incontro o la posizione di casa per le consegne.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
+        },
+        "target": {
+          "name": "Destinatari",
+          "description": "Numero di telefono del destinatario, ID del gruppo, elenco separato da virgole o elenco YAML di destinatari. Esempi: '49123456789', '49123456789, 49987654321' oppure ['49123456789', '49987654321']."
+        },
+        "latitude": {
+          "name": "Latitudine",
+          "description": "Coordinata di latitudine (gradi decimali). Usa entità device_tracker o zone."
+        },
+        "longitude": {
+          "name": "Longitudine",
+          "description": "Coordinata di longitudine (gradi decimali)."
+        },
+        "name": {
+          "name": "Nome del luogo",
+          "description": "Nome descrittivo del luogo (mostrato come titolo sulla mappa)."
+        },
+        "address": {
+          "name": "Indirizzo",
+          "description": "Indirizzo (mostrato sotto il nome nell'anteprima della mappa)."
+        },
+        "quote": {
+          "name": "ID del messaggio da citare",
+          "description": "ID del messaggio da citare nella risposta. Se sono indicati sia 'quote' sia 'reply_to', ha la precedenza 'quote'."
+        },
+        "reply_to": {
+          "name": "ID del messaggio a cui rispondere",
+          "description": "Vecchio nome di quote. ID del messaggio da citare nella risposta."
+        },
+        "expiration": {
+          "name": "Scadenza (secondi)",
+          "description": "Tempo dopo il quale il messaggio scompare (messaggi effimeri). Deve corrispondere all'impostazione della chat (0=disattivato, 86400=24 h, 604800=7 g, 7776000=90 g). Aiuta a evitare l'avviso di \"versione obsoleta\" nelle chat con messaggi effimeri."
+        }
+      }
+    },
+    "search_groups": {
+      "name": "Cerca gruppi",
+      "description": "Trova gli ID dei gruppi WhatsApp cercandoli per nome.\n⚠️ IMPORTANTE: i risultati compaiono in una NOTIFICA PERSISTENTE di Home Assistant! Dopo aver eseguito l'azione, clicca l'icona della campanella (🔔) nella barra laterale.\nLa notifica mostra una tabella con nome del gruppo, ID e numero di partecipanti. Copia l'ID del gruppo (formato: 120363012345678901@g.us) per usarlo nelle altre azioni.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
+        },
+        "name_filter": {
+          "name": "Filtro per nome",
+          "description": "Parola chiave facoltativa per filtrare i risultati (senza distinzione tra maiuscole e minuscole). Lascia vuoto per elencare TUTTI i tuoi gruppi."
+        }
+      }
+    },
+    "mark_as_read": {
+      "name": "Segna messaggi come letti",
+      "description": "Segna come letti i messaggi di una chat (doppia spunta blu ✓✓). Funziona sia per le chat individuali sia per i gruppi.\n• Con message_id: segna come letto quel messaggio • Senza message_id: segna come letti TUTTI i messaggi non letti della chat",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
+        },
+        "target": {
+          "name": "Numero del destinatario",
+          "description": "Numero di telefono per cui segnare il messaggio come letto."
+        },
+        "message_id": {
+          "name": "ID messaggio (facoltativo)",
+          "description": "ID del messaggio da segnare come letto. Lascia vuoto per segnare TUTTI i messaggi non letti della chat. Formato: 3EB0XXXXXXXXXXXXXXXXXX (dal webhook del messaggio in arrivo)."
+        }
+      }
+    },
+    "mark_as_unread": {
+      "name": "Segna chat come non letta",
+      "description": "Segna una chat come non letta. Funziona sia per le chat individuali sia per i gruppi.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Indica il numero di telefono (ad es. \"49123456789\") o l'ID della voce di configurazione. Se è configurato un solo account, si può omettere."
+        },
+        "target": {
+          "name": "Numero del destinatario",
+          "description": "Numero di telefono o ID del gruppo da segnare come non letto."
+        }
+      }
+    },
+    "get_contacts": {
+      "name": "Leggi contatti",
+      "description": "Recupera i contatti memorizzati dal telefono associato. Restituisce i dati di risposta con i dettagli dei contatti (id/JID, nome in rubrica, notify/pushName, verified_name). Nota: 'notify' è valorizzato quando il contatto invia un messaggio, 'verified_name' vale solo per gli account Business.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Se è configurato un solo account, si può omettere."
+        }
+      }
+    },
+    "check_number": {
+      "name": "Verifica numero",
+      "description": "Controlla se un numero di telefono è registrato su WhatsApp e se è salvato nella rubrica del telefono associato. Restituisce i dati di risposta con 'exists', 'in_contacts', 'name', 'notify' e 'jid'.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "L'account WhatsApp da usare (istanza del servizio). Se è configurato un solo account, si può omettere."
+        },
+        "number": {
+          "name": "Numero di telefono",
+          "description": "Numero di telefono da controllare (con prefisso internazionale)."
+        }
+      }
+    },
+    "create_group": {
+      "name": "Crea gruppo",
+      "description": "Crea un nuovo gruppo WhatsApp con nome e partecipanti iniziali.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "subject": {
+          "name": "Nome",
+          "description": "Nome del gruppo."
+        },
+        "participants": {
+          "name": "Partecipanti",
+          "description": "Elenco dei numeri di telefono da aggiungere al gruppo."
+        }
+      }
+    },
+    "add_group_participant": {
+      "name": "Aggiungi partecipanti al gruppo",
+      "description": "Aggiunge partecipanti a un gruppo WhatsApp esistente.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "ID del gruppo",
+          "description": "JID del gruppo (ad es. 120363... @g.us)."
+        },
+        "participants": {
+          "name": "Partecipanti",
+          "description": "Elenco dei numeri di telefono da aggiungere."
+        }
+      }
+    },
+    "remove_group_participant": {
+      "name": "Rimuovi partecipanti dal gruppo",
+      "description": "Rimuove partecipanti da un gruppo WhatsApp.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "ID del gruppo",
+          "description": "JID del gruppo."
+        },
+        "participants": {
+          "name": "Partecipanti",
+          "description": "Elenco dei numeri di telefono da rimuovere."
+        }
+      }
+    },
+    "promote_group_participant": {
+      "name": "Promuovi partecipanti ad amministratori",
+      "description": "Nomina dei partecipanti amministratori del gruppo.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "ID del gruppo",
+          "description": "JID del gruppo."
+        },
+        "participants": {
+          "name": "Partecipanti",
+          "description": "Elenco dei numeri di telefono da promuovere."
+        }
+      }
+    },
+    "demote_group_participant": {
+      "name": "Revoca amministratori del gruppo",
+      "description": "Riporta gli amministratori del gruppo a semplici partecipanti.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "ID del gruppo",
+          "description": "JID del gruppo."
+        },
+        "participants": {
+          "name": "Partecipanti",
+          "description": "Elenco dei numeri di telefono a cui togliere il ruolo di amministratore."
+        }
+      }
+    },
+    "leave_group": {
+      "name": "Esci dal gruppo",
+      "description": "Esce da un gruppo WhatsApp.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "ID del gruppo",
+          "description": "JID del gruppo da cui uscire."
+        }
+      }
+    },
+    "update_group_subject": {
+      "name": "Cambia nome del gruppo",
+      "description": "Cambia il nome di un gruppo WhatsApp.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "ID del gruppo",
+          "description": "JID del gruppo."
+        },
+        "subject": {
+          "name": "Nome",
+          "description": "Nuovo nome del gruppo."
+        }
+      }
+    },
+    "update_group_description": {
+      "name": "Cambia descrizione del gruppo",
+      "description": "Cambia la descrizione di un gruppo WhatsApp.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "ID del gruppo",
+          "description": "JID del gruppo."
+        },
+        "description": {
+          "name": "Descrizione",
+          "description": "Testo della nuova descrizione del gruppo."
+        }
+      }
+    },
+    "update_group_settings": {
+      "name": "Cambia impostazioni del gruppo",
+      "description": "Configura la modalità annunci e il blocco delle informazioni del gruppo.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "ID del gruppo",
+          "description": "JID del gruppo."
+        },
+        "announce": {
+          "name": "Modalità annunci",
+          "description": "Se attiva, solo gli amministratori possono inviare messaggi."
+        },
+        "locked": {
+          "name": "Informazioni bloccate",
+          "description": "Se attivo, solo gli amministratori possono modificare impostazioni e descrizione del gruppo."
+        }
+      }
+    },
+    "join_group": {
+      "name": "Entra in un gruppo",
+      "description": "Entra in un gruppo tramite link o codice di invito.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "code": {
+          "name": "Codice o link di invito",
+          "description": "Codice di invito del gruppo o URL completo."
+        }
+      }
+    },
+    "star_message": {
+      "name": "Aggiungi a importanti",
+      "description": "Segna un messaggio di una chat come importante.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "JID o numero della chat."
+        },
+        "message_id": {
+          "name": "ID del messaggio",
+          "description": "ID del messaggio da segnare come importante."
+        }
+      }
+    },
+    "unstar_message": {
+      "name": "Togli da importanti",
+      "description": "Toglie un messaggio di una chat dagli importanti.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "JID o numero della chat."
+        },
+        "message_id": {
+          "name": "ID del messaggio",
+          "description": "ID del messaggio da togliere dagli importanti."
+        }
+      }
+    },
+    "pin_message": {
+      "name": "Fissa messaggio",
+      "description": "Fissa un messaggio in una chat.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "JID o numero della chat."
+        },
+        "message_id": {
+          "name": "ID del messaggio",
+          "description": "ID del messaggio da fissare."
+        },
+        "duration": {
+          "name": "Durata (secondi)",
+          "description": "Per quanto tempo fissare il messaggio (predefinito 86400, cioè 24 ore)."
+        }
+      }
+    },
+    "unpin_message": {
+      "name": "Rimuovi messaggio fissato",
+      "description": "Rimuove un messaggio fissato in una chat.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "JID o numero della chat."
+        },
+        "message_id": {
+          "name": "ID del messaggio",
+          "description": "ID del messaggio da non fissare più."
+        }
+      }
+    },
+    "forward_message": {
+      "name": "Inoltra messaggio",
+      "description": "Inoltra un messaggio esistente a un'altra chat.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo di origine",
+          "description": "Chat in cui si trova il messaggio originale."
+        },
+        "message_id": {
+          "name": "ID del messaggio",
+          "description": "ID del messaggio da inoltrare."
+        },
+        "destination": {
+          "name": "Destinazione",
+          "description": "Numero di telefono o ID del gruppo destinatario."
+        }
+      }
+    },
+    "send_status": {
+      "name": "Pubblica stato",
+      "description": "Pubblica uno stato (storia) di testo o con immagine o file multimediale su status@broadcast.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "message": {
+          "name": "Testo del messaggio",
+          "description": "Testo dello stato."
+        },
+        "url": {
+          "name": "URL del file multimediale",
+          "description": "URL dell'immagine o del file multimediale dello stato."
+        },
+        "caption": {
+          "name": "Didascalia",
+          "description": "Didascalia dello stato multimediale."
+        }
+      }
+    },
+    "get_profile_picture": {
+      "name": "Leggi immagine del profilo",
+      "description": "Recupera l'immagine del profilo (URL) di un contatto o di un gruppo.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "Numero o JID del gruppo."
+        }
+      }
+    },
+    "get_contact_info": {
+      "name": "Leggi informazioni contatto",
+      "description": "Recupera il messaggio \"Info\" (stato) di un contatto.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero",
+          "description": "Numero di telefono o JID del contatto."
+        }
+      }
+    },
+    "block_contact": {
+      "name": "Blocca contatto",
+      "description": "Blocca il numero di un contatto.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero",
+          "description": "Numero del contatto da bloccare."
+        }
+      }
+    },
+    "unblock_contact": {
+      "name": "Sblocca contatto",
+      "description": "Sblocca il numero di un contatto.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero",
+          "description": "Numero del contatto da sbloccare."
+        }
+      }
+    },
+    "archive_chat": {
+      "name": "Archivia chat",
+      "description": "Archivia una chat.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "Chat da archiviare."
+        }
+      }
+    },
+    "unarchive_chat": {
+      "name": "Togli chat dall'archivio",
+      "description": "Toglie una chat dall'archivio.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "Chat da togliere dall'archivio."
+        }
+      }
+    },
+    "mute_chat": {
+      "name": "Silenzia chat",
+      "description": "Disattiva le notifiche di una chat.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "Chat da silenziare."
+        },
+        "duration_ms": {
+          "name": "Durata (ms)",
+          "description": "Durata in millisecondi (predefinita 8 ore)."
+        }
+      }
+    },
+    "unmute_chat": {
+      "name": "Riattiva notifiche chat",
+      "description": "Riattiva le notifiche di una chat.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "Chat di cui riattivare le notifiche."
+        }
+      }
+    },
+    "get_channel_info": {
+      "name": "Leggi informazioni canale",
+      "description": "Recupera i dati di un canale WhatsApp (newsletter) tramite JID o codice di invito.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "JID del canale",
+          "description": "JID del canale (ad es. 120363000000000000@newsletter)."
+        },
+        "code": {
+          "name": "Codice di invito",
+          "description": "Link o codice di invito del canale."
+        }
+      }
+    },
+    "follow_channel": {
+      "name": "Segui canale",
+      "description": "Inizia a seguire un canale WhatsApp (newsletter).",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "JID del canale",
+          "description": "JID del canale da seguire."
+        }
+      }
+    },
+    "unfollow_channel": {
+      "name": "Smetti di seguire il canale",
+      "description": "Smette di seguire un canale WhatsApp (newsletter).",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "JID del canale",
+          "description": "JID del canale da non seguire più."
+        }
+      }
+    },
+    "mute_channel": {
+      "name": "Silenzia canale",
+      "description": "Disattiva le notifiche di un canale WhatsApp.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "JID del canale",
+          "description": "JID del canale da silenziare."
+        }
+      }
+    },
+    "unmute_channel": {
+      "name": "Riattiva notifiche canale",
+      "description": "Riattiva le notifiche di un canale WhatsApp.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "JID del canale",
+          "description": "JID del canale di cui riattivare le notifiche."
+        }
+      }
+    },
+    "add_chat_label": {
+      "name": "Aggiungi etichetta alla chat",
+      "description": "Aggiunge un'etichetta di WhatsApp Business a una chat.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "Chat da etichettare."
+        },
+        "label_id": {
+          "name": "ID dell'etichetta",
+          "description": "ID dell'etichetta da aggiungere."
+        }
+      }
+    },
+    "remove_chat_label": {
+      "name": "Rimuovi etichetta dalla chat",
+      "description": "Rimuove un'etichetta di WhatsApp Business da una chat.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "Chat da cui rimuovere l'etichetta."
+        },
+        "label_id": {
+          "name": "ID dell'etichetta",
+          "description": "ID dell'etichetta da rimuovere."
+        }
+      }
+    },
+    "clear_chat": {
+      "name": "Svuota chat",
+      "description": "Cancella tutti i messaggi di una chat, che però resta nell'elenco.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare (facoltativo se hai un solo account)."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "Chat da svuotare (ad es. 491701234567, +49 170 1234567 o 120363012345678901@g.us)."
+        }
+      }
+    },
+    "delete_chat": {
+      "name": "Elimina chat",
+      "description": "Elimina completamente una chat da WhatsApp.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare (facoltativo se hai un solo account)."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "Chat da eliminare (ad es. 491701234567, +49 170 1234567 o 120363012345678901@g.us)."
+        }
+      }
+    },
+    "get_chat_messages": {
+      "name": "Leggi messaggi della chat",
+      "description": "Recupera i messaggi recenti memorizzati di una chat.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "Numero o ID del gruppo",
+          "description": "Chat di cui leggere i messaggi."
+        },
+        "limit": {
+          "name": "Numero massimo di messaggi",
+          "description": "Numero massimo di messaggi da restituire (predefinito 50)."
+        }
+      }
+    },
+    "enable_moderation": {
+      "name": "Attiva moderazione del gruppo",
+      "description": "Attiva la moderazione per un gruppo WhatsApp.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "JID del gruppo",
+          "description": "JID del gruppo (ad es. 1203630123456789@g.us)."
+        }
+      }
+    },
+    "disable_moderation": {
+      "name": "Disattiva moderazione del gruppo",
+      "description": "Disattiva la moderazione per un gruppo WhatsApp.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "JID del gruppo",
+          "description": "JID del gruppo (ad es. 1203630123456789@g.us)."
+        }
+      }
+    },
+    "warn_user": {
+      "name": "Ammonisci utente",
+      "description": "Ammonisce un membro del gruppo e applica la sanzione quando raggiunge il numero massimo di ammonizioni.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "JID del gruppo",
+          "description": "JID del gruppo in cui è avvenuta la violazione."
+        },
+        "user_id": {
+          "name": "Numero o ID dell'utente",
+          "description": "Numero di telefono o ID dell'utente."
+        },
+        "reason": {
+          "name": "Motivo",
+          "description": "Motivo dell'ammonizione."
+        }
+      }
+    },
+    "clear_warnings": {
+      "name": "Azzera ammonizioni",
+      "description": "Cancella tutte le ammonizioni attive di un membro del gruppo.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "JID del gruppo",
+          "description": "JID del gruppo."
+        },
+        "user_id": {
+          "name": "Numero o ID dell'utente",
+          "description": "Numero di telefono o ID dell'utente."
+        }
+      }
+    },
+    "import_moderation_config": {
+      "name": "Importa configurazione di moderazione",
+      "description": "Importa la configurazione di moderazione di un gruppo in formato JSON.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da usare."
+        },
+        "target": {
+          "name": "JID del gruppo",
+          "description": "JID del gruppo."
+        },
+        "config": {
+          "name": "Dati di configurazione",
+          "description": "Dizionario con la configurazione di moderazione del gruppo."
+        }
+      }
+    },
+    "configure_telegram_bot": {
+      "name": "Configura bot Telegram",
+      "description": "Configura o aggiorna il token e lo stato del bot Telegram per il bridge integrato.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Istanza dell'account WhatsApp da configurare."
+        },
+        "bot_token": {
+          "name": "Token del bot",
+          "description": "Token del bot Telegram fornito da @BotFather."
+        },
+        "enabled": {
+          "name": "Attivo",
+          "description": "Attiva o disattiva del tutto il bridge Telegram."
+        }
+      }
+    },
+    "add_telegram_mapping": {
+      "name": "Aggiungi collegamento Telegram",
+      "description": "Crea o aggiorna il collegamento tra una chat WhatsApp e una chat Telegram.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Istanza dell'account WhatsApp da configurare."
+        },
+        "bot_id": {
+          "name": "ID del bot Telegram",
+          "description": "ID del bot Telegram configurato da usare per questo collegamento."
+        },
+        "mapping_name": {
+          "name": "Nome del collegamento",
+          "description": "Nome descrittivo del collegamento (generato automaticamente se omesso)."
+        },
+        "wa_jid": {
+          "name": "JID di destinazione WhatsApp",
+          "description": "ID del gruppo WhatsApp o JID del numero di telefono (ad es. 1203630123456789@g.us)."
+        },
+        "tg_chat_id": {
+          "name": "ID della chat Telegram",
+          "description": "ID del gruppo, supergruppo o canale Telegram (ad es. -1001234567890)."
+        },
+        "sync_mode": {
+          "name": "Direzione di sincronizzazione",
+          "description": "Direzione della sincronizzazione: 'bidirectional', 'outbound' o 'inbound'."
+        },
+        "sync_self_messages": {
+          "name": "Sincronizza i propri messaggi",
+          "description": "Replica anche i messaggi inviati a mano dall'account WhatsApp del bot (predefinito: false)."
+        },
+        "tg_thread_id": {
+          "name": "ID dell'argomento Telegram",
+          "description": "ID facoltativo dell'argomento (topic) nei supergruppi Telegram con forum."
+        },
+        "convert_formatting": {
+          "name": "Converti la formattazione",
+          "description": "Converte la formattazione di WhatsApp in HTML di Telegram."
+        },
+        "anonymize_phone_numbers": {
+          "name": "Nascondi i numeri di telefono",
+          "description": "Maschera le cifre centrali dei numeri di telefono nelle intestazioni."
+        },
+        "ignore_command_prefixes": {
+          "name": "Prefissi di comando da ignorare",
+          "description": "Elenco di prefissi da ignorare, separati da virgole (ad es. !, /)."
+        },
+        "is_direct_chat_mirror": {
+          "name": "Replica diretta 1:1",
+          "description": "Inoltra i messaggi senza intestazioni, per i gruppi WhatsApp dedicati a un solo contatto."
+        }
+      }
+    },
+    "remove_telegram_mapping": {
+      "name": "Rimuovi collegamento Telegram",
+      "description": "Elimina un collegamento con una chat Telegram tramite il suo ID.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Istanza dell'account WhatsApp da configurare."
+        },
+        "mapping_id": {
+          "name": "ID del collegamento",
+          "description": "ID del collegamento da eliminare."
+        }
+      }
+    },
+    "set_auto_responder": {
+      "name": "Configura risposta automatica",
+      "description": "Configura la risposta automatica di WhatsApp (assenza o ferie).",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp da configurare (ad es. numero di telefono o ID della voce di configurazione)."
+        },
+        "enabled": {
+          "name": "Attivo",
+          "description": "Attiva o disattiva la risposta automatica."
+        },
+        "start_time": {
+          "name": "Inizio",
+          "description": "Data e ora di inizio facoltative (ISO 8601, ad es. 2026-08-20T08:00). Lascia vuoto per iniziare subito."
+        },
+        "end_time": {
+          "name": "Fine",
+          "description": "Data e ora di fine facoltative (ISO 8601, ad es. 2026-08-30T18:00). Lascia vuoto per una durata indefinita."
+        },
+        "direct_only": {
+          "name": "Solo chat private",
+          "description": "Se true (predefinito) risponde solo nelle chat private 1:1, se false risponde anche nei gruppi."
+        },
+        "once_per_contact": {
+          "name": "Una volta per contatto",
+          "description": "Se true (predefinito) invia al massimo una risposta automatica a persona nel periodo, se false risponde a ogni messaggio in arrivo."
+        },
+        "message_template": {
+          "name": "Testo del messaggio",
+          "description": "Testo della risposta automatica. Segnaposto disponibili, da scrivere tra parentesi graffe: sender_name, start_time, end_time, end_time_text, once_notice."
+        }
+      }
+    },
+    "reset_auto_responder_seen": {
+      "name": "Azzera contatti già avvisati",
+      "description": "Svuota l'elenco dei contatti che hanno già ricevuto la risposta automatica, così potranno riceverla di nuovo.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "Account WhatsApp di destinazione."
         }
       }
     }
@@ -587,12 +1655,12 @@
       "description": "Dopo la scansione del QR, WhatsApp richiede una **verifica con passkey**. È una [limitazione nota]({baileys_issue_url}) della libreria Baileys. L'associazione non può essere completata finché il problema non viene risolto.\n\n**Soluzione:** apri WhatsApp sul telefono → **Impostazioni → Account → Passkey → Rimuovi tutte le passkey**. Poi riavvia la sessione dalla dashboard dell'add-on o ripeti la configurazione dell'integrazione."
     },
     "restart_required": {
-      "title": "Restart required to finish updating {domain}",
+      "title": "Riavvio necessario per completare l'aggiornamento di {domain}",
       "fix_flow": {
         "step": {
           "confirm": {
-            "title": "Restart Home Assistant",
-            "description": "{domain} was updated to {version}. Confirm to restart Home Assistant now and load the new version."
+            "title": "Riavvia Home Assistant",
+            "description": "{domain} è stato aggiornato alla versione {version}. Conferma per riavviare ora Home Assistant e caricare la nuova versione."
           }
         }
       }
