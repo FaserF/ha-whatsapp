@@ -223,7 +223,8 @@ class ConfigFlow(
                     }
                 ),
                 description_placeholders={
-                    "setup_url": "https://faserf.github.io/ha-whatsapp/"
+                    "setup_url": "https://faserf.github.io/ha-whatsapp/",
+                    "addon_url": "https://faserf.github.io/hassio-addons/store/whatsapp/",
                 },
                 errors=errors,
             )

@@ -138,6 +138,9 @@ class WhatsAppDiscoveryReauthMixin(_ReauthMixinBase):
                 errors["base"] = "cannot_connect"
                 return self.async_show_form(
                     step_id="reconfigure",
+                    description_placeholders={
+                        "addon_url": "https://faserf.github.io/hassio-addons/store/whatsapp/",
+                    },
                     data_schema=vol.Schema(
                         {
                             vol.Required("host", default=user_input.get("host")): str,
