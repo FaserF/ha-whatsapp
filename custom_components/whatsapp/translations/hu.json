@@ -1,0 +1,605 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "WhatsApp integráció csatlakoztatása",
+        "data": {
+          "host": "Az alkalmazás URL-je",
+          "api_key": "API-token (az alkalmazás felületéről)"
+        },
+        "data_description": {
+          "host": "A WhatsApp alkalmazás HTTP API-jának alapcíme, például http://localhost:8066.",
+          "api_key": "A WhatsApp alkalmazás webes felületén látható hitelesítési token (8–128 karakter)."
+        },
+        "description": "{start_banner}\n\nAdd meg a WhatsApp alkalmazás URL-jét.\n\nSzokásos címek:\n- `http://localhost:8066` (Docker/helyi)\n- `http://addon-slug:8066` (HA-alkalmazás)\n\n[Beállítási útmutató]({setup_url})"
+      },
+      "scan": {
+        "title": "QR-kód beolvasása",
+        "data": {
+          "request_new_qr": "Új QR-kód kérése",
+          "use_phone_pairing": "Párosítás inkább telefonszámmal"
+        },
+        "data_description": {
+          "request_new_qr": "Új QR-kódot készít, ha a megjelenített kód lejárt.",
+          "use_phone_pairing": "Átvált a WhatsApp-fiók telefonszámos párosítókóddal való összekapcsolására."
+        },
+        "description": "Olvasd be az alábbi QR-kódot a telefonod WhatsApp alkalmazásával (Társított eszközök).\n\n![QR-kód]({qr_image})\n\n**A sikeres beolvasás után kattints a Küldés gombra.**"
+      },
+      "phone_pairing": {
+        "title": "Párosítás telefonszámmal",
+        "data": {
+          "phone_number": "Telefonszám (országhívóval, pl. 3630...)"
+        },
+        "data_description": {
+          "phone_number": "A teljes nemzetközi telefonszám „+” és szóközök nélkül, a párosítókód létrehozásához."
+        },
+        "description": "Add meg a telefonszámodat a párosítókód kéréséhez."
+      },
+      "show_pairing_code": {
+        "title": "Párosítókód",
+        "description": "Írd be ezt a párosítókódot a telefonod WhatsApp alkalmazásába: **{pairing_code}**\n\n**A kód sikeres beírása után kattints a Küldés gombra.**"
+      },
+      "hassio_confirm": {
+        "title": "Hivatalos alkalmazás telepítése",
+        "data": {
+          "version": "Az alkalmazás változata"
+        },
+        "data_description": {
+          "version": "Válassz a stabil (Stable) és a fejlesztői (Edge) kiadási csatorna közül."
+        },
+        "description": "Telepíted a hivatalos WhatsApp alkalmazást? Home Assistant OS alatt ez az integráció ajánlott használati módja."
+      },
+      "discovery_confirm": {
+        "title": "Felfedezett eszköz megerősítése",
+        "description": "Beállítod a(z) `{host}` címen talált **WhatsApp Home Assistant alkalmazást (korábban bővítmény)**?"
+      },
+      "account_warning": {
+        "title": "Fontos biztonsági figyelmeztetés",
+        "description": "⚠️ **Előzd meg a WhatsApp-fiók letiltását**\n\nA WhatsApp-fiókod teljesen újnak vagy inaktívnak tűnik (nem található friss csevegés vagy üzenet).\n\n**FONTOS:** A Meta nagyon szigorú az új fiókokkal és társításokkal. Ha egy új fiókot azonnal automatikus üzenetekre használsz, azt nagy valószínűséggel felfüggesztik vagy letiltják.\n\n**Javaslat:** Néhány napig ne használd ezt a fiókot az integrációban. Előbb írj néhány szokásos közvetlen vagy csoportos üzenetet a telefonod WhatsApp alkalmazásából, hogy a fiók jó hírnevet szerezzen.\n\nTovábbi részletek: [GitHub Issue #59]({issue_url}) és [hibaelhárítási dokumentáció]({docs_url})."
+      },
+      "account_warning_fallback": {
+        "title": "Biztonsági emlékeztető",
+        "description": "⚠️ **Előzd meg a WhatsApp-fiók letiltását**\n\nAz integráció nem tudta ellenőrizni a WhatsApp-fiókod korát vagy üzenetelőzményeit (a csevegéslista még nem áll készen, vagy régi az alkalmazás verziója).\n\n**MEGJEGYZÉS:** Ha ez egy teljesen új WhatsApp-fiók, a felfüggesztés elkerülése érdekében néhány napig ne használd az integrációban. Előbb küldj néhány szokásos csoportos vagy közvetlen üzenetet a telefonodról, hogy a fiók jó hírnevet szerezzen. Ha régóta használt fiókról van szó, ezt a figyelmeztetést nyugodtan figyelmen kívül hagyhatod.\n\nTovábbi részletek: [GitHub Issue #59]({issue_url}) és [hibaelhárítási dokumentáció]({docs_url})."
+      },
+      "passkey_warning": {
+        "title": "WhatsApp-azonosítókulcs szükséges",
+        "data": {
+          "continue_with_passkey": "2. lehetőség kipróbálása: azonosítókulcs jóváhagyása a telefonon (kísérleti)"
+        },
+        "data_description": {
+          "continue_with_passkey": "Az azonosítókulcsok eltávolítása helyett a kísérleti, telefonos jóváhagyással próbálkozik."
+        },
+        "description": "## 🔑 A WhatsApp azonosítókulcsot kér\n\nA WhatsApp a QR-kód beolvasása után **azonosítókulcsos (passkey) ellenőrzést** kér. Ez az alkalmazás alapját adó Baileys könyvtár [ismert korlátja]({baileys_issue_url}): az azonosítókulcsos kézfogás még nincs teljesen megvalósítva.\n\n---\n\n### ✅ 1. lehetőség – ajánlott megoldás\n\n1. Nyisd meg a **WhatsAppot** a telefonodon\n2. Lépj a **Beállítások → Fiók → Azonosítókulcsok** menübe\n3. **Távolítsd el az összes azonosítókulcsot**\n4. Kattints a **Küldés** gombra (az alábbi jelölőnégyzet bejelölése nélkül) – végigvezetünk a következő lépéseken\n\n---\n\n### 🧪 2. lehetőség – azonosítókulcs jóváhagyása a telefonon (kísérleti)\n\nEgy közösségi fork ([Qiua/Baileys]({qiua_fork_url}) / [PR #2676]({baileys_pr_url})) dolgozik az azonosítókulcsok natív támogatásán. Ha ezt az utat próbálod, jelöld be az alábbi négyzetet – végigvezetünk a kérés telefonos jóváhagyásán.\n\n> ⚠️ Ez **még nem stabil**. A kapcsolat időtúllépéssel vagy hibaüzenet nélkül is megszakadhat."
+      },
+      "passkey_waiting": {
+        "title": "Várakozás az azonosítókulcs jóváhagyására",
+        "description": "## 🔑 Hagyd jóvá az azonosítókulcsot a telefonodon\n\nA WhatsApp azonosítókulcs-kérést küldött a telefonodra. Végezd el a következő lépéseket:\n\n1. Nyisd meg a **WhatsAppot** a telefonodon\n2. Keresd meg az **azonosítókulcs-kérést** vagy az értesítést\n3. Koppints a **jóváhagyásra**, vagy használd a biometrikus azonosítást, illetve a PIN-kódot\n4. Várj – amint a kapcsolat létrejött, ez a képernyő automatikusan továbblép\n\n> Az integráció folyamatosan ellenőrzi a kapcsolat eredményét. Ez akár **2 percig** is tarthat.\n> Ha nem történik semmi, kattints a **Küldés** gombra a jelenlegi állapot ellenőrzéséhez."
+      },
+      "already_connected": {
+        "title": "Meglévő munkamenet található",
+        "data": {
+          "action": "Hogyan szeretnéd folytatni?"
+        },
+        "data_description": {
+          "action": "Válaszd ki, hogy az aktív WhatsApp-munkamenetet használod tovább, vagy kijelentkezel, és új telefont párosítasz."
+        },
+        "description": "Aktív WhatsApp-munkamenet található ehhez a számhoz: **{phone_number}**.\n\nHasználhatod ezt a munkamenetet, vagy kijelentkezhetsz, és másik telefont párosíthatsz."
+      },
+      "reauth_confirm": {
+        "title": "WhatsApp újrahitelesítése",
+        "description": "A WhatsApp-munkamenet megszakadt vagy lejárt. A kapcsolat helyreállításához kattints a Küldés gombra, majd olvasd be újra a QR-kódot, vagy írj be egy párosítókódot."
+      },
+      "reconfigure": {
+        "title": "WhatsApp újrakonfigurálása",
+        "data": {
+          "host": "Az alkalmazás URL-je",
+          "api_key": "API-token (az alkalmazás felületéről)"
+        },
+        "data_description": {
+          "host": "A WhatsApp alkalmazás HTTP API-jának új alapcíme.",
+          "api_key": "A WhatsApp alkalmazás webes felületén látható új hitelesítési token."
+        },
+        "description": "Módosítsd a WhatsApp alkalmazás URL-jét vagy API-kulcsát, és kapcsold össze újra a munkamenetet."
+      },
+      "privacy": {
+        "title": "Adatkezelés és adatvédelem",
+        "description": "**{integration_name}** – átláthatósági összefoglaló:\n\n- **Kezelt adatok:** {data_scope}\n- **Külső API-k / adatforrások:** {external_apis}\n- **Célhely:** {destination}\n- **Frissítés gyakorisága:** {frequency}\n- **Helyi tárolás:** {storage}\n\n{sentinel_status_hint}",
+        "data": {
+          "privacy_accepted": "Megértettem és elfogadom ezt az adatkezelést",
+          "sentinel_issues_opt_in": "Nem kötelező: kitakart hiba- és diagnosztikai jelentések megosztása a HA Sentinelen keresztül",
+          "sentinel_analytics_opt_in": "Nem kötelező: névtelen használati számlálók megosztása a HA Sentinelen keresztül"
+        },
+        "data_description": {
+          "privacy_accepted": "Kötelező megerősíteni, hogy átnézted, hogyan kezeli az integráció az adatokat.",
+          "sentinel_issues_opt_in": "Engedélyezi, hogy a HA Sentinel kitakart hibajelentéseket küldjön a hibák javításához (nem kötelező).",
+          "sentinel_analytics_opt_in": "Engedélyezi, hogy a HA Sentinel névtelen, összesített használati számlálókat küldjön (nem kötelező)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nem sikerült csatlakozni a WhatsApp alkalmazáshoz. Ellenőrizd, hogy a [WhatsApp alkalmazás]({addon_url}) telepítve van-e és fut-e.",
+      "invalid_auth": "Érvénytelen hitelesítés",
+      "invalid_api_key_format": "Az API-token 8–128 karakterből állhat (a-z, A-Z, 0-9, _, -).",
+      "connection_error": "Nincs kapcsolat a WhatsApphoz. Előbb olvasd be a QR-kódot.",
+      "addon_install_error": "Nem sikerült telepíteni a WhatsApp alkalmazást. Nézd meg a Supervisor naplóját.",
+      "rate_limit": "Túl sok kérés. Várj 15 percet, majd próbáld újra.",
+      "qr_timeout": "A QR-kód létrehozása túllépte az időkorlátot vagy nem sikerült. Nézd meg az alkalmazás naplóját, ellenőrizd, hogy elérhető-e, majd kattints a Küldés gombra az újrapróbálkozáshoz.",
+      "passkey_timeout": "2 percen belül nem érkezett jóváhagyás az azonosítókulcsra. Nyisd meg a WhatsAppot a telefonodon, keresd meg az azonosítókulcs-kérést vagy az értesítést, majd kattints a Küldés gombra az újrapróbálkozáshoz.",
+      "unknown": "Váratlan hiba",
+      "privacy_required": "A folytatáshoz erősítsd meg az adatkezelési tájékoztatót.",
+      "timeout": "A kapcsolat túllépte az időkorlátot. Próbáld újra.",
+      "invalid_url": "Érvénytelen URL-formátum.",
+      "no_results": "Nincs találat. Módosítsd a keresést."
+    },
+    "abort": {
+      "already_configured": "Az eszköz már konfigurálva van",
+      "already_in_progress": "Az eszköz konfigurálása már folyamatban van",
+      "unique_id_conflict": "Ez a WhatsApp-szám már konfigurálva van. Előbb távolítsd el a meglévő bejegyzést.",
+      "connection_error": "Nem lehet csatlakozni a WhatsApp alkalmazáshoz. Ellenőrizd az URL-t, és hogy fut-e az alkalmazás.",
+      "missing_dependency": "Hiányzik egy szükséges függőség. Ellenőrizd az alkalmazás telepítését.",
+      "invalid_auth": "Érvénytelen API-kulcs. Ellenőrizd a tokent az alkalmazás felületén.",
+      "unknown": "Váratlan hiba történt.",
+      "not_loaded": "Nincs betöltve.",
+      "passkey_remove_required": "A beállítás szünetel. Távolítsd el az összes azonosítókulcsot a WhatsAppból (Beállítások → Fiók → Azonosítókulcsok → összes eltávolítása), majd kezdd újra a beállítást.",
+      "reauth_successful": "Az újrahitelesítés sikerült.",
+      "reconfigure_successful": "A konfiguráció frissítése sikerült.",
+      "single_instance_allowed": "Csak egy példány támogatott."
+    },
+    "progress": {
+      "connecting": "Csatlakozás és a konfiguráció ellenőrzése...",
+      "discovering": "Helyi szolgáltatások és eszközök keresése...",
+      "searching": "Elérhető bejegyzések keresése...",
+      "validating": "Hitelesítő adatok ellenőrzése és metaadatok lekérése...",
+      "authenticating": "Hitelesítés a szolgáltatásnál...",
+      "loading": "Beállítások és képességek betöltése..."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "WhatsApp beállításai",
+        "data": {
+          "debug_payloads": "Hibakeresési adatok (bejövő események naplózása)",
+          "polling_interval": "Lekérdezési gyakoriság (másodperc)",
+          "mask_sensitive_data": "Érzékeny adatok kitakarása a naplókban",
+          "mark_as_read": "Üzenetek megjelölése olvasottként (kék pipák küldése)",
+          "api_key": "API-kulcs",
+          "retry_attempts": "Újrapróbálkozások száma (hiba esetén)",
+          "whitelist": "Engedélyezett felhasználók/csoportok (telefonszámok vagy csoportazonosítók vesszővel elválasztva; üresen hagyva nincs korlátozás)",
+          "self_messages": "Saját üzenetek feldolgozása (régi megoldás; a message_sent esemény ajánlott)",
+          "buttons_as_polls": "Gombok helyettesítése szavazással (a send_buttons natív szavazás lesz, a szavazat gombeseményt vált ki)",
+          "reset_session": "Munkamenet alaphelyzetbe állítása (kijelentkezés és adatok törlése)",
+          "recipient_aliases": "Címzettek álnevei (YAML-szótár: név és hozzá tartozó szám/JID)"
+        },
+        "data_description": {
+          "debug_payloads": "Hibaelhárításhoz hibakeresési szinten naplózza a nyers bejövő eseményeket.",
+          "polling_interval": "Az alkalmazás állapotának és az események felügyeletének ellenőrzései között eltelő másodpercek.",
+          "mask_sensitive_data": "Kitakarja a telefonszámokat és az üzenetek tartalmát az integráció naplójában.",
+          "mark_as_read": "Automatikusan olvasási visszaigazolást (kék pipát) küld a bejövő üzenetekre.",
+          "api_key": "A WhatsApp alkalmazással való kommunikációhoz használt hitelesítési token.",
+          "retry_attempts": "Átmeneti küldési hiba utáni további próbálkozások száma.",
+          "whitelist": "Azok a telefonszámok vagy csoport-JID-k vesszővel elválasztva, amelyekkel üzenetet lehet váltani; üresen hagyva mindenkivel.",
+          "self_messages": "Régi megoldás, amely a saját fiókból küldött üzeneteket bejövő eseményként dolgozza fel.",
+          "buttons_as_polls": "A gombos kérdéseket natív WhatsApp-szavazásként küldi el, és a szavazatra gombeseményt vált ki.",
+          "reset_session": "Kijelentkezik a WhatsAppból, és törli az alkalmazásban tárolt munkamenet hitelesítő adatait.",
+          "recipient_aliases": "Nem kötelező YAML-leképezés: könnyen megjegyezhető nevekhez telefonszámokat vagy JID-ket rendel."
+        },
+        "description": "⚠️ FIGYELEM: a „Munkamenet alaphelyzetbe állítása” kijelentkeztet, és törli az alkalmazásban tárolt munkamenetadatokat.",
+        "sections": {
+          "github_api": {
+            "name": "GitHub API (nem kötelező)",
+            "description": "Nem kötelező GitHub API-token a magasabb lekérdezési korláthoz (5000 kérés/óra). Ha a HA Sentinel telepítve van, és csatlakozik a GitHubhoz, automatikusan azt használja.",
+            "data": {
+              "github_token": "Személyes GitHub-hozzáférési token (nem kötelező felülbírálás)"
+            },
+            "data_description": {
+              "github_token": "Nem kötelező, finomhangolt jogosultságú GitHub-token, amely növeli a frissítések ellenőrzésének lekérdezési korlátját."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "reset_failed": "Nem sikerült alaphelyzetbe állítani a munkamenetet. Nézd meg a naplókat.",
+      "invalid_auth": "Érvénytelen hitelesítés",
+      "invalid_api_key_format": "Az API-token 8–128 karakterből állhat (a-z, A-Z, 0-9, _, -)."
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Üzenet küldése",
+      "description": "Szöveges üzenetet küld egy WhatsApp-számra.",
+      "fields": {
+        "message": {
+          "name": "Üzenet",
+          "description": "Az elküldendő szöveg."
+        },
+        "target": {
+          "name": "Címzett száma",
+          "description": "A címzett telefonszáma vagy csoportazonosítója."
+        },
+        "account": {
+          "name": "Fiók",
+          "description": "A használandó WhatsApp-fiók (szolgáltatáspéldány)."
+        },
+        "quote": {
+          "name": "Idézett üzenet azonosítója",
+          "description": "Annak az üzenetnek az azonosítója, amelyet idézel, vagy amelyre válaszolsz."
+        },
+        "reply_to": {
+          "name": "Megválaszolt üzenet azonosítója",
+          "description": "A quote régi neve. Annak az üzenetnek az azonosítója, amelyet idézel, vagy amelyre válaszolsz."
+        },
+        "expiration": {
+          "name": "Lejárat (másodperc)",
+          "description": "Ennyi idő után tűnik el az üzenet."
+        }
+      }
+    },
+    "send_document": {
+      "name": "Dokumentum küldése",
+      "description": "Dokumentumot (PDF, Zip, Doc stb.) küld egy WhatsApp-számra.",
+      "fields": {
+        "target": {
+          "name": "Címzett száma",
+          "description": "A címzett telefonszáma vagy csoportazonosítója."
+        },
+        "url": {
+          "name": "URL",
+          "description": "Az elküldendő dokumentum URL-je."
+        },
+        "file_name": {
+          "name": "Fájlnév",
+          "description": "A fájlnevet felülíró név, nem kötelező."
+        },
+        "message": {
+          "name": "Felirat",
+          "description": "A dokumentum szöveges felirata, nem kötelező."
+        }
+      }
+    },
+    "send_video": {
+      "name": "Videó küldése",
+      "description": "Videófájlt küld egy WhatsApp-számra.",
+      "fields": {
+        "target": {
+          "name": "Címzett száma",
+          "description": "A címzett telefonszáma vagy csoportazonosítója."
+        },
+        "url": {
+          "name": "URL",
+          "description": "Az elküldendő videó URL-je."
+        },
+        "message": {
+          "name": "Felirat",
+          "description": "A videó szöveges felirata, nem kötelező."
+        }
+      }
+    },
+    "send_audio": {
+      "name": "Hang küldése",
+      "description": "Hangfájlt vagy hangüzenetet küld.",
+      "fields": {
+        "target": {
+          "name": "Címzett száma",
+          "description": "A címzett telefonszáma vagy csoportazonosítója."
+        },
+        "url": {
+          "name": "URL",
+          "description": "A hangfájl URL-je."
+        },
+        "ptt": {
+          "name": "Hangüzenet (PTT)",
+          "description": "Hangfájl helyett hangüzenetként (hullámformával) küldi el."
+        },
+        "account": {
+          "name": "Fiók",
+          "description": "A használandó WhatsApp-fiók (szolgáltatáspéldány)."
+        }
+      }
+    },
+    "revoke_message": {
+      "name": "Üzenet visszavonása",
+      "description": "Mindenkinél törli az elküldött üzenetet.",
+      "fields": {
+        "target": {
+          "name": "Címzett száma",
+          "description": "Az a telefonszám vagy csoportazonosító, ahová az üzenet ment."
+        },
+        "message_id": {
+          "name": "Üzenet azonosítója",
+          "description": "A visszavonandó üzenet azonosítója."
+        }
+      }
+    },
+    "edit_message": {
+      "name": "Üzenet szerkesztése",
+      "description": "Módosítja egy elküldött üzenet szövegét.",
+      "fields": {
+        "target": {
+          "name": "Címzett száma",
+          "description": "Az a telefonszám vagy csoportazonosító, ahová az üzenet ment."
+        },
+        "message_id": {
+          "name": "Üzenet azonosítója",
+          "description": "A szerkesztendő üzenet azonosítója."
+        },
+        "message": {
+          "name": "Új szöveg",
+          "description": "Az üzenet új szövege."
+        }
+      }
+    },
+    "send_list": {
+      "name": "Listás üzenet küldése",
+      "description": "Interaktív listát (műveleti menüt) küld.",
+      "fields": {
+        "target": {
+          "name": "Címzett száma",
+          "description": "A telefonszám vagy csoportazonosító."
+        },
+        "title": {
+          "name": "Cím",
+          "description": "A menü címe."
+        },
+        "text": {
+          "name": "Szövegtörzs",
+          "description": "Az üzenet fő szövege."
+        },
+        "button_text": {
+          "name": "Gomb felirata",
+          "description": "A menügomb szövege (pl. Menü)."
+        },
+        "sections": {
+          "name": "Szakaszok (JSON)",
+          "description": "A szakaszok és sorok (JSON-lista)."
+        }
+      }
+    },
+    "send_contact": {
+      "name": "Névjegy küldése",
+      "description": "Névjegykártyát (VCard) küld.",
+      "fields": {
+        "target": {
+          "name": "Címzett száma",
+          "description": "A telefonszám vagy csoportazonosító."
+        },
+        "name": {
+          "name": "Megjelenített név",
+          "description": "A névjegy neve."
+        },
+        "contact_number": {
+          "name": "Névjegy telefonszáma",
+          "description": "A névjegyhez tartozó telefonszám."
+        }
+      }
+    },
+    "configure_webhook": {
+      "name": "Webhook beállítása",
+      "description": "Beállítja azt a webhook URL-t, ahová az alkalmazás az eseményeket küldi.",
+      "fields": {
+        "url": {
+          "name": "Webhook URL-je",
+          "description": "Az események fogadására szolgáló URL."
+        },
+        "enabled": {
+          "name": "Bekapcsolva",
+          "description": "Be- vagy kikapcsolja a webhookot."
+        },
+        "token": {
+          "name": "Token",
+          "description": "Biztonsági token, nem kötelező."
+        }
+      }
+    },
+    "send_reaction": {
+      "name": "Reakció küldése",
+      "description": "Emodzsival reagál egy üzenetre.",
+      "fields": {
+        "reaction": {
+          "name": "Reakció",
+          "description": "A reakcióként küldött emodzsi."
+        },
+        "target": {
+          "name": "Címzett száma",
+          "description": "A csevegés telefonszáma."
+        },
+        "message_id": {
+          "name": "Üzenet azonosítója",
+          "description": "Annak az üzenetnek az azonosítója, amelyre reagálsz."
+        }
+      }
+    },
+    "update_presence": {
+      "name": "Jelenlét frissítése",
+      "description": "Frissíti a jelenléti állapotodat (pl. gépelés).",
+      "fields": {
+        "presence": {
+          "name": "Jelenlét",
+          "description": "Lehetséges értékek: available, unavailable, composing, recording, paused."
+        },
+        "target": {
+          "name": "Címzett száma",
+          "description": "Az a csevegés, amelynél a jelenlét frissül."
+        }
+      }
+    },
+    "send_buttons": {
+      "name": "Gombok küldése",
+      "description": "Interaktív gombokat tartalmazó üzenetet küld.",
+      "fields": {
+        "target": {
+          "name": "Címzett száma",
+          "description": "Az a csevegés, ahová az üzenet megy."
+        },
+        "message": {
+          "name": "Üzenet",
+          "description": "Az üzenet fő szövege."
+        },
+        "buttons": {
+          "name": "Gombok",
+          "description": "A gombok listája, id és displayText mezőt tartalmazó objektumokként."
+        },
+        "footer": {
+          "name": "Lábléc",
+          "description": "A lábléc szövege, nem kötelező."
+        }
+      }
+    },
+    "send_event": {
+      "name": "Esemény küldése",
+      "description": "Interaktív WhatsApp csoportesemény-üzenetet küld.",
+      "fields": {
+        "account": {
+          "name": "Fiók",
+          "description": "A használandó WhatsApp-fiók."
+        },
+        "target": {
+          "name": "Címzett száma / csoportazonosító",
+          "description": "A telefonszám vagy csoportazonosító."
+        },
+        "name": {
+          "name": "Esemény neve",
+          "description": "Az esemény címe/neve."
+        },
+        "description": {
+          "name": "Leírás",
+          "description": "Az esemény további részletei vagy leírása."
+        },
+        "date": {
+          "name": "Dátum és idő",
+          "description": "Az esemény kezdetének dátuma és ideje (ISO-formátumban)."
+        },
+        "location": {
+          "name": "Helyszín",
+          "description": "A helyszín neve vagy címe."
+        },
+        "join_link": {
+          "name": "Csatlakozási hivatkozás",
+          "description": "Videó- vagy hanghívás hivatkozása, nem kötelező."
+        },
+        "is_canceled": {
+          "name": "Lemondva",
+          "description": "Kapcsold be, ha az esemény elmarad."
+        },
+        "expiration": {
+          "name": "Lejárat (másodperc)",
+          "description": "Ennyi idő után tűnik el az üzenet."
+        }
+      }
+    },
+    "get_group_participants": {
+      "name": "Csoporttagok lekérése",
+      "description": "Lekéri egy WhatsApp-csoport tagjainak teljes, egységesített listáját.",
+      "fields": {
+        "account": {
+          "name": "Fiók",
+          "description": "A használandó WhatsApp-fiók."
+        },
+        "group_jid": {
+          "name": "Csoport JID-je",
+          "description": "A csoport azonosítója (pl. 120363000000000000@g.us)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "sent": {
+        "name": "Elküldött üzenetek"
+      },
+      "received": {
+        "name": "Fogadott üzenetek"
+      },
+      "failed": {
+        "name": "Sikertelen üzenetek"
+      },
+      "version": {
+        "name": "WhatsApp verziója"
+      },
+      "phone_number": {
+        "name": "Telefonszám"
+      },
+      "chats": {
+        "name": "Csevegések"
+      },
+      "moderation_warnings": {
+        "name": "Aktív moderálási figyelmeztetések"
+      },
+      "moderation_raid_status": {
+        "name": "Tömeges belépés elleni védelem állapota"
+      },
+      "pending_captchas": {
+        "name": "Függőben lévő captcha-ellenőrzések"
+      }
+    },
+    "switch": {
+      "moderation_master": {
+        "name": "Moderálás"
+      },
+      "telegram_bridge_master": {
+        "name": "Telegram-híd"
+      },
+      "auto_responder": {
+        "name": "Automatikus válasz"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Kapcsolat"
+      },
+      "moderation_status": {
+        "name": "WhatsApp-moderálás"
+      },
+      "telegram_bridge_status": {
+        "name": "Telegram-híd állapota"
+      }
+    },
+    "button": {
+      "diagnostic_test": {
+        "name": "Diagnosztikai teszt"
+      },
+      "reconnect": {
+        "name": "WhatsApp-munkamenet újraindítása"
+      }
+    },
+    "notify": {
+      "whatsapp": {
+        "name": "WhatsApp integráció"
+      }
+    }
+  },
+  "issues": {
+    "connection_failed": {
+      "title": "Nem sikerült csatlakozni a WhatsApp alkalmazáshoz",
+      "description": "Az integráció nem éri el a WhatsApp alkalmazást a beállított URL-en. Ellenőrizd, hogy fut-e az alkalmazás, és helyes-e az URL.\n\nHiba: {error}"
+    },
+    "session_expired": {
+      "title": "A WhatsApp-munkamenet lejárt",
+      "description": "A WhatsApp-munkameneted már nem aktív, vagy a telefonon megszüntették. Párosítsd újra az eszközt az alkalmazás webes felületén."
+    },
+    "connection_error_baileys": {
+      "title": "A WhatsApp-kapcsolat megszakadt",
+      "description": "A WhatsApp alkalmazás kapcsolódási hibába ütközött (valószínűleg a Baileys könyvtár ismert hibája miatt). Az alkalmazás automatikusan újrapróbálkozik. Nincs teendőd: a hiba magától megszűnik, amint a kapcsolat helyreáll."
+    },
+    "passkey_required": {
+      "title": "WhatsApp-azonosítókulcs szükséges – beavatkozásra van szükség",
+      "description": "A WhatsApp a QR-kód beolvasása után **azonosítókulcsos (passkey) ellenőrzést** kér. Ez a Baileys könyvtár [ismert korlátja]({baileys_issue_url}). Amíg ez nem rendeződik, a párosítás nem fejezhető be.\n\n**Megoldás:** Nyisd meg a WhatsAppot a telefonodon → **Beállítások → Fiók → Azonosítókulcsok → összes eltávolítása**. Ezután indítsd újra a munkamenetet az alkalmazás felületén, vagy futtasd újra az integráció beállítását."
+    },
+    "restart_required": {
+      "title": "Újraindítás szükséges a(z) {domain} frissítésének befejezéséhez",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Home Assistant újraindítása",
+            "description": "A(z) {domain} frissült erre a verzióra: {version}. Erősítsd meg, ha most újraindítod a Home Assistantot, hogy az új verzió betöltődjön."
+          }
+        }
+      }
+    },
+    "addon_stopped": {
+      "title": "A párosított {addon_name} alkalmazás állapota: {state}",
+      "description": "A párosított **{addon_name}** (`{addon_slug}`) Home Assistant-alkalmazás jelenlegi állapota: **{state}**. Az integráció beállításai megmaradnak, és automatikusan folytatja a működést, amint az alkalmazást elindítod a **Beállítások → Alkalmazások** menüben."
+    }
+  }
+}
